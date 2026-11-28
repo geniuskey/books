@@ -159,6 +159,8 @@ test('a Google sign-in finds its own posts from any browser, combined with the b
   const other = await token({ email: 'other@gmail.com', sub: 'x' });
   assert.equal((await request('/api/feedback/mine', 'forged')).status, 401);
   assert.equal((await request('/api/feedback/mine', other)).status, 200);
+  assert.equal(elsewhere.admin, undefined);
+  assert.equal((await (await request('/api/feedback/mine', await token())).json()).admin, true);
   db.close();
 });
 

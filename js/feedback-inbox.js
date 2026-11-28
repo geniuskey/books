@@ -359,8 +359,15 @@ globalThis.FeedbackInbox = (() => {
             const attempt = ++authGeneration;
             authStatus().textContent = admin ? '관리자 권한을 확인하는 중…' : 'Google 계정을 확인하는 중…';
             try {
-              await api(verifyPath, { headers: admin ? {} : globalThis.FeedbackOwner?.headers() || {} }, credential);
+              const verified = await api(verifyPath, { headers: admin ? {} : globalThis.FeedbackOwner?.headers() || {} }, credential);
               if (attempt !== authGeneration) return;
+              // The server says this is the admin account: continue on /admin/, which re-verifies the token.
+              if (!admin && verified.admin === true) {
+                try { sessionStorage.setItem('feedback-admin-session', credential); } catch {}
+                authStatus().textContent = '관리자 계정입니다. 관리 페이지로 이동합니다…';
+                location.assign('/admin/');
+                return;
+              }
               remember(credential);
               await refresh();
             } catch (error) { authStatus().textContent = error.message || '로그인하지 못했습니다.'; }

@@ -1,5 +1,5 @@
 import { ownerHash } from './ownership.js';
-import { verifyAdminToken, verifyGoogleToken } from './auth.js';
+import { verifyAdminToken, verifyGoogleToken, isAdminAccount } from './auth.js';
 
 export async function inbox(request, env, headers) {
   const url = new URL(request.url);
@@ -23,14 +23,14 @@ export async function inbox(request, env, headers) {
       if ((type && !['error', 'request', 'cheer'].includes(type)) || !/^\d{1,5}$/.test(page) || !['all', 'public', 'private'].includes(scope)) {
         return reply(400, { error: '검색 조건을 확인해 주세요.' });
       }
-      let owner, sub;
+      let owner, sub, adminAccount = false;
       if (mine) {
         // A Google sign-in finds posts from every device; the browser key finds anonymous ones.
         const bearer = request.headers.get('Authorization');
         if (bearer !== null) {
           const token = bearer.match(/^Bearer ([^\s]+)$/)?.[1];
           if (!env.GOOGLE_CLIENT_ID || !token || token.length > 8192) return reply(401, { error: 'Google 로그인이 만료되었습니다. 다시 로그인해 주세요.' });
-          try { sub = (await verifyGoogleToken(token, env.GOOGLE_CLIENT_ID)).sub; }
+          try { const payload = await verifyGoogleToken(token, env.GOOGLE_CLIENT_ID); sub = payload.sub; adminAccount = isAdminAccount(payload); }
           catch { return reply(401, { error: 'Google 로그인이 만료되었습니다. 다시 로그인해 주세요.' }); }
         }
         try { owner = await ownerHash(request); } catch {}
@@ -48,7 +48,8 @@ export async function inbox(request, env, headers) {
       const { results } = await env.DB.prepare(`SELECT ${columns}${counts} FROM feedback${where} ORDER BY created_at DESC, id DESC LIMIT 21 OFFSET ?`).bind(visitorId, ...args, Number(page) * 20).all();
       // Only the aggregate includes private posts; their contents remain authenticated.
       const { results: totals } = await env.DB.prepare('SELECT COUNT(*) AS total FROM feedback').bind().all();
-      return reply(200, { ok: true, total: totals[0].total, items: results.slice(0, 20), hasMore: results.length > 20 });
+      // Tells only the token holder that their own account manages the board.
+      return reply(200, { ok: true, total: totals[0].total, items: results.slice(0, 20), hasMore: results.length > 20, ...(adminAccount ? { admin: true } : {}) });
     }
     return reply(405, { error: '지원하지 않는 요청입니다.' });
   } catch { return reply(503, { error: '글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.' }); }

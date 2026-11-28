@@ -12,11 +12,11 @@ class Element {
   replaceChildren(...children) { this.children = children; }
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
-async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, reactionFetch, commentCount = 0, storage = new Map(), total = 42, ownerKey = "", deferMine = false, admin = true } = {}) {
+async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, reactionFetch, commentCount = 0, storage = new Map(), total = 42, ownerKey = "", deferMine = false, admin = true, adminAccount = false } = {}) {
   const nodes = new Map();
   const get = id => { if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id); };
   let callback, release, adminRequests = 0;
-  const mineAuth = [];
+  const mineAuth = [], assigned = [];
   const publicItem = { comment_count: commentCount, is_admin: isAdmin, id: 'public', type: 'cheer', nickname: '독자', message: '<img src=x onerror=alert(1)>', created_at: '2026-10-05T00:00:00Z' };
   const privateItem = { ...publicItem, id: 'private', message: '비공개 내용', visibility: 'private' };
   const fetch = async (url, options) => {
@@ -27,7 +27,7 @@ async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, react
       else mineAuth.push(options.headers.Authorization);
       if (!admin && options.headers.Authorization && !authorized) return { ok: false, status: 401, json: async () => ({ error: 'Google 로그인이 만료되었습니다.' }) };
       if (deferMine) await new Promise(resolve => { release = resolve; });
-      return { ok: true, json: async () => ({ items: [privateItem], hasMore: false, total }) };
+      return { ok: true, json: async () => ({ items: [privateItem], hasMore: false, total, ...(adminAccount && options.headers.Authorization ? { admin: true } : {}) }) };
     }
     assert.equal(options.headers['X-Feedback-Owner'], undefined);
     if (options.headers.Authorization) {
@@ -42,14 +42,14 @@ async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, react
   const google = { accounts: { id: { initialize: options => { callback = options.callback; }, renderButton() {}, disableAutoSelect() {} } } };
   const timers = [];
   const sessionStorage = { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) };
-  const context = vm.createContext({ FeedbackOwner: { headers: () => ownerKey ? { 'X-Feedback-Owner': ownerKey } : {} }, atob, sessionStorage, document: { getElementById: get, createElement: () => new Element(), head }, fetch, google, crypto, URL, URLSearchParams, AbortSignal, setTimeout: (fn, delay) => { timers.push({ fn, delay }); return timers.length; }, clearTimeout() {} });
+  const context = vm.createContext({ FeedbackOwner: { headers: () => ownerKey ? { 'X-Feedback-Owner': ownerKey } : {} }, atob, sessionStorage, location: { assign: url => assigned.push(url) }, document: { getElementById: get, createElement: () => new Element(), head }, fetch, google, crypto, URL, URLSearchParams, AbortSignal, setTimeout: (fn, delay) => { timers.push({ fn, delay }); return timers.length; }, clearTimeout() {} });
   vm.runInContext(readFileSync(new URL('../../js/feedback-inbox.js', import.meta.url), 'utf8'), context);
   const sessions = [];
   context.FeedbackInbox.start({ endpoint: 'https://feedback.example/api/feedback', googleClientId: 'client' }, { books: [] }, { admin, onSession: (...args) => sessions.push(args) });
   await tick();
   get('admin-login').open = true;
   get('admin-login').events.toggle();
-  return { get, mineAuth, sessions, api: context.FeedbackInbox, signIn: (credential = 'signed-token') => callback({ credential }), release: () => release?.(), storage, timers };
+  return { get, mineAuth, sessions, assigned, api: context.FeedbackInbox, signIn: (credential = 'signed-token') => callback({ credential }), release: () => release?.(), storage, timers };
 }
 
 test('reader messages are literal text, and a rejected Google account never enters admin mode', async () => {
@@ -207,6 +207,19 @@ test('public pages never restore an admin session; Google sign-in there is a rea
   assert.equal(storage.has('feedback-reader-session'), false);
   assert.equal(page.api.authHeaders().Authorization, undefined);
   assert.equal(page.sessions.at(-1)[0], false);
+});
+
+test('signing in on the public page with the admin account moves to /admin/ with the session', async () => {
+  const reader = credential(Math.floor(Date.now() / 1000) + 1200);
+  const storage = new Map();
+  const page = await setup({ storage, admin: false, adminAccount: true });
+  await page.signIn(reader);
+  assert.deepEqual([...page.assigned], ['/admin/']);
+  assert.equal(storage.get('feedback-admin-session'), reader);
+  assert.equal(storage.has('feedback-reader-session'), false);
+  const ordinary = await setup({ admin: false });
+  await ordinary.signIn(reader);
+  assert.equal(ordinary.assigned.length, 0);
 });
 
 test('a rejected reader token is not kept', async () => {
