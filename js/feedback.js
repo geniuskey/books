@@ -59,7 +59,21 @@ EB.start("feedback", (data) => {
   const composer = document.getElementById("feedback-compose");
   let unavailable = false;
   let readerNickname = '';
-  const onSession = (active) => {
+  let prefilled = {};
+  const onSession = (active, profile = {}) => {
+    if (profile.reader) {
+      // Prefill only empty fields from the Google profile; readers may still edit or clear them.
+      if (active) {
+        prefilled = {};
+        for (const [name, value] of [["nickname", profile.name], ["email", profile.email]]) {
+          if (value && !fields[name].value) { fields[name].value = value; prefilled[name] = value; }
+        }
+      } else {
+        for (const [name, value] of Object.entries(prefilled)) if (fields[name].value === value) fields[name].value = "";
+        prefilled = {};
+      }
+      return;
+    }
     if (adminPanel) adminPanel.hidden = !adminPage || active;
     if (active && !fields.nickname.readOnly) readerNickname = fields.nickname.value;
     fields.nickname.value = active ? '관리자' : readerNickname;
@@ -104,7 +118,7 @@ EB.start("feedback", (data) => {
         if (location.hash === "#feedback-admin") adminPanel?.scrollIntoView();
       }
       submit.disabled = false;
-      showStatus("로그인 없이 보낼 수 있습니다.");
+      showStatus("로그인 없이도, Google 로그인으로도 보낼 수 있습니다.");
     })
     .catch(() => {
       showGitHubOnly();

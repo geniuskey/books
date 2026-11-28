@@ -36,7 +36,7 @@ function feedbackTime(value) {
   return time;
 }
 
-/* Public and authenticated inbox on the same feedback page. Admin credentials exist only on /admin/ and survive reloads of that tab until Google token expiry. */
+/* Public and authenticated inbox on the same feedback page. Admin credentials exist only on /admin/; readers may sign in with Google on the public page. Both survive reloads of that tab until Google token expiry. */
 globalThis.FeedbackInbox = (() => {
   let refresh = () => {};
   let authHeaders = () => ({});
@@ -57,24 +57,37 @@ globalThis.FeedbackInbox = (() => {
     const status = $('inbox-status');
     const login = $('admin-login');
     const scope = $('inbox-scope');
-    const sessionKey = 'feedback-admin-session';
-    function expiry(credential) {
+    const sessionKey = admin ? 'feedback-admin-session' : 'feedback-reader-session';
+    const authStatus = () => $(admin ? 'admin-status' : 'reader-status');
+    const verifyPath = admin ? '/api/admin/feedback?page=0' : '/api/feedback/mine?page=0';
+    function claims(credential) {
       try {
-        const payload = JSON.parse(atob(credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-        return Number.isFinite(payload.exp) ? payload.exp * 1000 : 0;
-      } catch { return 0; }
+        const json = atob(credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'));
+        return JSON.parse(decodeURIComponent(Array.from(json, (c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join('')));
+      } catch { return {}; }
     }
+    const expiry = (credential) => { const { exp } = claims(credential); return Number.isFinite(exp) ? exp * 1000 : 0; };
     function remember(credential) {
       token = credential;
       try { sessionStorage.setItem(sessionKey, credential); } catch {}
       clearTimeout(expiryTimer);
       expiryTimer = setTimeout(() => {
         session(false); refresh();
-        $('admin-status').textContent = '로그인 유효기간이 끝났습니다. 다시 로그인해 주세요.';
+        authStatus().textContent = '로그인 유효기간이 끝났습니다. 다시 로그인해 주세요.';
       }, Math.max(0, expiry(credential) - Date.now()));
       session(true);
     }
     function session(active) {
+      if (!admin) {
+        const { name = '', email = '' } = active ? claims(token) : {};
+        onSession(active, { reader: true, name: String(name).slice(0, 40), email: String(email) });
+        $('reader-signed-in').hidden = !active;
+        $('reader-signin').hidden = active;
+        $('reader-name').textContent = name || email;
+        if (active) $('reader-status').textContent = '';
+        if (!active) { token = ''; clearTimeout(expiryTimer); try { sessionStorage.removeItem(sessionKey); } catch {} }
+        return;
+      }
       onSession(active);
       $('admin-session').hidden = !active;
       $('inbox-scope-label').hidden = !active || $('inbox-view').value === 'mine';
@@ -106,9 +119,11 @@ globalThis.FeedbackInbox = (() => {
       author.textContent = item.is_admin ? '관리자' : item.nickname || '익명';
       if (item.is_admin) author.className = 'author-admin';
       const date = feedbackTime(item.created_at);
+      const googleBadge = () => { const mark = document.createElement('span'); mark.className = 'author-google'; mark.title = 'Google 로그인 작성자'; mark.textContent = 'G'; return mark; };
       const identity = document.createElement('span');
       identity.className = 'inbox-identity';
       identity.append(author);
+      if (item.google && !item.is_admin) identity.append(googleBadge());
       meta.append(badge, identity);
       if (admin || item.visibility) {
         const state = document.createElement('span');
@@ -212,6 +227,7 @@ globalThis.FeedbackInbox = (() => {
             author.textContent = comment.is_admin ? '관리자' : comment.nickname || '익명';
             if (comment.is_admin) author.className = 'author-admin';
             meta.append(author);
+            if (comment.google && !comment.is_admin) meta.append(googleBadge());
             const message = document.createElement('p'); message.className = 'inbox-message'; appendFeedbackLinks(message, comment.message);
             row.append(meta, message, date); comments.append(row);
           }
@@ -225,7 +241,8 @@ globalThis.FeedbackInbox = (() => {
       form.id = `comment-form-${item.id}`; form.hidden = true;
       const nicknameLabel = document.createElement('label'); nicknameLabel.textContent = '닉네임 (선택)';
       const nickname = document.createElement('input'); nickname.name = 'nickname'; nickname.maxLength = 40; nickname.autocomplete = 'nickname'; nickname.placeholder = '익명'; nicknameLabel.append(nickname);
-      if (token) { nickname.value = '관리자'; nickname.readOnly = true; }
+      if (token && admin) { nickname.value = '관리자'; nickname.readOnly = true; }
+      else if (token) nickname.value = String(claims(token).name || '').slice(0, 40);
       const messageLabel = document.createElement('label'); messageLabel.textContent = '댓글';
       const message = document.createElement('textarea'); message.name = 'message'; message.required = true; message.maxLength = 1000; message.rows = 1; message.placeholder = '함께 나누고 싶은 이야기를 남겨 주세요. (최대 1,000자)'; messageLabel.append(message);
       const trap = document.createElement('input'); trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off';
@@ -275,10 +292,10 @@ globalThis.FeedbackInbox = (() => {
         onUnavailable();
         return;
       }
-      if (error.status === 401) {
+      if (error.status === 401 && token) {
         session(false); list.replaceChildren(); generation++;
         $('inbox-more').hidden = true;
-        $('admin-status').textContent = '관리자 계정으로 다시 로그인해 주세요.';
+        authStatus().textContent = admin ? '관리자 계정으로 다시 로그인해 주세요.' : 'Google 로그인이 만료되었습니다. 다시 로그인해 주세요.';
       }
       status.textContent = error.message || '글을 불러오지 못했습니다. 다시 시도해 주세요.';
     }
@@ -286,16 +303,17 @@ globalThis.FeedbackInbox = (() => {
       if (reset) { page = 0; list.replaceChildren(); }
       const current = ++generation;
       const mine = $('inbox-view').value === 'mine';
-      const credential = mine ? '' : token;
+      // Admin tokens list everything; reader tokens only find the reader's own posts.
+      const credential = mine === admin ? '' : token;
       $('inbox-order').textContent = mine ? '내가 쓴 이야기 · 최신순' : credential ? '관리자 조회 · 최신순' : '공개된 이야기 · 최신순';
       $('inbox-more').hidden = true;
       status.textContent = '글을 불러오는 중…';
       const query = new URLSearchParams({ page: String(page), type: $('inbox-type').value, visitorId });
-      if (credential) query.set('scope', scope.value);
+      if (credential && !mine) query.set('scope', scope.value);
       try {
         const ownerHeaders = mine ? globalThis.FeedbackOwner?.headers() || {} : {};
-        if (mine && !ownerHeaders['X-Feedback-Owner']) {
-          status.textContent = '이 브라우저에서 새로 작성한 글이 없습니다. 기능 추가 전에 쓴 글은 확인할 수 없습니다.';
+        if (mine && !ownerHeaders['X-Feedback-Owner'] && !credential) {
+          status.textContent = admin ? '이 브라우저에서 새로 작성한 글이 없습니다. 기능 추가 전에 쓴 글은 확인할 수 없습니다.' : '이 브라우저에서 새로 작성한 글이 없습니다. Google로 로그인하면 다른 기기에서 쓴 글도 볼 수 있습니다.';
           return;
         }
         const result = await api(`${mine ? '/api/feedback/mine' : credential ? '/api/admin/feedback' : '/api/feedback/public'}?${query}`, { headers: ownerHeaders }, credential);
@@ -303,8 +321,9 @@ globalThis.FeedbackInbox = (() => {
         if (Number.isSafeInteger(result.total) && result.total >= 0) {
           $('inbox-total').textContent = `전체 ${result.total.toLocaleString('ko-KR')}개 · 비공개 포함`;
         }
-        result.items.forEach((item) => list.append(render(item, Boolean(credential))));
-        status.textContent = mine ? (list.children.length ? '이 브라우저에서 작성한 글입니다. 비공개 글은 작성자와 관리자만 볼 수 있습니다.' : '이 조건에 맞는 내 글이 없습니다.') : list.children.length ? (credential ? '관리자에게만 비공개 글이 표시됩니다.' : '') : ($('inbox-type').value || credential ? '이 조건에 맞는 글이 없습니다. 다른 조건으로 살펴보세요.' : '아직 공개된 글이 없습니다. ‘의견 남기기’에서 첫 이야기를 나눠 주세요.');
+        const adminView = Boolean(credential) && !mine;
+        result.items.forEach((item) => list.append(render(item, adminView)));
+        status.textContent = mine ? (list.children.length ? (credential ? 'Google 계정과 이 브라우저에서 작성한 글입니다.' : '이 브라우저에서 작성한 글입니다.') + ' 비공개 글은 작성자와 관리자만 볼 수 있습니다.' : '이 조건에 맞는 내 글이 없습니다.') : list.children.length ? (credential ? '관리자에게만 비공개 글이 표시됩니다.' : '') : ($('inbox-type').value || credential ? '이 조건에 맞는 글이 없습니다. 다른 조건으로 살펴보세요.' : '아직 공개된 글이 없습니다. ‘의견 남기기’에서 첫 이야기를 나눠 주세요.');
         $('inbox-more').hidden = !result.hasMore;
         page++;
       } catch (error) { if (current === generation) handleError(error); }
@@ -324,13 +343,13 @@ globalThis.FeedbackInbox = (() => {
       session(false); refresh();
     });
     let googleLoaded = false;
-    login.addEventListener('toggle', () => {
-      if (!admin || !login.open || googleLoaded) return;
-      if (!config.googleClientId) { $('admin-status').textContent = 'Google 로그인 설정을 준비 중입니다.'; return; }
+    function loadGoogle() {
+      if (googleLoaded) return;
+      if (!config.googleClientId) { authStatus().textContent = 'Google 로그인 설정을 준비 중입니다.'; return; }
       googleLoaded = true;
       const script = document.createElement('script');
       script.src = 'https://accounts.google.com/gsi/client?hl=ko'; script.async = true;
-      script.onerror = () => { googleLoaded = false; $('admin-status').textContent = 'Google 로그인을 불러오지 못했습니다. 다시 열어 주세요.'; };
+      script.onerror = () => { googleLoaded = false; authStatus().textContent = 'Google 로그인을 불러오지 못했습니다. 새로고침해 주세요.'; };
       script.onload = () => {
         google.accounts.id.initialize({
           client_id: config.googleClientId, auto_select: false,
@@ -338,28 +357,35 @@ globalThis.FeedbackInbox = (() => {
             if (signingIn) return;
             signingIn = true;
             const attempt = ++authGeneration;
-            $('admin-status').textContent = '관리자 권한을 확인하는 중…';
+            authStatus().textContent = admin ? '관리자 권한을 확인하는 중…' : 'Google 계정을 확인하는 중…';
             try {
-              await api('/api/admin/feedback?page=0', {}, credential);
+              await api(verifyPath, { headers: admin ? {} : globalThis.FeedbackOwner?.headers() || {} }, credential);
               if (attempt !== authGeneration) return;
               remember(credential);
               await refresh();
-            } catch (error) { $('admin-status').textContent = error.message || '로그인하지 못했습니다.'; }
+            } catch (error) { authStatus().textContent = error.message || '로그인하지 못했습니다.'; }
             finally { signingIn = false; }
           },
         });
-        google.accounts.id.renderButton($('google-signin'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'ko' });
+        const compact = !admin && globalThis.matchMedia?.('(max-width: 640px)').matches;
+        google.accounts.id.renderButton($(admin ? 'google-signin' : 'reader-signin'), { theme: 'outline', size: compact ? 'medium' : 'large', text: 'signin_with', locale: 'ko' });
       };
       document.head.append(script);
+    }
+    login.addEventListener('toggle', () => { if (admin && login.open) loadGoogle(); });
+    $('reader-logout')?.addEventListener('click', () => {
+      authGeneration++;
+      globalThis.google?.accounts.id.disableAutoSelect();
+      session(false); refresh();
     });
-    // A stored token is only a candidate: verify it on the server before admin UI.
+    // A stored token is only a candidate: verify it on the server before trusting it.
     async function restore() {
       const attempt = authGeneration;
       let saved;
       try { saved = sessionStorage.getItem(sessionKey); } catch {}
       if (saved && expiry(saved) > Date.now()) {
         try {
-          await api('/api/admin/feedback?page=0', {}, saved);
+          await api(verifyPath, { headers: admin ? {} : globalThis.FeedbackOwner?.headers() || {} }, saved);
           if (attempt !== authGeneration) return;
           remember(saved);
         } catch (error) {
@@ -370,8 +396,8 @@ globalThis.FeedbackInbox = (() => {
       await refresh();
     }
     // Public pages never read or keep the admin token; management happens only on /admin/.
-    if (admin) restore();
-    else { try { sessionStorage.removeItem(sessionKey); } catch {} refresh(); }
+    if (!admin) { try { sessionStorage.removeItem('feedback-admin-session'); } catch {} loadGoogle(); }
+    restore();
   }
   return { start, refresh: () => refresh(), authHeaders: () => authHeaders() };
 })();

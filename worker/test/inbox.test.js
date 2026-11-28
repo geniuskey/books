@@ -31,6 +31,7 @@ function setup() {
   db.exec(readFileSync(new URL('../migrations/0004_admin_authors.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0005_feedback_owner.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0006_feedback_email.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../migrations/0007_google_authors.sql', import.meta.url), 'utf8'));
   const publicId = crypto.randomUUID();
   const hiddenId = crypto.randomUUID();
   const insert = db.prepare('INSERT INTO feedback(id,type,message,visibility,is_hidden,page_url) VALUES (?, ?, ?, ?, ?, ?)');
@@ -112,24 +113,52 @@ test('pagination and CORS for Authorization headers', async () => {
   db.close();
 });
 
-test('only verified administrators get author badges on posts and comments', async () => {
+test('only verified administrators get author badges; any Google reader gets a sign-in badge', async () => {
   const { db, env, request, publicId } = setup();
   env.SUBMISSIONS = env.TOTAL_SUBMISSIONS = { limit: async () => ({ success: true }) };
   const valid = await token();
-  const wrongAccount = await token({ email: 'reader@gmail.com' });
+  const reader = await token({ email: 'reader@gmail.com' });
+  const unverified = await token({ email: 'reader@gmail.com', email_verified: false });
   for (const path of ['/api/feedback', `/api/feedback/${publicId}/comments`]) {
-    for (const [credential, expected] of [[undefined, 201], [valid, 201], ['forged', 401], [wrongAccount, 401], [await token({ exp: Math.floor(Date.now() / 1000) - 60 }), 401]]) {
+    for (const [credential, expected] of [[undefined, 201], [valid, 201], ['forged', 401], [reader, 201], [unverified, 401], [await token({ exp: Math.floor(Date.now() / 1000) - 60 }), 401]]) {
       const id = crypto.randomUUID();
       const response = await request(path, credential, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, type: 'cheer', visibility: 'public', message: 'author test', nickname: '관리자', is_admin: 1 }) });
       assert.equal(response.status, expected);
       const table = path.endsWith('/comments') ? 'feedback_comments' : 'feedback';
-      const row = db.prepare(`SELECT is_admin FROM ${table} WHERE id = ?`).get(id);
-      if (expected === 201) assert.equal(row.is_admin, credential === valid ? 1 : 0);
-      else assert.equal(row, undefined);
+      const row = db.prepare(`SELECT is_admin, author_sub FROM ${table} WHERE id = ?`).get(id);
+      if (expected === 201) {
+        assert.equal(row.is_admin, credential === valid ? 1 : 0);
+        assert.equal(row.author_sub, credential ? 'google-user' : null);
+      } else assert.equal(row, undefined);
     }
     const listing = await (await request(path.endsWith('/comments') ? path : '/api/feedback/public')).json();
     assert.ok(listing.items.some(item => item.is_admin === 1));
+    assert.ok(listing.items.some(item => item.google === 1 && item.is_admin === 0));
+    assert.ok(!JSON.stringify(listing).includes('google-user'));
   }
+  db.close();
+});
+
+test('a Google sign-in finds its own posts from any browser, combined with the browser key', async () => {
+  const { db, env, request } = setup();
+  env.SUBMISSIONS = env.TOTAL_SUBMISSIONS = { limit: async () => ({ success: true }) };
+  const reader = await token({ email: 'reader@gmail.com' });
+  const key = 'c'.repeat(64);
+  const post = (id, credential, headers = {}) => request('/api/feedback', credential, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...headers },
+    body: JSON.stringify({ id, type: 'request', message: '비공개 의견', visibility: 'private' }),
+  });
+  const signed = crypto.randomUUID(), anonymous = crypto.randomUUID();
+  assert.equal((await post(signed, reader)).status, 201);
+  assert.equal((await post(anonymous, undefined, { 'X-Feedback-Owner': key })).status, 201);
+  const elsewhere = await (await request('/api/feedback/mine', reader)).json();
+  assert.deepEqual(elsewhere.items.map(row => row.id), [signed]);
+  const both = await (await request('/api/feedback/mine', reader, { headers: { 'X-Feedback-Owner': key } })).json();
+  assert.deepEqual(new Set(both.items.map(row => row.id)), new Set([signed, anonymous]));
+  assert.ok(!JSON.stringify(both).includes('google-user'));
+  const other = await token({ email: 'other@gmail.com', sub: 'x' });
+  assert.equal((await request('/api/feedback/mine', 'forged')).status, 401);
+  assert.equal((await request('/api/feedback/mine', other)).status, 200);
   db.close();
 });
 

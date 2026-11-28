@@ -14,6 +14,7 @@ function setup() {
   db.exec(readFileSync(new URL('../migrations/0004_admin_authors.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0005_feedback_owner.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0006_feedback_email.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../migrations/0007_google_authors.sql', import.meta.url), 'utf8'));
   const env = {
     ALLOWED_ORIGINS: origin,
     SUBMISSIONS: { limit: async () => ({ success: true }) },

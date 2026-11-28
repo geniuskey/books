@@ -1,6 +1,6 @@
 import catalog from '../data/books.json' with { type: 'json' };
 import { ownerHash } from './ownership.js';
-import { authorIsAdmin } from './auth.js';
+import { authorIdentity } from './auth.js';
 import { inbox } from './inbox.js';
 import { reactions } from './reactions.js';
 
@@ -91,11 +91,12 @@ export default {
       let owner;
       try { owner = await ownerHash(request); }
       catch { return reply(400, '내 글 확인 정보를 확인해 주세요.'); }
-      let isAdmin;
-      try { isAdmin = await authorIsAdmin(request, env); }
-      catch { return reply(401, '관리자 계정으로 다시 로그인해 주세요.'); }
-      await env.DB.prepare('INSERT INTO feedback (id, type, nickname, message, book_id, page_url, visibility, is_admin, owner_hash, email) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING')
-        .bind(data.id, data.type, isAdmin ? '관리자' : data.nickname, data.message, data.bookId, data.pageUrl, data.visibility, Number(isAdmin), owner, data.email).run();
+      let author;
+      try { author = await authorIdentity(request, env); }
+      catch { return reply(401, 'Google 로그인이 만료되었습니다. 다시 로그인해 주세요.'); }
+      const isAdmin = Boolean(author?.admin);
+      await env.DB.prepare('INSERT INTO feedback (id, type, nickname, message, book_id, page_url, visibility, is_admin, owner_hash, email, author_sub) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING')
+        .bind(data.id, data.type, isAdmin ? '관리자' : data.nickname, data.message, data.bookId, data.pageUrl, data.visibility, Number(isAdmin), owner, data.email, author?.sub ?? null).run();
       return reply(201);
     } catch {
       // Do not log reader messages or identifying request headers.

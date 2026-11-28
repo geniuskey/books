@@ -1,5 +1,5 @@
 import { ownerHash } from './ownership.js';
-import { verifyAdminToken } from './auth.js';
+import { verifyAdminToken, verifyGoogleToken } from './auth.js';
 
 export async function inbox(request, env, headers) {
   const url = new URL(request.url);
@@ -23,19 +23,28 @@ export async function inbox(request, env, headers) {
       if ((type && !['error', 'request', 'cheer'].includes(type)) || !/^\d{1,5}$/.test(page) || !['all', 'public', 'private'].includes(scope)) {
         return reply(400, { error: '검색 조건을 확인해 주세요.' });
       }
-      let owner;
+      let owner, sub;
       if (mine) {
+        // A Google sign-in finds posts from every device; the browser key finds anonymous ones.
+        const bearer = request.headers.get('Authorization');
+        if (bearer !== null) {
+          const token = bearer.match(/^Bearer ([^\s]+)$/)?.[1];
+          if (!env.GOOGLE_CLIENT_ID || !token || token.length > 8192) return reply(401, { error: 'Google 로그인이 만료되었습니다. 다시 로그인해 주세요.' });
+          try { sub = (await verifyGoogleToken(token, env.GOOGLE_CLIENT_ID)).sub; }
+          catch { return reply(401, { error: 'Google 로그인이 만료되었습니다. 다시 로그인해 주세요.' }); }
+        }
         try { owner = await ownerHash(request); } catch {}
-        if (!owner) return reply(401, { error: '이 브라우저의 내 글 확인 정보가 없습니다.' });
+        if (!owner && !sub) return reply(401, { error: '이 브라우저의 내 글 확인 정보가 없습니다.' });
       }
-      const conditions = mine ? ['owner_hash = ?'] : admin ? [] : ["visibility = 'public'"];
+      const mineCondition = owner && sub ? '(owner_hash = ? OR author_sub = ?)' : owner ? 'owner_hash = ?' : 'author_sub = ?';
+      const conditions = mine ? [mineCondition] : admin ? [] : ["visibility = 'public'"];
       if (admin && ['public', 'private'].includes(scope)) conditions.push(`visibility = '${scope}'`);
-      const args = mine ? [owner] : [];
+      const args = mine ? [owner, sub].filter(Boolean) : [];
       if (type) { conditions.push('type = ?'); args.push(type); }
       const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
       // Public rows intentionally omit page URLs, private state and moderation data.
       const columns = admin ? 'id, type, nickname, message, book_id, page_url, visibility, created_at, email' : mine ? 'id, type, nickname, message, book_id, visibility, created_at' : 'id, type, nickname, message, book_id, created_at';
-      const counts = ', is_admin, (SELECT COUNT(*) FROM feedback_likes WHERE feedback_id = feedback.id) AS like_count, (SELECT COUNT(*) FROM feedback_comments WHERE feedback_id = feedback.id) AS comment_count, EXISTS(SELECT 1 FROM feedback_likes WHERE feedback_id = feedback.id AND visitor_id = ?) AS liked';
+      const counts = ', is_admin, author_sub IS NOT NULL AS google, (SELECT COUNT(*) FROM feedback_likes WHERE feedback_id = feedback.id) AS like_count, (SELECT COUNT(*) FROM feedback_comments WHERE feedback_id = feedback.id) AS comment_count, EXISTS(SELECT 1 FROM feedback_likes WHERE feedback_id = feedback.id AND visitor_id = ?) AS liked';
       const { results } = await env.DB.prepare(`SELECT ${columns}${counts} FROM feedback${where} ORDER BY created_at DESC, id DESC LIMIT 21 OFFSET ?`).bind(visitorId, ...args, Number(page) * 20).all();
       // Only the aggregate includes private posts; their contents remain authenticated.
       const { results: totals } = await env.DB.prepare('SELECT COUNT(*) AS total FROM feedback').bind().all();

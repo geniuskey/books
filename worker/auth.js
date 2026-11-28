@@ -1,8 +1,10 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
+const ADMIN_EMAIL = 'geniuskey@gmail.com';
 
-export async function verifyAdminToken(token, clientId, keys = googleKeys) {
+// Any Google account with a verified email address.
+export async function verifyGoogleToken(token, clientId, keys = googleKeys) {
   const { payload } = await jwtVerify(token, keys, {
     algorithms: ['RS256'],
     issuer: ['https://accounts.google.com', 'accounts.google.com'],
@@ -10,18 +12,22 @@ export async function verifyAdminToken(token, clientId, keys = googleKeys) {
     requiredClaims: ['exp', 'iat', 'sub', 'email', 'email_verified'],
     maxTokenAge: '2 hours',
   });
-  if (payload.email_verified !== true || payload.email !== 'geniuskey@gmail.com') {
-    throw new Error('Not an administrator');
-  }
+  if (payload.email_verified !== true || typeof payload.sub !== 'string' || !payload.sub) throw new Error('Unverified account');
   return payload;
 }
 
-// No credentials means an ordinary reader; supplied credentials must be valid.
-export async function authorIsAdmin(request, env) {
+export async function verifyAdminToken(token, clientId, keys = googleKeys) {
+  const payload = await verifyGoogleToken(token, clientId, keys);
+  if (payload.email !== ADMIN_EMAIL) throw new Error('Not an administrator');
+  return payload;
+}
+
+// No credentials means an anonymous reader; supplied credentials must be a valid Google sign-in.
+export async function authorIdentity(request, env) {
   const authorization = request.headers.get('Authorization');
-  if (authorization === null) return false;
+  if (authorization === null) return null;
   const token = authorization.match(/^Bearer ([^\s]+)$/)?.[1];
   if (!env.GOOGLE_CLIENT_ID || !token || token.length > 8192) throw new Error('Invalid credentials');
-  await verifyAdminToken(token, env.GOOGLE_CLIENT_ID);
-  return true;
+  const payload = await verifyGoogleToken(token, env.GOOGLE_CLIENT_ID);
+  return { sub: payload.sub, admin: payload.email === ADMIN_EMAIL };
 }

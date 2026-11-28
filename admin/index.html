@@ -20,12 +20,12 @@
 <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="/css/style.css?v=20261115-wide-home">
 <link rel="stylesheet" href="/css/cover-animations.css?v=20261128-gpu-cover">
-<link rel="stylesheet" href="/css/feedback.css?v=20261105-quiet-actions">
+<link rel="stylesheet" href="/css/feedback.css?v=20261128-google-readers">
 <script src="/js/core.js?v=20261112-coffee" defer></script>
 <script src="/js/feedback-owner.js?v=20261018-email-badges" defer></script>
-<script src="/js/feedback-inbox.js?v=20261104-admin-only" defer></script>
-<script src="/js/feedback.js?v=20261104-admin-only" defer></script>
-<script src="/js/feedback-ui.js?v=20261018-email-badges" defer></script>
+<script src="/js/feedback-inbox.js?v=20261128-google-readers" defer></script>
+<script src="/js/feedback.js?v=20261128-google-readers" defer></script>
+<script src="/js/feedback-ui.js?v=20261128-google-readers" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "게시판 관리 · Books", "url": "https://books.euiyun.com/admin/", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Books · 인터랙티브 교과서 시리즈", "url": "https://books.euiyun.com/"}}</script>
 </head>
 <body class="feedback-page">
@@ -56,7 +56,7 @@
         </div>
         <div class="feedback-form-row">
         <label>관련 책 <span>(선택)</span><select name="bookId" id="feedback-book"><option value="">시리즈 전체</option></select></label>
-        <label>공개 범위<select name="visibility" required><option value="private">비공개 · 나와 저자</option><option value="public">공개 · 모든 독자</option></select></label>
+        <label>공개 범위<select name="visibility" required><option value="public" selected>공개 · 모든 독자</option><option value="private">비공개 · 나와 저자</option></select></label>
         </div>
         <label>이메일 <span>(선택)</span><input type="email" name="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="feedback-email-guide"></label>
         <p class="feedback-note privacy-note" id="feedback-email-guide">피드백을 메일로 받고 싶은 분은 메일을 남겨주세요. 메일 주소는 관리자만 볼 수 있습니다.</p>

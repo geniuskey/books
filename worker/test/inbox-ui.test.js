@@ -16,13 +16,16 @@ async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, react
   const nodes = new Map();
   const get = id => { if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id); };
   let callback, release, adminRequests = 0;
+  const mineAuth = [];
   const publicItem = { comment_count: commentCount, is_admin: isAdmin, id: 'public', type: 'cheer', nickname: '독자', message: '<img src=x onerror=alert(1)>', created_at: '2026-10-05T00:00:00Z' };
   const privateItem = { ...publicItem, id: 'private', message: '비공개 내용', visibility: 'private' };
   const fetch = async (url, options) => {
     if (/\/api\/feedback\/public\//.test(url)) return reactionFetch(url, options);
     if (url.includes('/api/feedback/mine')) {
-      assert.equal(options.headers['X-Feedback-Owner'], ownerKey);
-      assert.equal(options.headers.Authorization, undefined);
+      assert.equal(options.headers['X-Feedback-Owner'], ownerKey || undefined);
+      if (admin) assert.equal(options.headers.Authorization, undefined);
+      else mineAuth.push(options.headers.Authorization);
+      if (!admin && options.headers.Authorization && !authorized) return { ok: false, status: 401, json: async () => ({ error: 'Google 로그인이 만료되었습니다.' }) };
       if (deferMine) await new Promise(resolve => { release = resolve; });
       return { ok: true, json: async () => ({ items: [privateItem], hasMore: false, total }) };
     }
@@ -41,11 +44,12 @@ async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, react
   const sessionStorage = { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) };
   const context = vm.createContext({ FeedbackOwner: { headers: () => ownerKey ? { 'X-Feedback-Owner': ownerKey } : {} }, atob, sessionStorage, document: { getElementById: get, createElement: () => new Element(), head }, fetch, google, crypto, URL, URLSearchParams, AbortSignal, setTimeout: (fn, delay) => { timers.push({ fn, delay }); return timers.length; }, clearTimeout() {} });
   vm.runInContext(readFileSync(new URL('../../js/feedback-inbox.js', import.meta.url), 'utf8'), context);
-  context.FeedbackInbox.start({ endpoint: 'https://feedback.example/api/feedback', googleClientId: 'client' }, { books: [] }, { admin });
+  const sessions = [];
+  context.FeedbackInbox.start({ endpoint: 'https://feedback.example/api/feedback', googleClientId: 'client' }, { books: [] }, { admin, onSession: (...args) => sessions.push(args) });
   await tick();
   get('admin-login').open = true;
   get('admin-login').events.toggle();
-  return { get, api: context.FeedbackInbox, signIn: (credential = 'signed-token') => callback({ credential }), release: () => release?.(), storage, timers };
+  return { get, mineAuth, sessions, api: context.FeedbackInbox, signIn: (credential = 'signed-token') => callback({ credential }), release: () => release?.(), storage, timers };
 }
 
 test('reader messages are literal text, and a rejected Google account never enters admin mode', async () => {
@@ -180,14 +184,37 @@ test('navigation restores a stored session only after server verification; logou
   assert.equal(loggedOut.api.authHeaders().Authorization, undefined);
 });
 
-test('public pages never restore, offer or keep an admin session', async () => {
+test('public pages never restore an admin session; Google sign-in there is a reader session', async () => {
   const saved = credential(Math.floor(Date.now() / 1000) + 1200);
   const storage = new Map([['feedback-admin-session', saved]]);
   const page = await setup({ storage, admin: false });
   assert.equal(storage.has('feedback-admin-session'), false);
   assert.equal(page.api.authHeaders().Authorization, undefined);
-  assert.throws(() => page.signIn(saved), TypeError, 'Google sign-in must not initialize');
   assert.ok(page.get('inbox-list').children.every(card => card.children[1].textContent !== '비공개 내용'));
+  const reader = `header.${Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 1200, name: '김독자', email: 'reader@example.com' })).toString('base64url')}.signature`;
+  await page.signIn(reader);
+  assert.equal(page.mineAuth.at(-1), `Bearer ${reader}`);
+  assert.equal(storage.get('feedback-reader-session'), reader);
+  assert.equal(storage.has('feedback-admin-session'), false);
+  assert.equal(page.get('reader-signed-in').hidden, false);
+  assert.equal(page.get('reader-name').textContent, '김독자');
+  assert.equal(JSON.stringify(page.sessions.at(-1)), JSON.stringify([true, { reader: true, name: '김독자', email: 'reader@example.com' }]));
+  // The public board stays public even while signed in; my posts use the Google account.
+  page.get('inbox-view').value = 'mine';
+  page.get('inbox-view').events.change(); await tick();
+  assert.equal(page.mineAuth.at(-1), `Bearer ${reader}`);
+  page.get('reader-logout').events.click(); await tick();
+  assert.equal(storage.has('feedback-reader-session'), false);
+  assert.equal(page.api.authHeaders().Authorization, undefined);
+  assert.equal(page.sessions.at(-1)[0], false);
+});
+
+test('a rejected reader token is not kept', async () => {
+  const reader = credential(Math.floor(Date.now() / 1000) + 1200);
+  const storage = new Map([['feedback-reader-session', reader]]);
+  const page = await setup({ storage, admin: false, authorized: false });
+  assert.equal(storage.has('feedback-reader-session'), false);
+  assert.equal(page.api.authHeaders().Authorization, undefined);
 });
 
 test('expired, malformed and server-rejected stored tokens cannot restore admin access', async () => {

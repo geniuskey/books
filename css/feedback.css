@@ -79,6 +79,18 @@
 }
 
 .feedback-page .author-admin { display: inline-flex; align-items: center; padding: 0 7px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 11px; line-height: 1.5; }
+.feedback-page .author-google { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1px solid var(--border); border-radius: 50%; color: var(--text-dim); font: 700 10px/1 system-ui, sans-serif; flex: none; }
+/* Reader Google sign-in: one compact row at the top of the form. */
+.feedback-page .reader-auth { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 12px; }
+.feedback-page .reader-auth .reader-auth-note { flex: 1 1 200px; margin: 0; font-size: 12px; line-height: 1.5; }
+.feedback-page #reader-signin { min-height: 32px; }
+.feedback-page #reader-signin[hidden], .feedback-page #reader-signed-in[hidden] { display: none; }
+.feedback-page #reader-signed-in { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; }
+.feedback-page #reader-signed-in strong { overflow-wrap: anywhere; }
+.feedback-page .feedback-form #reader-logout { min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+.feedback-page .reader-auth #reader-status { flex-basis: 100%; margin: 0; }
+.feedback-page .reader-auth #reader-status:empty { display: none; }
+.feedback-page #reader-signed-in:not([hidden]) ~ .reader-auth-note { display: none; }
 
 /* Board and writing desk: one compact workspace, with the feed first visually. */
 .feedback-page main .wrap { max-width: 1240px; }
