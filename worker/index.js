@@ -4,6 +4,7 @@ import { authorIdentity } from './auth.js';
 import { inbox } from './inbox.js';
 import { reactions } from './reactions.js';
 import { manage } from './manage.js';
+import { notifyAdminOfPost } from './notify.js';
 
 // 출간된 책과 일부 장을 공개한 집필 중인 책. 책의 주소는 서브도메인 전체이거나 서가의 하위 경로다.
 const books = new Map([...catalog.books, ...(catalog.sisterBooks || [])].filter(b => (b.status === 'published' || b.status === 'writing') && b.url).map(b => [b.id, b]));
@@ -98,8 +99,14 @@ export default {
       try { author = await authorIdentity(request, env); }
       catch { return reply(401, 'Google 로그인이 만료되었습니다. 다시 로그인해 주세요.'); }
       const isAdmin = Boolean(author?.admin);
-      await env.DB.prepare('INSERT INTO feedback (id, type, nickname, message, book_id, page_url, visibility, is_admin, owner_hash, email, author_sub) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING')
+      const inserted = await env.DB.prepare('INSERT INTO feedback (id, type, nickname, message, book_id, page_url, visibility, is_admin, owner_hash, email, author_sub) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING')
         .bind(data.id, data.type, isAdmin ? '관리자' : data.nickname, data.message, data.bookId, data.pageUrl, data.visibility, Number(isAdmin), owner, data.email, author?.sub ?? null).run();
+      // Only a newly stored reader post notifies the admin; retries hit ON CONFLICT and change nothing.
+      if (inserted.meta?.changes && !isAdmin) {
+        const book = books.get(data.bookId);
+        const sending = notifyAdminOfPost(env, { ...data, nickname: data.nickname, bookTitle: book?.title || '', signedIn: Boolean(author) });
+        if (ctx?.waitUntil) ctx.waitUntil(sending); else await sending;
+      }
       return reply(201);
     } catch {
       // Do not log reader messages or identifying request headers.

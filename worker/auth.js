@@ -1,7 +1,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
-const ADMIN_EMAIL = 'geniuskey@gmail.com';
+export const ADMIN_EMAIL = 'geniuskey@gmail.com';
 export const isAdminAccount = payload => payload?.email === ADMIN_EMAIL;
 
 // Any Google account with a verified email address.

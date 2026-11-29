@@ -1,3 +1,5 @@
+import { ADMIN_EMAIL } from './auth.js';
+
 // Email the post's author when the admin replies. Only the address the author left on the post is used.
 const SITE = 'https://books.euiyun.com/feedback/?view=mine';
 const escape = text => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -21,5 +23,35 @@ export async function notifyAuthorOfReply(env, { email, post, reply }) {
   } catch (error) {
     // Never log the address or message; the error code is enough to diagnose setup problems.
     console.warn('reply notification failed', error?.code || error?.name);
+  }
+}
+
+const TYPE_LABELS = { error: '오류 제보', request: '의견·건의', cheer: '저자 응원' };
+const BURST_WINDOW_MS = 10 * 60 * 1000;
+const BURST_LIMIT = 10;
+
+export function newPostEmail({ id, type, nickname, message, visibility, bookTitle, pageUrl, email, signedIn }) {
+  const label = TYPE_LABELS[type] || '의견';
+  const author = `${nickname || '익명'}${signedIn ? ' (Google 로그인)' : ''}`;
+  const where = [bookTitle || '시리즈 전체', pageUrl].filter(Boolean).join(' · ');
+  const admin = 'https://books.euiyun.com/admin/';
+  const facts = [['종류', label], ['공개', visibility === 'public' ? '공개' : '비공개'], ['작성자', author], ['책', where], ['답장 이메일', email || '없음']];
+  const text = `${facts.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${message}\n\n관리 페이지: ${admin}\n글 ID: ${id}${email ? '\n\n이 메일에 답장하면 작성자에게 바로 갑니다.' : ''}`;
+  const html = `<table style="border-collapse:collapse;font-size:14px">${facts.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${k}</td><td>${escape(v)}</td></tr>`).join('')}</table>
+<blockquote style="margin:16px 0;padding:8px 12px;border-left:3px solid #b5562f;white-space:pre-wrap">${escape(message)}</blockquote>
+<p><a href="${admin}">관리 페이지에서 보기</a>${email ? ' · 이 메일에 답장하면 작성자에게 바로 갑니다.' : ''}</p>`;
+  return { to: ADMIN_EMAIL, subject: `[Books] 새 ${label}: ${excerpt(message.replace(/\s+/g, ' '), 40)}`, text, html, ...(email ? { replyTo: email } : {}) };
+}
+
+// New reader posts. A burst guard keeps a flood of submissions from flooding the inbox and the send quota.
+export async function notifyAdminOfPost(env, post) {
+  if (!env.EMAIL || !env.NOTIFY_FROM) return;
+  try {
+    const since = new Date(Date.now() - BURST_WINDOW_MS).toISOString();
+    const { results } = await env.DB.prepare('SELECT COUNT(*) AS n FROM feedback WHERE created_at > ? AND is_admin = 0').bind(since).all();
+    if (results[0].n > BURST_LIMIT) { console.warn('new post notification skipped: burst'); return; }
+    await env.EMAIL.send({ from: { email: env.NOTIFY_FROM, name: 'Books 독자 의견' }, ...newPostEmail(post) });
+  } catch (error) {
+    console.warn('new post notification failed', error?.code || error?.name);
   }
 }

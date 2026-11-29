@@ -123,3 +123,40 @@ test('optional email is trimmed and saved, invalid addresses are rejected', asyn
   }
   db.close();
 });
+
+test('a new reader post emails the admin once, with the reader as reply-to; bursts and failures never block posting', async () => {
+  const { db, env, post } = setup();
+  env.DB = { prepare: sql => ({ bind: (...args) => ({
+    run: async () => ({ meta: { changes: db.prepare(sql).run(...args).changes } }),
+    all: async () => ({ results: db.prepare(sql).all(...args) }),
+  }) }) };
+  const sent = [];
+  env.NOTIFY_FROM = 'noreply@books.euiyun.com';
+  env.EMAIL = { send: async mail => { sent.push(mail); } };
+  const data = { ...payload(), type: 'error', nickname: '독자<b>', email: 'reader@example.com', message: '3장 그림이\n<script>깨져요</script>', visibility: 'private' };
+  assert.equal((await post(data)).status, 201);
+  assert.equal((await post(data)).status, 201); // retry: no second email
+  assert.equal(sent.length, 1);
+  const [mail] = sent;
+  assert.equal(mail.to, 'geniuskey@gmail.com');
+  assert.equal(mail.replyTo, 'reader@example.com');
+  assert.equal(mail.from.email, 'noreply@books.euiyun.com');
+  assert.match(mail.subject, /^\[Books\] 새 오류 제보: 3장 그림이 <script>/);
+  assert.ok(mail.text.includes('비공개') && mail.text.includes('독자<b>'));
+  assert.ok(mail.html.includes('&lt;script&gt;') && !mail.html.includes('<script>') && mail.html.includes('독자&lt;b&gt;'));
+  // No reader email: no reply-to.
+  await post({ ...payload(), message: '익명 응원' });
+  assert.equal(Object.hasOwn(sent.at(-1), 'replyTo'), false);
+  // A burst of posts stops notifying but keeps storing.
+  for (let i = 0; i < 12; i++) assert.equal((await post({ ...payload(), message: `도배 ${i}` })).status, 201);
+  assert.ok(sent.length <= 11);
+  // A failed send never fails the post.
+  db.exec('DELETE FROM feedback');
+  env.EMAIL = { send: async () => { throw Object.assign(new Error('x'), { code: 'E_DAILY_LIMIT_EXCEEDED' }); } };
+  const { mock } = await import('node:test');
+  const warn = mock.method(console, 'warn', () => {});
+  assert.equal((await post({ ...payload(), email: 'reader@example.com' })).status, 201);
+  assert.ok(!JSON.stringify(warn.mock.calls).includes('reader@example.com'));
+  warn.mock.restore();
+  db.close();
+});
