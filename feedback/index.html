@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/css/feedback.css?v=20261128-google-readers">
 <script src="/js/core.js?v=20261112-coffee" defer></script>
 <script src="/js/feedback-owner.js?v=20261018-email-badges" defer></script>
-<script src="/js/feedback-inbox.js?v=20261129-private-threads" defer></script>
+<script src="/js/feedback-inbox.js?v=20261129-reply-mail" defer></script>
 <script src="/js/feedback.js?v=20261128-google-readers" defer></script>
 <script src="/js/feedback-ui.js?v=20261128-google-readers" defer></script>
 <script>try { sessionStorage.removeItem("feedback-admin-session"); } catch (e) {}</script>
@@ -63,7 +63,7 @@
         <label>공개 범위<select name="visibility" required><option value="public" selected>공개 · 모든 독자</option><option value="private">비공개 · 나와 저자</option></select></label>
         </div>
         <label>이메일 <span>(선택)</span><input type="email" name="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="feedback-email-guide"></label>
-        <p class="feedback-note privacy-note" id="feedback-email-guide">피드백을 메일로 받고 싶은 분은 메일을 남겨주세요. 메일 주소는 관리자만 볼 수 있습니다.</p>
+        <p class="feedback-note privacy-note" id="feedback-email-guide">관리자가 답글을 달면 이 주소로 알려 드립니다. 메일 주소는 관리자만 볼 수 있습니다.</p>
         <label>내용<textarea name="message" required maxlength="3000" rows="4" placeholder="어떤 점이 좋았나요? 어려웠던 설명이나 개선 아이디어도 편하게 남겨 주세요." aria-describedby="feedback-count feedback-privacy"></textarea></label>
         <p class="feedback-note privacy-note" id="feedback-privacy">게시판에 공개됩니다. 개인 정보는 적지 마세요.</p>
         <div class="feedback-form-foot"><span id="feedback-count">0 / 3,000자</span><button id="feedback-submit" type="submit" disabled>보내기</button></div>

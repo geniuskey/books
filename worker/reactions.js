@@ -1,11 +1,12 @@
 import { authorIdentity } from './auth.js';
 import { ownerHash } from './ownership.js';
+import { notifyAuthorOfReply } from './notify.js';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const visible = "SELECT id FROM feedback WHERE id = ? AND visibility = 'public'";
 // A thread keeps the visibility it was authorized under, so a concurrent change cannot widen access.
 const thread = 'SELECT id FROM feedback WHERE id = ? AND visibility = ?';
 
-export async function reactions(request, env, headers, match, readBody) {
+export async function reactions(request, env, headers, match, readBody, ctx) {
   const [, id, kind] = match;
   const reply = (status, data) => new Response(JSON.stringify(data), { status, headers });
   const allowed = kind === 'comments' ? ['GET', 'POST'] : ['GET', 'PUT', 'DELETE'];
@@ -56,6 +57,14 @@ export async function reactions(request, env, headers, match, readBody) {
       const isAdmin = Boolean(author?.admin);
       // Recheck visibility in the write itself, including concurrent moderation.
       const result = await env.DB.prepare(`INSERT INTO feedback_comments (id, feedback_id, nickname, message, is_admin, author_sub) SELECT ?, id, ?, ?, ?, ? FROM feedback WHERE id = ? AND visibility = ? ON CONFLICT(id) DO NOTHING`).bind(commentId, isAdmin ? '관리자' : nickname.trim(), message.trim(), Number(isAdmin), author?.sub ?? null, id, parent.visibility).run();
+      if (result.meta.changes && isAdmin) {
+        // Notify once per new admin reply (retries hit ON CONFLICT and change nothing) without delaying the response.
+        const post = (await env.DB.prepare('SELECT message, email FROM feedback WHERE id = ? AND is_admin = 0').bind(id).all()).results[0];
+        if (post?.email) {
+          const sending = notifyAuthorOfReply(env, { email: post.email, post: post.message, reply: message.trim() });
+          if (ctx?.waitUntil) ctx.waitUntil(sending); else await sending;
+        }
+      }
       if (!result.meta.changes) {
         const existing = await env.DB.prepare(`SELECT id FROM feedback_comments WHERE id = ? AND feedback_id IN (${thread})`).bind(commentId, id, parent.visibility).all();
         if (!existing.results.length) return missing();

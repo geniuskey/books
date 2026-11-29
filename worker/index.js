@@ -48,7 +48,7 @@ export async function readBody(request) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin');
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
     const headers = {
@@ -67,7 +67,7 @@ export default {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: { ...headers, 'Access-Control-Allow-Methods': reaction ? 'GET, POST, PUT, DELETE, OPTIONS' : isInbox ? 'GET, OPTIONS' : 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Feedback-Owner' } });
     }
-    if (reaction) return reactions(request, env, headers, reaction, readBody);
+    if (reaction) return reactions(request, env, headers, reaction, readBody, ctx);
     if (isInbox) {
       try {
         const { success } = await env.INBOX_REQUESTS.limit({ key: `inbox:${request.headers.get('CF-Connecting-IP') || 'local'}` });

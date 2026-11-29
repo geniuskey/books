@@ -57,6 +57,8 @@ globalThis.FeedbackInbox = (() => {
     const status = $('inbox-status');
     const login = $('admin-login');
     const scope = $('inbox-scope');
+    // Reply notification emails link straight to the reader's own posts.
+    try { if (new URLSearchParams(globalThis.location?.search || '').get('view') === 'mine') $('inbox-view').value = 'mine'; } catch {}
     const sessionKey = admin ? 'feedback-admin-session' : 'feedback-reader-session';
     const authStatus = () => $(admin ? 'admin-status' : 'reader-status');
     const verifyPath = admin ? '/api/admin/feedback?page=0' : '/api/feedback/mine?page=0';

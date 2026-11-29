@@ -107,3 +107,37 @@ test('formerly hidden public posts allow comments and likes', async () => {
   assert.equal((await request(`${path}/likes`, 'PUT', { visitorId: crypto.randomUUID() })).status, 200);
   db.close();
 });
+
+test('only a new admin reply emails the post author, once, and never breaks the reply', async () => {
+  const { generateKeyPair, exportJWK, SignJWT } = await import('jose');
+  const { mock } = await import('node:test');
+  const { privateKey, publicKey } = await generateKeyPair('RS256');
+  const jwk = { ...await exportJWK(publicKey), kid: 'k', alg: 'RS256', use: 'sig' };
+  const restore = mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({ keys: [jwk] }), { headers: { 'Content-Type': 'application/json' } }));
+  const sign = email => new SignJWT({ email, email_verified: true }).setProtectedHeader({ alg: 'RS256', kid: 'k' }).setIssuer('https://accounts.google.com').setAudience('client').setSubject(email).setIssuedAt().setExpirationTime('1h').sign(privateKey);
+  const { db, env, request, id } = setup();
+  db.prepare("UPDATE feedback SET email = 'reader@example.com', message = '<원글>' WHERE id = ?").run(id);
+  const sent = [];
+  env.GOOGLE_CLIENT_ID = 'client';
+  env.NOTIFY_FROM = 'noreply@euiyun.com';
+  env.EMAIL = { send: async mail => { sent.push(mail); } };
+  const admin = await sign('geniuskey@gmail.com'), reader = await sign('reader@gmail.com');
+  const reply = (credential, commentId = crypto.randomUUID()) => request(`/api/feedback/${id}/comments`, 'POST', { id: commentId, message: '답변 <b>드립니다</b>' }, { Authorization: `Bearer ${credential}` });
+  const retried = crypto.randomUUID();
+  assert.equal((await reply(admin, retried)).status, 201);
+  assert.equal((await reply(admin, retried)).status, 201);
+  assert.equal((await reply(reader)).status, 201);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'reader@example.com');
+  assert.equal(sent[0].from.email, 'noreply@euiyun.com');
+  assert.ok(sent[0].text.includes('답변 <b>드립니다</b>'));
+  assert.ok(sent[0].html.includes('답변 &lt;b&gt;드립니다&lt;/b&gt;') && sent[0].html.includes('&lt;원글&gt;'));
+  env.EMAIL = { send: async () => { throw Object.assign(new Error('x'), { code: 'E_RECIPIENT_PLAN_RESTRICTED' }); } };
+  const warn = mock.method(console, 'warn', () => {});
+  assert.equal((await reply(admin)).status, 201);
+  assert.ok(!JSON.stringify(warn.mock.calls).includes('reader@example.com'));
+  delete env.EMAIL;
+  assert.equal((await reply(admin)).status, 201);
+  warn.mock.restore(); restore.mock.restore();
+  db.close();
+});
