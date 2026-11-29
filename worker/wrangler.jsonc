@@ -7,9 +7,9 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://books.euiyun.com",
     "GOOGLE_CLIENT_ID": "1096392442707-8invmdo5vadvh6anbr04ocm9d26aecj1.apps.googleusercontent.com",
-    "NOTIFY_FROM": "noreply@euiyun.com"
+    "NOTIFY_FROM": "noreply@books.euiyun.com"
   },
-  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@euiyun.com"] }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@books.euiyun.com"] }],
   "d1_databases": [{
     "binding": "DB",
     "database_name": "books-feedback",

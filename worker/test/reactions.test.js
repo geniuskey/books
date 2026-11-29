@@ -119,7 +119,7 @@ test('only a new admin reply emails the post author, once, and never breaks the 
   db.prepare("UPDATE feedback SET email = 'reader@example.com', message = '<원글>' WHERE id = ?").run(id);
   const sent = [];
   env.GOOGLE_CLIENT_ID = 'client';
-  env.NOTIFY_FROM = 'noreply@euiyun.com';
+  env.NOTIFY_FROM = 'noreply@books.euiyun.com';
   env.EMAIL = { send: async mail => { sent.push(mail); } };
   const admin = await sign('geniuskey@gmail.com'), reader = await sign('reader@gmail.com');
   const reply = (credential, commentId = crypto.randomUUID()) => request(`/api/feedback/${id}/comments`, 'POST', { id: commentId, message: '답변 <b>드립니다</b>' }, { Authorization: `Bearer ${credential}` });
@@ -129,7 +129,7 @@ test('only a new admin reply emails the post author, once, and never breaks the 
   assert.equal((await reply(reader)).status, 201);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'reader@example.com');
-  assert.equal(sent[0].from.email, 'noreply@euiyun.com');
+  assert.equal(sent[0].from.email, 'noreply@books.euiyun.com');
   assert.ok(sent[0].text.includes('답변 <b>드립니다</b>'));
   assert.ok(sent[0].html.includes('답변 &lt;b&gt;드립니다&lt;/b&gt;') && sent[0].html.includes('&lt;원글&gt;'));
   env.EMAIL = { send: async () => { throw Object.assign(new Error('x'), { code: 'E_RECIPIENT_PLAN_RESTRICTED' }); } };
