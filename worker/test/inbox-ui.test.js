@@ -12,15 +12,16 @@ class Element {
   replaceChildren(...children) { this.children = children; }
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
-async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, reactionFetch, commentCount = 0, storage = new Map(), total = 42, ownerKey = "", deferMine = false, admin = true, adminAccount = false } = {}) {
+async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, reactionFetch, commentCount = 0, storage = new Map(), total = 42, ownerKey = "", deferMine = false, admin = true, adminAccount = false, mine = 0, manageFetch } = {}) {
   const nodes = new Map();
   const get = id => { if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id); };
   let callback, release, adminRequests = 0;
   const mineAuth = [], assigned = [];
-  const publicItem = { comment_count: commentCount, is_admin: isAdmin, id: 'public', type: 'cheer', nickname: '독자', message: '<img src=x onerror=alert(1)>', created_at: '2026-10-05T00:00:00Z' };
+  const publicItem = { mine, comment_count: commentCount, is_admin: isAdmin, id: 'public', type: 'cheer', nickname: '독자', message: '<img src=x onerror=alert(1)>', created_at: '2026-10-05T00:00:00Z' };
   const privateItem = { ...publicItem, id: 'private', message: '비공개 내용', visibility: 'private' };
   const fetch = async (url, options) => {
     if (/\/api\/feedback\/public\//.test(url)) return reactionFetch(url, options);
+    if (['PATCH', 'DELETE'].includes(options.method)) return manageFetch(url, options);
     if (url.includes('/api/feedback/mine')) {
       assert.equal(options.headers['X-Feedback-Owner'], ownerKey || undefined);
       if (admin) assert.equal(options.headers.Authorization, undefined);
@@ -29,7 +30,7 @@ async function setup({ deferAdmin = false, authorized = true, isAdmin = 0, react
       if (deferMine) await new Promise(resolve => { release = resolve; });
       return { ok: true, json: async () => ({ items: [privateItem], hasMore: false, total, ...(adminAccount && options.headers.Authorization ? { admin: true } : {}) }) };
     }
-    assert.equal(options.headers['X-Feedback-Owner'], undefined);
+    if (options.headers.Authorization) assert.equal(options.headers['X-Feedback-Owner'], undefined); // admin listings never carry the browser key
     if (options.headers.Authorization) {
       if (!authorized) return { ok: false, status: 401, json: async () => ({ error: '관리자가 아닙니다.' }) };
       adminRequests++;
@@ -282,4 +283,28 @@ test('my posts without a browser key explain why old posts cannot be recovered',
   page.get('inbox-view').events.change(); await tick();
   assert.equal(page.get('inbox-list').children.length, 0);
   assert.match(page.get('inbox-status').textContent, /기능 추가 전에/);
+});
+
+test('own posts offer edit and a two-step delete; others only see controls as admin', async () => {
+  const calls = [];
+  const manageFetch = async (url, options) => { calls.push([options.method, url, options.body]); return { ok: true, json: async () => ({ ok: true, edited_at: '2026-11-29T00:00:00Z' }) }; };
+  const page = await setup({ admin: false, mine: 1, manageFetch, ownerKey: '3'.repeat(64) });
+  const card = page.get('inbox-list').children[0];
+  const manage = card.children[0].children.find(child => child.className === 'inbox-manage');
+  const [edit, remove] = manage.children;
+  assert.equal(edit.textContent, '수정');
+  edit.events.click();
+  const editor = card.children[1].children[0];
+  editor.children[0].value = '고친 내용';
+  await editor.children[1].events.click();
+  assert.deepEqual(calls[0].slice(0, 2), ['PATCH', 'https://feedback.example/api/feedback/public']);
+  assert.equal(JSON.parse(calls[0][2]).message, '고친 내용');
+  assert.equal(card.children[1].textContent, '고친 내용');
+  await remove.events.click();
+  assert.equal(calls.length, 1, 'first click only arms delete');
+  assert.equal(remove.textContent, '정말 삭제');
+  await remove.events.click();
+  assert.equal(calls[1][0], 'DELETE');
+  const other = await setup({ admin: false });
+  assert.ok(!other.get('inbox-list').children[0].children[0].children.some(child => child.className === 'inbox-manage'));
 });

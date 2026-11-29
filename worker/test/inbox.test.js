@@ -32,6 +32,7 @@ function setup() {
   db.exec(readFileSync(new URL('../migrations/0005_feedback_owner.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0006_feedback_email.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0007_google_authors.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../migrations/0008_edit_delete.sql', import.meta.url), 'utf8'));
   const publicId = crypto.randomUUID();
   const hiddenId = crypto.randomUUID();
   const insert = db.prepare('INSERT INTO feedback(id,type,message,visibility,is_hidden,page_url) VALUES (?, ?, ?, ?, ?, ?)');
@@ -273,5 +274,93 @@ test('private posts have a thread only their author and the admin can read and w
   const mine = await (await request('/api/feedback/mine', reader)).json();
   assert.equal(mine.items.find(i => i.id === signedPost).comment_count, 2);
   assert.ok(!JSON.stringify(await (await request('/api/feedback/public')).json()).includes('관리자 답변'));
+  db.close();
+});
+
+test('authors edit and delete their own posts and comments; the admin can only delete others', async () => {
+  const { db, env, request } = setup();
+  env.SUBMISSIONS = env.TOTAL_SUBMISSIONS = { limit: async () => ({ success: true }) };
+  const admin = await token();
+  const reader = await token({ email: 'reader@gmail.com', sub: 'reader' });
+  const stranger = await token({ email: 'other@gmail.com', sub: 'stranger' });
+  const key = 'f'.repeat(64), otherKey = '1'.repeat(64);
+  const json = { 'Content-Type': 'application/json' };
+  const owner = k => ({ 'X-Feedback-Owner': k });
+  const create = async (credential, headers = {}, visibility = 'public') => {
+    const id = crypto.randomUUID();
+    assert.equal((await request('/api/feedback', credential, { method: 'POST', headers: { ...json, ...headers }, body: JSON.stringify({ id, type: 'request', message: '원래 글', visibility }) })).status, 201);
+    return id;
+  };
+  const patch = (path, credential, headers, body) => request(path, credential, { method: 'PATCH', headers: { ...json, ...headers }, body: JSON.stringify(body) });
+  const remove = (path, credential, headers = {}) => request(path, credential, { method: 'DELETE', headers });
+
+  const anonymous = await create(undefined, owner(key));
+  const signed = await create(reader);
+  // Only the author may edit; visibility cannot be changed through an edit.
+  for (const [credential, headers] of [[undefined, {}], [undefined, owner(otherKey)], [stranger, {}], [admin, {}]]) {
+    assert.equal((await patch(`/api/feedback/${anonymous}`, credential, headers, { message: '탈취' })).status, 404);
+  }
+  assert.equal((await patch(`/api/feedback/${anonymous}`, undefined, owner(key), { message: '고친 글', type: 'error', visibility: 'private' })).status, 200);
+  assert.equal((await patch(`/api/feedback/${signed}`, reader, {}, { message: '   ' })).status, 400);
+  assert.equal((await patch(`/api/feedback/${signed}`, reader, {}, { message: '다른 기기에서 고침' })).status, 200);
+  const row = db.prepare('SELECT message, type, visibility, edited_at FROM feedback WHERE id = ?').get(anonymous);
+  assert.deepEqual([row.message, row.type, row.visibility], ['고친 글', 'error', 'public']);
+  assert.ok(row.edited_at);
+  // The board marks only the requester's own posts, without exposing identifiers.
+  const board = await (await request('/api/feedback/public', undefined, { headers: owner(key) })).json();
+  assert.deepEqual(board.items.filter(i => i.mine === 1).map(i => i.id), [anonymous]);
+  assert.equal(board.items.find(i => i.id === anonymous).edited_at, row.edited_at);
+  const asReader = await (await request('/api/feedback/public', reader)).json();
+  assert.deepEqual(asReader.items.filter(i => i.mine === 1).map(i => i.id), [signed]);
+  assert.ok(!JSON.stringify(asReader).includes('"reader"'));
+
+  // Comments: anonymous comment owned via the browser key.
+  const commentId = crypto.randomUUID();
+  await request(`/api/feedback/${signed}/comments`, undefined, { method: 'POST', headers: { ...json, ...owner(otherKey) }, body: JSON.stringify({ id: commentId, message: '댓글' }) });
+  const commentPath = `/api/feedback/${signed}/comments/${commentId}`;
+  assert.equal((await patch(commentPath, reader, {}, { message: '남의 댓글 수정' })).status, 404);
+  assert.equal((await patch(commentPath, undefined, owner(otherKey), { message: 'x'.repeat(1001) })).status, 400);
+  assert.equal((await patch(commentPath, undefined, owner(otherKey), { message: '고친 댓글' })).status, 200);
+  const thread = await (await request(`/api/feedback/${signed}/comments`, undefined, { headers: owner(otherKey) })).json();
+  assert.equal(thread.items[0].message, '고친 댓글');
+  assert.equal(thread.items[0].mine, 1);
+  assert.ok(thread.items[0].edited_at);
+  assert.equal((await (await request(`/api/feedback/${signed}/comments`)).json()).items[0].mine, 0);
+  assert.equal((await remove(commentPath, stranger)).status, 404);
+  assert.equal((await remove(commentPath, admin)).status, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM feedback_comments WHERE id = ?').get(commentId).n, 0);
+  // A comment cannot be addressed through another post.
+  const otherComment = crypto.randomUUID();
+  await request(`/api/feedback/${signed}/comments`, undefined, { method: 'POST', headers: { ...json, ...owner(key) }, body: JSON.stringify({ id: otherComment, message: '댓글' }) });
+  assert.equal((await remove(`/api/feedback/${anonymous}/comments/${otherComment}`, undefined, owner(key))).status, 404);
+
+  // Deleting a post removes its thread and likes; strangers cannot, the author and the admin can.
+  await request(`/api/feedback/${signed}/likes`, undefined, { method: 'PUT', headers: json, body: JSON.stringify({ visitorId: crypto.randomUUID() }) });
+  assert.equal((await remove(`/api/feedback/${signed}`, stranger)).status, 404);
+  assert.equal((await remove(`/api/feedback/${signed}`, undefined, owner(otherKey))).status, 404);
+  assert.equal((await remove(`/api/feedback/${signed}`, reader)).status, 200);
+  for (const table of ['feedback', 'feedback_comments', 'feedback_likes']) {
+    assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ${table === 'feedback' ? 'id' : 'feedback_id'} = ?`).get(signed).n, 0);
+  }
+  assert.equal((await remove(`/api/feedback/${anonymous}`, admin)).status, 200);
+  assert.equal((await remove(`/api/feedback/${anonymous}`, admin)).status, 404);
+  assert.equal((await remove(`/api/feedback/${crypto.randomUUID()}`, 'forged')).status, 401);
+  const preflight = await request(`/api/feedback/${anonymous}`, undefined, { method: 'OPTIONS' });
+  assert.match(preflight.headers.get('Access-Control-Allow-Methods'), /PATCH/);
+  db.close();
+});
+
+test('private thread comments stay unreachable for edits by outsiders', async () => {
+  const { db, env, request } = setup();
+  env.SUBMISSIONS = env.TOTAL_SUBMISSIONS = { limit: async () => ({ success: true }) };
+  const admin = await token();
+  const stranger = await token({ email: 'other@gmail.com', sub: 'stranger' });
+  const json = { 'Content-Type': 'application/json' };
+  const post = crypto.randomUUID(), reply = crypto.randomUUID();
+  await request('/api/feedback', undefined, { method: 'POST', headers: { ...json, 'X-Feedback-Owner': '2'.repeat(64) }, body: JSON.stringify({ id: post, type: 'request', message: '비공개', visibility: 'private' }) });
+  await request(`/api/feedback/${post}/comments`, admin, { method: 'POST', headers: json, body: JSON.stringify({ id: reply, message: '관리자 답변' }) });
+  assert.equal((await request(`/api/feedback/${post}/comments/${reply}`, stranger, { method: 'DELETE' })).status, 404);
+  assert.equal((await request(`/api/feedback/${post}/comments/${reply}`, admin, { method: 'PATCH', headers: json, body: JSON.stringify({ message: '수정한 답변' }) })).status, 200);
+  assert.equal(db.prepare('SELECT message FROM feedback_comments WHERE id = ?').get(reply).message, '수정한 답변');
   db.close();
 });

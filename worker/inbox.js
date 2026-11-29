@@ -1,16 +1,18 @@
 import { ownerHash } from './ownership.js';
 import { verifyAdminToken, verifyGoogleToken, isAdminAccount } from './auth.js';
+import { mineColumn } from './manage.js';
 
 export async function inbox(request, env, headers) {
   const url = new URL(request.url);
   const mine = url.pathname === '/api/feedback/mine';
   const admin = url.pathname.startsWith('/api/admin/');
   const reply = (status, data) => new Response(JSON.stringify(data), { status, headers });
+  let adminSub = null;
   if (admin) {
     if (!env.GOOGLE_CLIENT_ID) return reply(503, { error: '관리자 로그인을 준비 중입니다.' });
     const token = request.headers.get('Authorization')?.match(/^Bearer ([^\s]+)$/)?.[1];
     if (!token || token.length > 8192) return reply(401, { error: '관리자 Google 로그인이 필요합니다.' });
-    try { await verifyAdminToken(token, env.GOOGLE_CLIENT_ID); }
+    try { adminSub = (await verifyAdminToken(token, env.GOOGLE_CLIENT_ID)).sub; }
     catch { return reply(401, { error: '관리자 계정으로 다시 로그인해 주세요.' }); }
   }
   try {
@@ -35,7 +37,14 @@ export async function inbox(request, env, headers) {
         }
         try { owner = await ownerHash(request); } catch {}
         if (!owner && !sub) return reply(401, { error: '이 브라우저의 내 글 확인 정보가 없습니다.' });
-      }
+      } else if (!admin) {
+        // Optional on the public board, only to mark the reader's own posts as editable; bad credentials are ignored.
+        try { owner = await ownerHash(request); } catch {}
+        const bearer = request.headers.get('Authorization')?.match(/^Bearer ([^\s]+)$/)?.[1];
+        if (bearer && env.GOOGLE_CLIENT_ID && bearer.length <= 8192) {
+          try { sub = (await verifyGoogleToken(bearer, env.GOOGLE_CLIENT_ID)).sub; } catch {}
+        }
+      } else sub = adminSub;
       const mineCondition = owner && sub ? '(owner_hash = ? OR author_sub = ?)' : owner ? 'owner_hash = ?' : 'author_sub = ?';
       const conditions = mine ? [mineCondition] : admin ? [] : ["visibility = 'public'"];
       if (admin && ['public', 'private'].includes(scope)) conditions.push(`visibility = '${scope}'`);
@@ -44,8 +53,9 @@ export async function inbox(request, env, headers) {
       const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
       // Public rows intentionally omit page URLs, private state and moderation data.
       const columns = admin ? 'id, type, nickname, message, book_id, page_url, visibility, created_at, email' : mine ? 'id, type, nickname, message, book_id, visibility, created_at' : 'id, type, nickname, message, book_id, created_at';
-      const counts = ', is_admin, author_sub IS NOT NULL AS google, (SELECT COUNT(*) FROM feedback_likes WHERE feedback_id = feedback.id) AS like_count, (SELECT COUNT(*) FROM feedback_comments WHERE feedback_id = feedback.id) AS comment_count, EXISTS(SELECT 1 FROM feedback_likes WHERE feedback_id = feedback.id AND visitor_id = ?) AS liked';
-      const { results } = await env.DB.prepare(`SELECT ${columns}${counts} FROM feedback${where} ORDER BY created_at DESC, id DESC LIMIT 21 OFFSET ?`).bind(visitorId, ...args, Number(page) * 20).all();
+      const counts = `, edited_at, is_admin, author_sub IS NOT NULL AS google, ${mineColumn('feedback')}, `
+        + '(SELECT COUNT(*) FROM feedback_likes WHERE feedback_id = feedback.id) AS like_count, (SELECT COUNT(*) FROM feedback_comments WHERE feedback_id = feedback.id) AS comment_count, EXISTS(SELECT 1 FROM feedback_likes WHERE feedback_id = feedback.id AND visitor_id = ?) AS liked';
+      const { results } = await env.DB.prepare(`SELECT ${columns}${counts} FROM feedback${where} ORDER BY created_at DESC, id DESC LIMIT 21 OFFSET ?`).bind(sub ?? null, owner ?? null, visitorId, ...args, Number(page) * 20).all();
       // Only the aggregate includes private posts; their contents remain authenticated.
       const { results: totals } = await env.DB.prepare('SELECT COUNT(*) AS total FROM feedback').bind().all();
       // Tells only the token holder that their own account manages the board.

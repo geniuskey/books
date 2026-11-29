@@ -230,3 +230,18 @@
   .feedback-page #admin-session { padding: 6px 12px; }
   .admin-session-detail { display: none; }
 }
+
+/* Author edit/delete controls: quiet text buttons beside the date. */
+.feedback-page .inbox-manage { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.feedback-page .inbox-manage-action { min-height: 32px; padding: 2px 8px; border: 0; border-radius: 6px; background: none; color: var(--text-dim); font-size: 12px; cursor: pointer; }
+.feedback-page .inbox-manage-action:hover { background: var(--surface); color: var(--text); }
+.feedback-page .inbox-manage-action.is-armed { color: #c0392b; font-weight: 700; }
+.feedback-page .inbox-manage-status:empty { display: none; }
+.feedback-page .inbox-manage-status { font-size: 12px; color: var(--text-dim); }
+.feedback-page .inbox-edited { flex-shrink: 0; font-size: 11px; color: var(--text-faint); }
+.feedback-page .inbox-editor { display: flex; flex-wrap: wrap; gap: 6px; }
+.feedback-page .inbox-editor textarea { flex-basis: 100%; min-height: 72px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; line-height: 1.6; }
+.feedback-page .inbox-editor button { min-height: 36px; padding: 4px 14px; border-radius: 6px; }
+@media (max-width: 640px) {
+  .feedback-page .inbox-comment .inbox-edited, .feedback-page .inbox-comment .inbox-manage { order: 4; }
+}

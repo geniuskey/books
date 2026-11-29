@@ -1,6 +1,7 @@
 import { authorIdentity } from './auth.js';
 import { ownerHash } from './ownership.js';
 import { notifyAuthorOfReply } from './notify.js';
+import { mineColumn } from './manage.js';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const visible = "SELECT id FROM feedback WHERE id = ? AND visibility = 'public'";
 // A thread keeps the visibility it was authorized under, so a concurrent change cannot widen access.
@@ -24,13 +25,12 @@ export async function reactions(request, env, headers, match, readBody, ctx) {
     const parent = (await env.DB.prepare('SELECT visibility, owner_hash, author_sub FROM feedback WHERE id = ?').bind(id).all()).results[0];
     // Likes are public-only; private threads are a conversation between the author and the admin.
     if (!parent || (parent.visibility !== 'public' && kind !== 'comments')) return missing();
-    let author = null;
+    let author = null, owner = null;
     if (kind === 'comments') {
       try { author = await authorIdentity(request, env); }
       catch { return reply(401, { error: 'Google 로그인이 만료되었습니다. 다시 로그인해 주세요.' }); }
+      try { owner = await ownerHash(request); } catch {}
       if (parent.visibility !== 'public') {
-        let owner = null;
-        try { owner = await ownerHash(request); } catch {}
         const permitted = author?.admin || (author && parent.author_sub === author.sub) || (owner && parent.owner_hash === owner);
         if (!permitted) return missing();
       }
@@ -39,7 +39,7 @@ export async function reactions(request, env, headers, match, readBody, ctx) {
     if (kind === 'comments' && reading) {
       const page = url.searchParams.get('page') || '0';
       if (!/^\d{1,5}$/.test(page)) return reply(400, { error: '검색 조건을 확인해 주세요.' });
-      const { results } = await env.DB.prepare(`SELECT id, nickname, message, created_at, is_admin, author_sub IS NOT NULL AS google FROM feedback_comments WHERE feedback_id IN (${thread}) ORDER BY created_at DESC, id DESC LIMIT 21 OFFSET ?`).bind(id, parent.visibility, Number(page) * 20).all();
+      const { results } = await env.DB.prepare(`SELECT id, nickname, message, created_at, edited_at, is_admin, author_sub IS NOT NULL AS google, ${mineColumn('feedback_comments')} FROM feedback_comments WHERE feedback_id IN (${thread}) ORDER BY created_at DESC, id DESC LIMIT 21 OFFSET ?`).bind(author?.sub ?? null, owner, id, parent.visibility, Number(page) * 20).all();
       return reply(200, { items: results.slice(0, 20), hasMore: results.length > 20 });
     }
     let data;
@@ -56,7 +56,7 @@ export async function reactions(request, env, headers, match, readBody, ctx) {
       }
       const isAdmin = Boolean(author?.admin);
       // Recheck visibility in the write itself, including concurrent moderation.
-      const result = await env.DB.prepare(`INSERT INTO feedback_comments (id, feedback_id, nickname, message, is_admin, author_sub) SELECT ?, id, ?, ?, ?, ? FROM feedback WHERE id = ? AND visibility = ? ON CONFLICT(id) DO NOTHING`).bind(commentId, isAdmin ? '관리자' : nickname.trim(), message.trim(), Number(isAdmin), author?.sub ?? null, id, parent.visibility).run();
+      const result = await env.DB.prepare(`INSERT INTO feedback_comments (id, feedback_id, nickname, message, is_admin, author_sub, owner_hash) SELECT ?, id, ?, ?, ?, ?, ? FROM feedback WHERE id = ? AND visibility = ? ON CONFLICT(id) DO NOTHING`).bind(commentId, isAdmin ? '관리자' : nickname.trim(), message.trim(), Number(isAdmin), author?.sub ?? null, owner, id, parent.visibility).run();
       if (result.meta.changes && isAdmin) {
         // Notify once per new admin reply (retries hit ON CONFLICT and change nothing) without delaying the response.
         const post = (await env.DB.prepare('SELECT message, email FROM feedback WHERE id = ? AND is_admin = 0').bind(id).all()).results[0];

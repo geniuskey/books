@@ -108,6 +108,57 @@ globalThis.FeedbackInbox = (() => {
       if (!response.ok) { const error = new Error(result.error || '요청을 처리하지 못했습니다.'); error.status = response.status; throw error; }
       return result;
     }
+    const ownerHeaders = (create = false) => globalThis.FeedbackOwner?.headers(create) || {};
+    // Edit (own text only) and delete (own, or anything for the admin) controls. Delete needs a second click.
+    function manageControls({ path, canEdit, canDelete, limit, messageEl, getText, setText, onDeleted, onEdited }) {
+      const box = document.createElement('span'); box.className = 'inbox-manage';
+      const notice = document.createElement('span'); notice.className = 'inbox-manage-status'; notice.setAttribute('role', 'status');
+      const button = (label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'inbox-manage-action'; b.textContent = label; box.append(b); return b; };
+      let editing = false;
+      if (canEdit) {
+        const edit = button('수정');
+        edit.addEventListener('click', () => {
+          if (editing) return;
+          editing = true;
+          const original = getText();
+          const editor = document.createElement('div'); editor.className = 'inbox-editor';
+          const area = document.createElement('textarea'); area.maxLength = limit; area.rows = 3; area.value = original; area.setAttribute('aria-label', '내용 수정');
+          const save = document.createElement('button'); save.type = 'button'; save.textContent = '저장';
+          const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = '취소';
+          const done = () => { editing = false; setText(getText()); };
+          cancel.addEventListener('click', done);
+          save.addEventListener('click', async () => {
+            if (!area.value.trim()) { notice.textContent = '내용을 입력해 주세요.'; return; }
+            save.disabled = cancel.disabled = area.disabled = true; notice.textContent = '저장하는 중…';
+            try {
+              const result = await api(path, { method: 'PATCH', headers: { 'Content-Type': 'application/json', ...ownerHeaders() }, body: JSON.stringify({ message: area.value }) });
+              editing = false; notice.textContent = '';
+              onEdited(area.value.trim(), result.edited_at);
+            } catch (error) { notice.textContent = error.message || '저장하지 못했습니다. 다시 시도해 주세요.'; save.disabled = cancel.disabled = area.disabled = false; }
+          });
+          editor.append(area, save, cancel);
+          messageEl.replaceChildren(editor);
+          area.focus();
+        });
+      }
+      if (canDelete) {
+        const remove = button('삭제');
+        let armed = false, timer;
+        remove.addEventListener('click', async () => {
+          if (!armed) {
+            armed = true; remove.textContent = '정말 삭제'; remove.classList?.add('is-armed');
+            timer = setTimeout(() => { armed = false; remove.textContent = '삭제'; remove.classList?.remove('is-armed'); }, 4000);
+            return;
+          }
+          clearTimeout(timer); remove.disabled = true; notice.textContent = '삭제하는 중…';
+          try { await api(path, { method: 'DELETE', headers: ownerHeaders() }); onDeleted(); }
+          catch (error) { notice.textContent = error.message || '삭제하지 못했습니다. 다시 시도해 주세요.'; remove.disabled = false; armed = false; remove.textContent = '삭제'; }
+        });
+      }
+      box.append(notice);
+      return box;
+    }
+    const editedMark = () => { const mark = document.createElement('span'); mark.className = 'inbox-edited'; mark.textContent = '수정됨'; return mark; };
     function render(item, admin) {
       const card = document.createElement('article');
       card.className = 'inbox-item';
@@ -134,10 +185,20 @@ globalThis.FeedbackInbox = (() => {
         identity.append(state);
       }
       meta.append(date);
+      if (item.edited_at) meta.append(editedMark());
       const message = document.createElement('p');
       message.className = 'inbox-message';
       appendFeedbackLinks(message, item.message);
       card.append(meta, message);
+      let text = item.message;
+      if (item.mine || admin) {
+        meta.append(manageControls({
+          path: `/api/feedback/${item.id}`, canEdit: Boolean(item.mine), canDelete: true, limit: 3000, messageEl: message,
+          getText: () => text, setText: (value) => { message.replaceChildren(); appendFeedbackLinks(message, value); },
+          onEdited: (value) => { text = value; message.replaceChildren(); appendFeedbackLinks(message, value); if (!meta.querySelector?.('.inbox-edited')) date.after?.(editedMark()); },
+          onDeleted: () => card.remove?.(),
+        }));
+      }
       if (admin && item.email) {
         const contact = document.createElement('p');
         contact.className = 'inbox-email';
@@ -180,7 +241,7 @@ globalThis.FeedbackInbox = (() => {
       }
       // Private posts only get a thread between the author and the admin; it needs their credentials.
       const privateThread = item.visibility === 'private';
-      const threadHeaders = () => privateThread ? globalThis.FeedbackOwner?.headers() || {} : {};
+      const threadHeaders = (create = false) => ownerHeaders(create);
       const like = document.createElement('button'); like.type = 'button'; like.className = 'reaction-action reaction-like';
       const likeContent = actionContent(like, 'reaction-heart', '좋아요');
       let liked = Boolean(item.liked);
@@ -222,7 +283,7 @@ globalThis.FeedbackInbox = (() => {
         if (reset) { nextPage = 0; comments.replaceChildren(); }
         commentStatus.textContent = '댓글을 불러오는 중…';
         try {
-          const result = await api(`${path}/comments?page=${nextPage}`, { headers: threadHeaders() }, privateThread ? token : '');
+          const result = await api(`${path}/comments?page=${nextPage}`, { headers: threadHeaders() });
           if (current !== commentGeneration) return;
           for (const comment of result.items) {
             const row = document.createElement('article'); row.className = 'inbox-comment';
@@ -235,6 +296,16 @@ globalThis.FeedbackInbox = (() => {
             if (comment.google && !comment.is_admin) meta.append(googleBadge());
             const message = document.createElement('p'); message.className = 'inbox-message'; appendFeedbackLinks(message, comment.message);
             row.append(meta, message, date); comments.append(row);
+            if (comment.edited_at) row.append(editedMark());
+            if (comment.mine || (token && admin)) {
+              let text = comment.message;
+              row.append(manageControls({
+                path: `${path}/comments/${comment.id}`, canEdit: Boolean(comment.mine), canDelete: true, limit: 1000, messageEl: message,
+                getText: () => text, setText: (value) => { message.replaceChildren(); appendFeedbackLinks(message, value); },
+                onEdited: (value) => { text = value; message.replaceChildren(); appendFeedbackLinks(message, value); },
+                onDeleted: () => { row.remove?.(); count = Math.max(0, count - 1); showCount(); },
+              }));
+            }
           }
           nextPage++; more.hidden = !result.hasMore;
           commentStatus.textContent = comments.children.length ? '' : '첫 댓글을 남겨 주세요.';
@@ -265,7 +336,7 @@ globalThis.FeedbackInbox = (() => {
         submitting = true; submit.disabled = true; nickname.disabled = true; message.disabled = true;
         formStatus.textContent = '댓글을 보내는 중…';
         try {
-          await api(`${path}/comments`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...threadHeaders() }, body: JSON.stringify({ ...payload, id: pending.id }) });
+          await api(`${path}/comments`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...threadHeaders(true) }, body: JSON.stringify({ ...payload, id: pending.id }) });
           message.value = ''; pending = null; count++; showCount();
           formStatus.textContent = '댓글을 남겼습니다.';
           await loadComments(true);
@@ -316,12 +387,13 @@ globalThis.FeedbackInbox = (() => {
       const query = new URLSearchParams({ page: String(page), type: $('inbox-type').value, visitorId });
       if (credential && !mine) query.set('scope', scope.value);
       try {
-        const ownerHeaders = mine ? globalThis.FeedbackOwner?.headers() || {} : {};
-        if (mine && !ownerHeaders['X-Feedback-Owner'] && !credential) {
+        // The owner key and a reader's sign-in also mark the reader's own posts on the public board.
+        const listHeaders = !credential || mine ? ownerHeaders() : {};
+        if (mine && !listHeaders['X-Feedback-Owner'] && !credential) {
           status.textContent = admin ? '이 브라우저에서 새로 작성한 글이 없습니다. 기능 추가 전에 쓴 글은 확인할 수 없습니다.' : '이 브라우저에서 새로 작성한 글이 없습니다. Google로 로그인하면 다른 기기에서 쓴 글도 볼 수 있습니다.';
           return;
         }
-        const result = await api(`${mine ? '/api/feedback/mine' : credential ? '/api/admin/feedback' : '/api/feedback/public'}?${query}`, { headers: ownerHeaders }, credential);
+        const result = await api(`${mine ? '/api/feedback/mine' : credential ? '/api/admin/feedback' : '/api/feedback/public'}?${query}`, { headers: listHeaders }, admin ? credential : token);
         if (current !== generation) return;
         if (Number.isSafeInteger(result.total) && result.total >= 0) {
           $('inbox-total').textContent = `전체 ${result.total.toLocaleString('ko-KR')}개 · 비공개 포함`;
