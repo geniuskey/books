@@ -257,13 +257,16 @@ test('board reports the aggregate count including private posts, including zero'
   }
 });
 
-test('my posts show private contents without public reactions, and switching discards a late private response', async () => {
+test('my posts show private contents with a private thread instead of public reactions, and switching discards a late private response', async () => {
   const page = await setup({ ownerKey: 'a'.repeat(64) });
   page.get('inbox-view').value = 'mine';
   page.get('inbox-view').events.change(); await tick();
   const card = page.get('inbox-list').children[0];
   assert.equal(card.children[1].textContent, '비공개 내용');
-  assert.equal(card.children.length, 2);
+  // A private post gets only the author–admin thread, never a public like button.
+  assert.equal(card.children.length, 3);
+  assert.equal(card.children[2].children.length, 1);
+  assert.equal(card.children[2].children[0].className, 'inbox-thread');
   assert.equal(card.children[0].children[1].children[1].textContent, '비공개');
   const late = await setup({ ownerKey: 'a'.repeat(64), deferMine: true });
   late.get('inbox-view').value = 'mine';

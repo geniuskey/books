@@ -163,7 +163,7 @@ globalThis.FeedbackInbox = (() => {
           } catch {}
         }
       }
-      if (item.visibility !== 'private') card.append(renderReactions(item));
+      card.append(renderReactions(item));
       return card;
     }
     function renderReactions(item) {
@@ -176,6 +176,9 @@ globalThis.FeedbackInbox = (() => {
         button.append(icon, text, count);
         return { text, count };
       }
+      // Private posts only get a thread between the author and the admin; it needs their credentials.
+      const privateThread = item.visibility === 'private';
+      const threadHeaders = () => privateThread ? globalThis.FeedbackOwner?.headers() || {} : {};
       const like = document.createElement('button'); like.type = 'button'; like.className = 'reaction-action reaction-like';
       const likeContent = actionContent(like, 'reaction-heart', '좋아요');
       let liked = Boolean(item.liked);
@@ -217,7 +220,7 @@ globalThis.FeedbackInbox = (() => {
         if (reset) { nextPage = 0; comments.replaceChildren(); }
         commentStatus.textContent = '댓글을 불러오는 중…';
         try {
-          const result = await api(`${path}/comments?page=${nextPage}`, {}, '');
+          const result = await api(`${path}/comments?page=${nextPage}`, { headers: threadHeaders() }, privateThread ? token : '');
           if (current !== commentGeneration) return;
           for (const comment of result.items) {
             const row = document.createElement('article'); row.className = 'inbox-comment';
@@ -247,7 +250,7 @@ globalThis.FeedbackInbox = (() => {
       const message = document.createElement('textarea'); message.name = 'message'; message.required = true; message.maxLength = 1000; message.rows = 1; message.placeholder = '함께 나누고 싶은 이야기를 남겨 주세요. (최대 1,000자)'; messageLabel.append(message);
       const trap = document.createElement('input'); trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off';
       const trapLabel = document.createElement('label'); trapLabel.className = 'feedback-honeypot'; trapLabel.setAttribute('aria-hidden', 'true'); trapLabel.append('Website', trap);
-      const note = document.createElement('p'); note.className = 'feedback-note'; note.textContent = '댓글은 누구나 볼 수 있습니다. 개인 정보는 적지 마세요.';
+      const note = document.createElement('p'); note.className = 'feedback-note'; note.textContent = privateThread ? '비공개 글의 댓글은 작성자와 관리자만 볼 수 있습니다.' : '댓글은 누구나 볼 수 있습니다. 개인 정보는 적지 마세요.';
       const submit = document.createElement('button'); submit.type = 'submit'; submit.textContent = '등록';
       const formStatus = document.createElement('p'); formStatus.className = 'feedback-status'; formStatus.setAttribute('role', 'status');
       let pending, submitting = false;
@@ -260,7 +263,7 @@ globalThis.FeedbackInbox = (() => {
         submitting = true; submit.disabled = true; nickname.disabled = true; message.disabled = true;
         formStatus.textContent = '댓글을 보내는 중…';
         try {
-          await api(`${path}/comments`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, id: pending.id }) });
+          await api(`${path}/comments`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...threadHeaders() }, body: JSON.stringify({ ...payload, id: pending.id }) });
           message.value = ''; pending = null; count++; showCount();
           formStatus.textContent = '댓글을 남겼습니다.';
           await loadComments(true);
@@ -283,7 +286,7 @@ globalThis.FeedbackInbox = (() => {
       showCount();
       compose.append(composeLabel, form);
       thread.append(summary, comments, more, commentStatus, compose);
-      area.append(like, notice, thread);
+      if (privateThread) area.append(thread); else area.append(like, notice, thread);
       if (count) loadComments(true);
       return area;
     }

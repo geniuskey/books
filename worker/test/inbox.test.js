@@ -19,7 +19,7 @@ async function token(claims = {}, key = privateKey) {
   return new SignJWT({ email: 'geniuskey@gmail.com', email_verified: true, ...claims })
     .setProtectedHeader({ alg: 'RS256', kid: 'test-google-key' })
     .setIssuer(claims.iss || 'https://accounts.google.com').setAudience(claims.aud || client)
-    .setSubject('google-user').setIssuedAt().setExpirationTime(claims.exp || '1h').sign(key);
+    .setSubject(claims.sub || 'google-user').setIssuedAt().setExpirationTime(claims.exp || '1h').sign(key);
 }
 function setup() {
   const db = new DatabaseSync(':memory:');
@@ -237,5 +237,41 @@ test('reply email is returned only to authenticated admins, never public or owne
   const admin = await (await request('/api/admin/feedback', await token())).json();
   assert.equal(admin.items.find(item => item.id === publicId).email, 'reader@example.com');
   assert.equal(admin.items.find(item => item.id === legacy).email, 'reader@example.com');
+  db.close();
+});
+
+test('private posts have a thread only their author and the admin can read and write', async () => {
+  const { db, env, request } = setup();
+  env.SUBMISSIONS = env.TOTAL_SUBMISSIONS = { limit: async () => ({ success: true }) };
+  const admin = await token();
+  const reader = await token({ email: 'reader@gmail.com' });
+  const stranger = await token({ email: 'other@gmail.com', sub: 'someone-else' });
+  const key = 'd'.repeat(64), otherKey = 'e'.repeat(64);
+  const json = { 'Content-Type': 'application/json' };
+  const anonymousPost = crypto.randomUUID(), signedPost = crypto.randomUUID();
+  await request('/api/feedback', undefined, { method: 'POST', headers: { ...json, 'X-Feedback-Owner': key }, body: JSON.stringify({ id: anonymousPost, type: 'request', message: '익명 비공개', visibility: 'private' }) });
+  await request('/api/feedback', reader, { method: 'POST', headers: json, body: JSON.stringify({ id: signedPost, type: 'request', message: '로그인 비공개', visibility: 'private' }) });
+  const comment = (post, credential, headers = {}, message = '답변') => request(`/api/feedback/${post}/comments`, credential, { method: 'POST', headers: { ...json, ...headers }, body: JSON.stringify({ id: crypto.randomUUID(), message }) });
+  const read = (post, credential, headers = {}) => request(`/api/feedback/${post}/comments`, credential, { headers });
+
+  assert.equal((await comment(anonymousPost, admin, {}, '관리자 답변')).status, 201);
+  assert.equal((await comment(anonymousPost, undefined, { 'X-Feedback-Owner': key }, '작성자 답글')).status, 201);
+  assert.equal((await comment(signedPost, admin, {}, '관리자 답변')).status, 201);
+  assert.equal((await comment(signedPost, reader, {}, '작성자 답글')).status, 201);
+  for (const [post, credential, headers] of [[anonymousPost, undefined, {}], [anonymousPost, undefined, { 'X-Feedback-Owner': otherKey }], [anonymousPost, stranger, {}], [signedPost, stranger, {}], [signedPost, undefined, { 'X-Feedback-Owner': key }]]) {
+    assert.equal((await comment(post, credential, headers)).status, 404);
+    assert.equal((await read(post, credential, headers)).status, 404);
+  }
+  const byOwner = await (await read(anonymousPost, undefined, { 'X-Feedback-Owner': key })).json();
+  assert.deepEqual(byOwner.items.map(c => c.message).sort(), ['관리자 답변', '작성자 답글']);
+  assert.ok(byOwner.items.some(c => c.is_admin === 1));
+  const byReader = await (await read(signedPost, reader)).json();
+  assert.equal(byReader.items.length, 2);
+  assert.equal((await read(signedPost, admin)).status, 200);
+  // Likes stay public-only, even for the author.
+  assert.equal((await request(`/api/feedback/${signedPost}/likes`, reader, { method: 'PUT', headers: json, body: JSON.stringify({ visitorId: crypto.randomUUID() }) })).status, 404);
+  const mine = await (await request('/api/feedback/mine', reader)).json();
+  assert.equal(mine.items.find(i => i.id === signedPost).comment_count, 2);
+  assert.ok(!JSON.stringify(await (await request('/api/feedback/public')).json()).includes('관리자 답변'));
   db.close();
 });
