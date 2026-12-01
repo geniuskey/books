@@ -63,6 +63,7 @@ window.FIELD_MAP_CROSS_LINKS = [
   ["linearbook", "aibook", "행렬 곱·SVD·PCA와 신경망의 표현·차원 축소"],
   ["odebook", "electricbook", "RLC 회로의 2계 방정식·라플라스 변환과 과도 응답"],
   ["numericalbook", "tcadbook", "이산화·뉴턴 반복·희소 행렬 해법과 소자 시뮬레이션"],
+  ["probability-statistics", "statbook", "확률분포·추정 이론과 자료 분석·실험 설계"],
   ["probability-statistics", "yieldbook", "통계적 공정 관리·신뢰성 분포로 읽는 수율과 불량"],
   ["general-physics", "mechanicsbook", "힘·토크·평형에서 구조물의 반력과 단면력으로"],
   ["linearbook", "mechanicsbook", "연립방정식·행렬과 매트릭스 구조해석의 강성법"],
