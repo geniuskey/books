@@ -97,6 +97,7 @@ window.FIELD_MAP_CROSS_LINKS = [
   ["displaybook", "phonebook", "OLED·LTPO와 스마트폰 화면의 전력·화질"],
   ["sensorbook", "carbook", "차량용 이미지 센서와 ADAS의 주변 인식"],
   ["aibook", "carbook", "학습 모델과 자율주행의 인식·판단"],
+  ["aibook", "genbook", "토큰·언어 모델·확산 모델을 음악 생성과 AI 작곡으로"],
   ["opticsbook", "camerabook", "렌즈·수차·회절과 초점·조리개·화질"],
   ["sensorbook", "camerabook", "픽셀·노이즈·셔터와 사진의 노출·ISO·RAW"],
   ["colorbook", "displaybook", "색공간·색역·HDR와 디스플레이 색 재현"],

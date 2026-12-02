@@ -58576,5 +58576,503 @@
     "bookId": "ensemblebook",
     "title": "음역표와 적힌 음",
     "link": "chapters/winds.html#sim-wd-range"
+  },
+  {
+    "id": "genbook/adaptive/sim-ad-vertical",
+    "bookId": "genbook",
+    "title": "긴장도로 층 쌓기",
+    "link": "chapters/adaptive.html#sim-ad-vertical"
+  },
+  {
+    "id": "genbook/adaptive/sim-ad-horizontal",
+    "bookId": "genbook",
+    "title": "구간 갈아타기와 기다림",
+    "link": "chapters/adaptive.html#sim-ad-horizontal"
+  },
+  {
+    "id": "genbook/adaptive/sim-ad-stinger",
+    "bookId": "genbook",
+    "title": "조성과 박에 맞춘 스팅어",
+    "link": "chapters/adaptive.html#sim-ad-stinger"
+  },
+  {
+    "id": "genbook/adaptive/sim-ad-game",
+    "bookId": "genbook",
+    "title": "반응하는 숲",
+    "link": "chapters/adaptive.html#sim-ad-game"
+  },
+  {
+    "id": "genbook/adaptive/sim-ad-sonify",
+    "bookId": "genbook",
+    "title": "숫자를 소리로 듣기",
+    "link": "chapters/adaptive.html#sim-ad-sonify"
+  },
+  {
+    "id": "genbook/arrange/sim-ar-layers",
+    "bookId": "genbook",
+    "title": "레이어 해부",
+    "link": "chapters/arrange.html#sim-ar-layers"
+  },
+  {
+    "id": "genbook/arrange/sim-ar-energy",
+    "bookId": "genbook",
+    "title": "에너지 손잡이 하나로",
+    "link": "chapters/arrange.html#sim-ar-energy"
+  },
+  {
+    "id": "genbook/arrange/sim-ar-form",
+    "bookId": "genbook",
+    "title": "형식 설계도",
+    "link": "chapters/arrange.html#sim-ar-form"
+  },
+  {
+    "id": "genbook/arrange/sim-ar-repeat",
+    "bookId": "genbook",
+    "title": "반복 · 변화 저울",
+    "link": "chapters/arrange.html#sim-ar-repeat"
+  },
+  {
+    "id": "genbook/arrange/sim-ar-song",
+    "bookId": "genbook",
+    "title": "한 곡 짓고 내보내기",
+    "link": "chapters/arrange.html#sim-ar-song"
+  },
+  {
+    "id": "genbook/audio/sim-au-zoom",
+    "bookId": "genbook",
+    "title": "소리 현미경: 8마디를 샘플까지",
+    "link": "chapters/audio.html#sim-au-zoom"
+  },
+  {
+    "id": "genbook/audio/sim-au-rvq",
+    "bookId": "genbook",
+    "title": "잔차 벡터 양자화 실험실",
+    "link": "chapters/audio.html#sim-au-rvq"
+  },
+  {
+    "id": "genbook/audio/sim-au-delay",
+    "bookId": "genbook",
+    "title": "토큰을 내는 순서: 평탄화 · 병렬 · 지연",
+    "link": "chapters/audio.html#sim-au-delay"
+  },
+  {
+    "id": "genbook/audio/sim-au-diffuse",
+    "bookId": "genbook",
+    "title": "확산으로 드럼 짓기: 기억과 창작",
+    "link": "chapters/audio.html#sim-au-diffuse"
+  },
+  {
+    "id": "genbook/audio/sim-au-prompt",
+    "bookId": "genbook",
+    "title": "장난감 텍스트 조건",
+    "link": "chapters/audio.html#sim-au-prompt"
+  },
+  {
+    "id": "genbook/chance/sim-ch-filter",
+    "bookId": "genbook",
+    "title": "무작위에서 음악으로, 다섯 단계",
+    "link": "chapters/chance.html#sim-ch-filter"
+  },
+  {
+    "id": "genbook/chance/sim-ch-dist",
+    "bookId": "genbook",
+    "title": "분포 조각가",
+    "link": "chapters/chance.html#sim-ch-dist"
+  },
+  {
+    "id": "genbook/chance/sim-ch-temp",
+    "bookId": "genbook",
+    "title": "온도 손잡이",
+    "link": "chapters/chance.html#sim-ch-temp"
+  },
+  {
+    "id": "genbook/chance/sim-ch-probseq",
+    "bookId": "genbook",
+    "title": "확률 스텝 시퀀서",
+    "link": "chapters/chance.html#sim-ch-probseq"
+  },
+  {
+    "id": "genbook/chance/sim-ch-human",
+    "bookId": "genbook",
+    "title": "기계 ↔ 사람",
+    "link": "chapters/chance.html#sim-ch-human"
+  },
+  {
+    "id": "genbook/endless/sim-ed-loops",
+    "bookId": "genbook",
+    "title": "테이프 루프 기계",
+    "link": "chapters/endless.html#sim-ed-loops"
+  },
+  {
+    "id": "genbook/endless/sim-ed-phase",
+    "bookId": "genbook",
+    "title": "위상 어긋남 실험",
+    "link": "chapters/endless.html#sim-ed-phase"
+  },
+  {
+    "id": "genbook/endless/sim-ed-drift",
+    "bookId": "genbook",
+    "title": "표류하는 엔진",
+    "link": "chapters/endless.html#sim-ed-drift"
+  },
+  {
+    "id": "genbook/endless/sim-ed-states",
+    "bookId": "genbook",
+    "title": "상태 사이를 흐르는 곡",
+    "link": "chapters/endless.html#sim-ed-states"
+  },
+  {
+    "id": "genbook/endless/sim-ed-focus",
+    "bookId": "genbook",
+    "title": "25분 집중 세션",
+    "link": "chapters/endless.html#sim-ed-focus"
+  },
+  {
+    "id": "genbook/ethics/sim-et-metrics",
+    "bookId": "genbook",
+    "title": "네 출처, 여섯 지표",
+    "link": "chapters/ethics.html#sim-et-metrics"
+  },
+  {
+    "id": "genbook/ethics/sim-et-blind",
+    "bookId": "genbook",
+    "title": "사람은 어느 쪽? 블라인드 청음",
+    "link": "chapters/ethics.html#sim-et-blind"
+  },
+  {
+    "id": "genbook/ethics/sim-et-copy",
+    "bookId": "genbook",
+    "title": "베낀 구간 찾기",
+    "link": "chapters/ethics.html#sim-et-copy"
+  },
+  {
+    "id": "genbook/ethics/sim-et-check",
+    "bookId": "genbook",
+    "title": "BGM 사용 점검표",
+    "link": "chapters/ethics.html#sim-et-check"
+  },
+  {
+    "id": "genbook/genres/sim-gs-switch",
+    "bookId": "genbook",
+    "title": "장르 갈아타기",
+    "link": "chapters/genres.html#sim-gs-switch"
+  },
+  {
+    "id": "genbook/genres/sim-gs-lofi",
+    "bookId": "genbook",
+    "title": "로파이 재료 빼 보기",
+    "link": "chapters/genres.html#sim-gs-lofi"
+  },
+  {
+    "id": "genbook/genres/sim-gs-ambient",
+    "bookId": "genbook",
+    "title": "앰비언트의 느림",
+    "link": "chapters/genres.html#sim-gs-ambient"
+  },
+  {
+    "id": "genbook/genres/sim-gs-synthwave",
+    "bookId": "genbook",
+    "title": "신스웨이브의 재료",
+    "link": "chapters/genres.html#sim-gs-synthwave"
+  },
+  {
+    "id": "genbook/genres/sim-gs-chip",
+    "bookId": "genbook",
+    "title": "네 채널 칩튠",
+    "link": "chapters/genres.html#sim-gs-chip"
+  },
+  {
+    "id": "genbook/genres/sim-gs-house",
+    "bookId": "genbook",
+    "title": "숨 쉬는 패드: 사이드체인 펌핑",
+    "link": "chapters/genres.html#sim-gs-house"
+  },
+  {
+    "id": "genbook/genres/sim-gs-blend",
+    "bookId": "genbook",
+    "title": "두 장르 섞기",
+    "link": "chapters/genres.html#sim-gs-blend"
+  },
+  {
+    "id": "genbook/glossary/sim-gl-sounds",
+    "bookId": "genbook",
+    "title": "소리 카드",
+    "link": "chapters/glossary.html#sim-gl-sounds"
+  },
+  {
+    "id": "genbook/glossary/sim-gl-genre",
+    "bookId": "genbook",
+    "title": "어느 장르의 레시피일까?",
+    "link": "chapters/glossary.html#sim-gl-genre"
+  },
+  {
+    "id": "genbook/glossary/sim-gl-method",
+    "bookId": "genbook",
+    "title": "누가 골랐을까?",
+    "link": "chapters/glossary.html#sim-gl-method"
+  },
+  {
+    "id": "genbook/glossary/sim-gl-temp",
+    "bookId": "genbook",
+    "title": "온도는 몇 도?",
+    "link": "chapters/glossary.html#sim-gl-temp"
+  },
+  {
+    "id": "genbook/grammar/sim-gr-blues",
+    "bookId": "genbook",
+    "title": "블루스 문법",
+    "link": "chapters/grammar.html#sim-gr-blues"
+  },
+  {
+    "id": "genbook/grammar/sim-gr-lsys",
+    "bookId": "genbook",
+    "title": "L-시스템 선율",
+    "link": "chapters/grammar.html#sim-gr-lsys"
+  },
+  {
+    "id": "genbook/grammar/sim-gr-infinity",
+    "bookId": "genbook",
+    "title": "스스로 화음이 되는 수열",
+    "link": "chapters/grammar.html#sim-gr-infinity"
+  },
+  {
+    "id": "genbook/grammar/sim-gr-ca",
+    "bookId": "genbook",
+    "title": "오토마타 오르골",
+    "link": "chapters/grammar.html#sim-gr-ca"
+  },
+  {
+    "id": "genbook/grammar/sim-gr-life",
+    "bookId": "genbook",
+    "title": "생명 게임 시퀀서",
+    "link": "chapters/grammar.html#sim-gr-life"
+  },
+  {
+    "id": "genbook/harmony/sim-hm-walk",
+    "bookId": "genbook",
+    "title": "기능 화성 그래프 위를 걷기",
+    "link": "chapters/harmony.html#sim-hm-walk"
+  },
+  {
+    "id": "genbook/harmony/sim-hm-cadence",
+    "bookId": "genbook",
+    "title": "끝을 정한 코드 진행",
+    "link": "chapters/harmony.html#sim-hm-cadence"
+  },
+  {
+    "id": "genbook/harmony/sim-hm-loops",
+    "bookId": "genbook",
+    "title": "루프 진행 서랍",
+    "link": "chapters/harmony.html#sim-hm-loops"
+  },
+  {
+    "id": "genbook/harmony/sim-hm-voicing",
+    "bookId": "genbook",
+    "title": "보이싱과 성부 진행",
+    "link": "chapters/harmony.html#sim-hm-voicing"
+  },
+  {
+    "id": "genbook/harmony/sim-hm-comp",
+    "bookId": "genbook",
+    "title": "같은 진행, 열세 가지 반주",
+    "link": "chapters/harmony.html#sim-hm-comp"
+  },
+  {
+    "id": "genbook/machine/sim-mc-decide",
+    "bookId": "genbook",
+    "title": "결정을 기계에 맡기기",
+    "link": "chapters/machine.html#sim-mc-decide"
+  },
+  {
+    "id": "genbook/machine/sim-mc-dice",
+    "bookId": "genbook",
+    "title": "주사위 왈츠",
+    "link": "chapters/machine.html#sim-mc-dice"
+  },
+  {
+    "id": "genbook/machine/sim-mc-knobs",
+    "bookId": "genbook",
+    "title": "세 손잡이 생성기",
+    "link": "chapters/machine.html#sim-mc-knobs"
+  },
+  {
+    "id": "genbook/machine/sim-mc-seed",
+    "bookId": "genbook",
+    "title": "시드 실험실",
+    "link": "chapters/machine.html#sim-mc-seed"
+  },
+  {
+    "id": "genbook/machine/sim-mc-fork",
+    "bookId": "genbook",
+    "title": "난수 가르기 실험",
+    "link": "chapters/machine.html#sim-mc-fork"
+  },
+  {
+    "id": "genbook/machine/sim-mc-preview",
+    "bookId": "genbook",
+    "title": "완성된 엔진 미리 듣기",
+    "link": "chapters/machine.html#sim-mc-preview"
+  },
+  {
+    "id": "genbook/melody/sim-ml-fit",
+    "bookId": "genbook",
+    "title": "화음 위에 음 고르기",
+    "link": "chapters/melody.html#sim-ml-fit"
+  },
+  {
+    "id": "genbook/melody/sim-ml-contour",
+    "bookId": "genbook",
+    "title": "윤곽을 그리면 선율이 따라온다",
+    "link": "chapters/melody.html#sim-ml-contour"
+  },
+  {
+    "id": "genbook/melody/sim-ml-motif",
+    "bookId": "genbook",
+    "title": "동기 발전 기계",
+    "link": "chapters/melody.html#sim-ml-motif"
+  },
+  {
+    "id": "genbook/melody/sim-ml-phrase",
+    "bookId": "genbook",
+    "title": "프레이즈 짜기와 자기유사 행렬",
+    "link": "chapters/melody.html#sim-ml-phrase"
+  },
+  {
+    "id": "genbook/melody/sim-ml-rules",
+    "bookId": "genbook",
+    "title": "선율 규칙 켜고 끄기",
+    "link": "chapters/melody.html#sim-ml-rules"
+  },
+  {
+    "id": "genbook/neural/sim-nn-embed",
+    "bookId": "genbook",
+    "title": "임베딩 지도",
+    "link": "chapters/neural.html#sim-nn-embed"
+  },
+  {
+    "id": "genbook/neural/sim-nn-train",
+    "bookId": "genbook",
+    "title": "브라우저에서 학습하는 작곡가",
+    "link": "chapters/neural.html#sim-nn-train"
+  },
+  {
+    "id": "genbook/neural/sim-nn-selfsim",
+    "bookId": "genbook",
+    "title": "자기유사 행렬",
+    "link": "chapters/neural.html#sim-nn-selfsim"
+  },
+  {
+    "id": "genbook/neural/sim-nn-attn",
+    "bookId": "genbook",
+    "title": "어텐션 손으로 따라 하기",
+    "link": "chapters/neural.html#sim-nn-attn"
+  },
+  {
+    "id": "genbook/neural/sim-nn-sample",
+    "bookId": "genbook",
+    "title": "샘플링 전략 비교",
+    "link": "chapters/neural.html#sim-nn-sample"
+  },
+  {
+    "id": "genbook/rhythm/sim-rh-template",
+    "bookId": "genbook",
+    "title": "장르의 확률 그리드",
+    "link": "chapters/rhythm.html#sim-rh-template"
+  },
+  {
+    "id": "genbook/rhythm/sim-rh-euclid",
+    "bookId": "genbook",
+    "title": "유클리드 고리 겹치기",
+    "link": "chapters/rhythm.html#sim-rh-euclid"
+  },
+  {
+    "id": "genbook/rhythm/sim-rh-fill",
+    "bookId": "genbook",
+    "title": "틀 · 변주 · 필인",
+    "link": "chapters/rhythm.html#sim-rh-fill"
+  },
+  {
+    "id": "genbook/rhythm/sim-rh-feel",
+    "bookId": "genbook",
+    "title": "스윙과 밀고 당기기",
+    "link": "chapters/rhythm.html#sim-rh-feel"
+  },
+  {
+    "id": "genbook/rhythm/sim-rh-evolve",
+    "bookId": "genbook",
+    "title": "리듬 진화실",
+    "link": "chapters/rhythm.html#sim-rh-evolve"
+  },
+  {
+    "id": "genbook/sound/sim-sd-build",
+    "bookId": "genbook",
+    "title": "사인파에서 패드까지",
+    "link": "chapters/sound.html#sim-sd-build"
+  },
+  {
+    "id": "genbook/sound/sim-sd-palette",
+    "bookId": "genbook",
+    "title": "사운드 팔레트",
+    "link": "chapters/sound.html#sim-sd-palette"
+  },
+  {
+    "id": "genbook/sound/sim-sd-lofi",
+    "bookId": "genbook",
+    "title": "로파이 만들기",
+    "link": "chapters/sound.html#sim-sd-lofi"
+  },
+  {
+    "id": "genbook/sound/sim-sd-space",
+    "bookId": "genbook",
+    "title": "잔향과 딜레이",
+    "link": "chapters/sound.html#sim-sd-space"
+  },
+  {
+    "id": "genbook/sound/sim-sd-scape",
+    "bookId": "genbook",
+    "title": "소리 풍경 믹서",
+    "link": "chapters/sound.html#sim-sd-scape"
+  },
+  {
+    "id": "genbook/studio/sim-std-main",
+    "bookId": "genbook",
+    "title": "BGM 스튜디오",
+    "link": "chapters/studio.html#sim-std-main"
+  },
+  {
+    "id": "genbook/studio/sim-std-challenge",
+    "bookId": "genbook",
+    "title": "주문받은 BGM",
+    "link": "chapters/studio.html#sim-std-challenge"
+  },
+  {
+    "id": "genbook/tokens/sim-tk-size",
+    "bookId": "genbook",
+    "title": "음악 데이터의 크기",
+    "link": "chapters/tokens.html#sim-tk-size"
+  },
+  {
+    "id": "genbook/tokens/sim-tk-tokenize",
+    "bookId": "genbook",
+    "title": "토크나이저",
+    "link": "chapters/tokens.html#sim-tk-tokenize"
+  },
+  {
+    "id": "genbook/tokens/sim-tk-quant",
+    "bookId": "genbook",
+    "title": "격자에 맞추기",
+    "link": "chapters/tokens.html#sim-tk-quant"
+  },
+  {
+    "id": "genbook/tokens/sim-tk-next",
+    "bookId": "genbook",
+    "title": "다음 토큰 확률",
+    "link": "chapters/tokens.html#sim-tk-next"
+  },
+  {
+    "id": "genbook/tokens/sim-tk-order",
+    "bookId": "genbook",
+    "title": "차수, 퍼플렉서티, 베끼기",
+    "link": "chapters/tokens.html#sim-tk-order"
   }
 ]
