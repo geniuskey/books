@@ -78,6 +78,8 @@ EB.initKnowledgeMaps = (d) => {
     placeDetail();
     $("#map-selection-status").textContent = "";
     detail.hidden = true;
+    // 이전 분야의 선택 강조가 남으면 새 지도의 모든 책이 흐리게 보입니다.
+    chain.classList.remove("is-exploring");
     chain.replaceChildren();
     // Pack topics by their actual book count instead of reserving fixed cells.
     // Five narrow topics fit in one row; larger topics wrap in reading order.
