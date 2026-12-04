@@ -104,7 +104,7 @@ python3 -m http.server 8000   # → http://localhost:8000
 - 허브 전용 값(`field`, `featured`, `en`, `legacyUrls`, `level`, `checkout`)은 건드리지 않습니다.
 - 이 사이트에서만 다르게 쓰는 값은 책의 `keepLocal`에 적습니다. 예: 코드가 겹치는 AnatomyBook `ANT`, MaterialsBook `CMT`.
 - 집필 예정 책에는 주소와 장·시뮬레이터 수를 옮기지 않습니다.
-- 서가 카탈로그에 `map`이 있으면 그 분야의 묶음(`fields[].stages`), 지도 연결(`fields[].map`)과 책의 `stage`도 서가에서 가져옵니다. 지금은 모든 분야가 이 방식입니다. 한 분야에 서가가 여럿이면(culture = music + art, electronics = system) 묶음을 서가의 첫 책 순서대로 잇고 연결을 합칩니다. 제목·설명은 서가가 하나일 때만 서가에서 오고, 여럿이면 `js/field-maps.js`에 둡니다. 서가 밖 책(ElectricBook)은 `fields[].hubStages`의 허브 묶음을 쓰고 책의 `stage`를 허브에서 정합니다. 연결의 책 ID가 허브와 다르면(SciBook `color` → `colorbook`) 허브 ID로 바꿉니다. `js/field-maps.js`에는 배치 좌표(`regions`), 여러 서가를 아우르는 제목·설명, 서가 밖 책의 연결만 남습니다.
+- 서가 카탈로그에 `map`이 있으면 그 분야의 묶음(`fields[].stages`), 지도 연결(`fields[].map`)과 책의 `stage`도 서가에서 가져옵니다. 지금은 모든 분야가 이 방식입니다. 한 분야에 서가가 여럿이면(culture = music + art) 묶음을 서가의 첫 책 순서대로 잇고 연결을 합칩니다. 제목·설명은 서가가 하나일 때만 서가에서 오고, 여럿이면 `js/field-maps.js`에 둡니다. 서가 밖 책은 `fields[].hubStages`의 허브 묶음을 쓰고 책의 `stage`를 허브에서 정합니다(지금은 없음). 연결의 책 ID가 허브와 다르면(SciBook `color` → `colorbook`) 허브 ID로 바꿉니다. `js/field-maps.js`에는 배치 좌표(`regions`), 여러 서가를 아우르는 제목·설명, 서가 밖 책의 연결만 남습니다.
 - science-books는 자기 `catalog.json`을 따로 쓰므로 빌드(`python3.12 tools/build.py`)가 만드는 `shelf.json`을 읽습니다. 과목명·설명·상태·주소·장과 시뮬레이터 수, 분야별 묶음과 지도(`catalog.json`의 `map`)가 오고, 코드·표지는 허브가 관리합니다. art-books는 `tools/sync-catalog.py`가 각 책 `book.json`(이름·설명·표지 값)에서 `catalog.json`을 만듭니다.
 
 ### 서가 홈 공통 코드: `tools/shelf-kit/`
@@ -170,7 +170,7 @@ python3 -m http.server 8000   # → http://localhost:8000
 
 ‘이 분야 책 전체 보기’는 `/library/?field=<id>&status=all`로 연결합니다. 아직 읽을 수 없는 책은 해당 분야와 책 이름으로 필터한 전체 책장으로 연결합니다. 홈의 별도 분야 카드와 상단 분야 드롭다운은 제거했습니다. 분야 분류는 책장·실험 필터와 지도 선택에 사용합니다.
 
-OpticsBook을 출간해 반도체 분야의 기초 물리로 분류했습니다. 이미지 센서 개발에 필요한 회절·PSF·MTF, 박막, 마이크로렌즈·픽셀 광학 스택·입사각·광학 크로스토크를 다루며, SensorBook의 센서 구조·회로·신호 처리 설명을 광학 원리와 설계 변수로 보완합니다. 읽기 경로 `lens-to-pixel`은 OpticsBook에서 SensorBook으로 이어집니다. 현재 다음 차례(1단계)에는 책이 없고, ElectricBook 등은 후속 후보입니다.
+OpticsBook을 출간해 반도체 분야의 기초 물리로 분류했습니다. 이미지 센서 개발에 필요한 회절·PSF·MTF, 박막, 마이크로렌즈·픽셀 광학 스택·입사각·광학 크로스토크를 다루며, SensorBook의 센서 구조·회로·신호 처리 설명을 광학 원리와 설계 변수로 보완합니다. 읽기 경로 `lens-to-pixel`은 OpticsBook에서 SensorBook으로 이어집니다. 현재 다음 차례(1단계)에는 책이 없고, DatabaseBook이 후속 후보입니다.
 
 `og.png`(공유 미리보기 이미지)는 `tools/og.html`을 `python3 tools/build-og.py`(Playwright 필요)로 캡처한 것입니다. 책장과 숫자를 `data/books.json`·`data/experiment-catalog.json`에서 읽으므로 책을 출간한 뒤 다시 실행해 주세요. `img/sims/`의 시뮬레이터 화면은 캡처 이미지라 시뮬레이터가 바뀌면 다시 캡처해 주세요. 시뮬레이터 캡처는 각 책 페이지에서 `#sim-… .sim-view` 영역을 가로 720px JPEG로 저장한 것입니다.
 
@@ -250,13 +250,13 @@ node tools/check-models.cjs
 | 서가 | 저장소 | 허브 분야 | 지도 | 메모 |
 |---|---|---|---|---|
 | [SemiBooks](https://semi.euiyun.com/) | `semi-books` | `semiconductor` | 서가 | 제조·인프라 묶음은 `process`+`infra`. PlasmaBook은 공정 장비 책이라 반도체 분야. GPUBook은 GPU를 칩으로 다루는 책이라 컴퓨팅이 아니라 반도체 분야(회로·설계, SoCBook 옆) |
-| [SciBook](https://science.euiyun.com/) | `science-books` | `science` | 서가 | `shelf.json`을 읽음. 색채공학(`colorbook`, `color/`)은 ID를 유지한 채 이 서가로 옴 |
+| [SciBook](https://science.euiyun.com/) | `science-books` | `science` | 서가 | `shelf.json`을 읽음. 색채공학(`colorbook`, `color/`)은 ID를 유지한 채 이 서가로 옴. 회로 이론(`circuit-theory`)이 집필 예정이던 ElectricBook(전기·전자 회로 기초)을 대신함 |
 | [MathBooks](https://math.euiyun.com/) | `math-books` | `math` | 서가 | 장 수에 용어집 포함. 확률과 통계는 SciBook에서 옮겨 옴 |
 | [ConstructionBooks](https://construction.euiyun.com/) | `construction-books` | `construction` | 서가 | 장 수에 용어집 포함 |
 | [ComputingBooks](https://computing.euiyun.com/) | `computing-books` | `computing` | 서가 | 예정 1권(DatabaseBook)은 서가 `roadmap.json`에도 둠. 모델 검사 CI가 이 저장소를 체크아웃 |
 | [MoneyBooks](https://money.euiyun.com/) | `money-books` | `money` | 서가 | |
 | [MedicalBooks](https://medical.euiyun.com/) | `medical-books` | `health` | 서가 | |
-| [SystemBooks](https://system.euiyun.com/) | `system-books` | `electronics` | 서가 | 분야에 서가 밖 ElectricBook(허브 묶음 `circuits`)이 함께 있음. CameraBook은 `culture`에서 옮겨 옴 |
+| [SystemBooks](https://system.euiyun.com/) | `system-books` | `electronics` | 서가 | CameraBook은 `culture`에서 옮겨 옴 |
 | [MusicBooks](https://music.euiyun.com/) | `music-books` | `culture` | 서가 | 분야를 ArtBooks와 나눠 씀 |
 | [ArtBooks](https://art.euiyun.com/) | `art-books` | `culture` | 서가 | 이름·설명은 각 책 `book.json`, 책 안의 이름(ColorBook 등)은 각 책 `book.js` |
 

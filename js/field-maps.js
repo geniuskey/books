@@ -16,17 +16,7 @@ window.FIELD_MAPS = {
     regions: [[12, 12, 1], [268, 12, 2], [12, 286, 3], [742, 386, 1], [742, 12, 2], [998, 386, 1]],
   },
   // computing: 지도는 computing-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
-  // electronics: 묶음과 서가 안 연결은 서가 지도(system-books)에서 tools/sync-books.py로 data/books.json에 온다.
-  // 여기에는 여러 서가를 아우르는 제목·설명과 서가 밖 책의 연결만 둔다.
-  electronics: {
-    title: "회로에서 움직이는 시스템까지",
-    desc: "전기 신호가 연결되고 제어되어 일상의 기기와 이동 수단이 됩니다.",
-    links: [
-      ["electricbook", "phonebook", "회로가 모여 스마트폰이 되기까지"],
-      ["electricbook", "carbook", "전압·전류·회로로 자동차 전장과 전원 이해하기"],
-      ["electricbook", "shipbook", "전압·전류·회로로 선박 전기 시스템 이해하기"],
-    ],
-  },
+  // electronics: 지도는 system-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
   // money: 지도는 money-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
   money: {
     // [왼쪽, 위, 열 수]. 서가 묶음 순서(돈과 경제 → 투자·집 → 세금·보험)를 따릅니다.
@@ -61,7 +51,7 @@ window.FIELD_MAP_CROSS_LINKS = [
   ["probability-statistics", "thermal-physics", "확률 분포에서 볼츠만 분포와 통계역학으로"],
   ["mathbook", "musicbook", "푸리에·표본화·수의 비율로 음색과 조율 이해하기"],
   ["linearbook", "aibook", "행렬 곱·SVD·PCA와 신경망의 표현·차원 축소"],
-  ["odebook", "electricbook", "RLC 회로의 2계 방정식·라플라스 변환과 과도 응답"],
+  ["odebook", "circuit-theory", "RLC 회로의 2계 방정식·라플라스 변환과 과도 응답"],
   ["numericalbook", "tcadbook", "이산화·뉴턴 반복·희소 행렬 해법과 소자 시뮬레이션"],
   ["probability-statistics", "statbook", "확률분포·추정 이론과 자료 분석·실험 설계"],
   ["probability-statistics", "yieldbook", "통계적 공정 관리·신뢰성 분포로 읽는 수율과 불량"],
@@ -78,13 +68,14 @@ window.FIELD_MAP_CROSS_LINKS = [
   ["general-chemistry", "processbook", "반응·평형·속도론으로 이해하는 제조 공정"],
   ["general-chemistry", "cmpbook", "산화·착화·pH와 제타 전위로 이해하는 슬러리와 세정액"],
   ["fluid-mechanics", "infrabook", "관 유동·압력 손실과 팹의 공조·용수 공급"],
-  ["electricbook", "analogbook", "전압·전류·커패시터의 기초에서 증폭·필터 회로로"],
+  ["circuit-theory", "analogbook", "테브난 등가·연산 증폭기·주파수 응답에서 트랜지스터 증폭기 설계로"],
+  ["circuit-theory", "carbook", "교류 전력·3상 회로로 이해하는 전기차 모터와 배터리 전원"],
   ["powerbook", "carbook", "전력 반도체와 전기차의 인버터·모터 구동"],
   ["computerbook", "gpubook", "CPU·캐시·메모리 계층의 기초에서 GPU 칩의 SM·HBM·패키지로"],
   ["gpubook", "aibook", "텐서 코어·HBM 대역폭과 신경망 학습·추론의 병목"],
   ["socbook", "aibook", "SoC의 NPU와 신경망 추론·양자화"],
   ["mathbook", "networkbook", "표본화·정보 이론과 통신 신호·대역폭"],
-  ["mathbook", "electricbook", "복소수·미분방정식으로 이해하는 교류와 회로 응답"],
+  ["mathbook", "circuit-theory", "복소수·페이저와 미분방정식으로 이해하는 교류와 회로 응답"],
   ["computerbook", "digitalbook", "논리 게이트·순차 회로에서 CPU를 구성하는 회로로"],
   ["computerbook", "socbook", "CPU·캐시의 기초에서 SoC 내부 구조로"],
   ["computerbook", "memorybook", "메모리 계층·가상 메모리·저장장치와 실제 DRAM·SSD"],

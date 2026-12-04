@@ -38112,6 +38112,648 @@
     "link": "chapters/thermal-properties.html#sim-film"
   },
   {
+    "id": "circuit-theory/ac-analysis/sim-nodal",
+    "bookId": "circuit-theory",
+    "title": "복소 마디 방정식 실험실",
+    "link": "chapters/ac-analysis.html#sim-nodal"
+  },
+  {
+    "id": "circuit-theory/ac-analysis/sim-mesh",
+    "bookId": "circuit-theory",
+    "title": "메시 전류와 공유 가지 전류",
+    "link": "chapters/ac-analysis.html#sim-mesh"
+  },
+  {
+    "id": "circuit-theory/ac-analysis/sim-super",
+    "bookId": "circuit-theory",
+    "title": "직류 + 1 kHz + 3 kHz: 진동수별로 풀고 시간에서 더하기",
+    "link": "chapters/ac-analysis.html#sim-super"
+  },
+  {
+    "id": "circuit-theory/ac-analysis/sim-thev",
+    "bookId": "circuit-theory",
+    "title": "교류 테브난 등가와 부하 임피던스",
+    "link": "chapters/ac-analysis.html#sim-thev"
+  },
+  {
+    "id": "circuit-theory/ac-analysis/sim-allpass",
+    "bookId": "circuit-theory",
+    "title": "위상 천이기: 목표 위상 맞히기",
+    "link": "chapters/ac-analysis.html#sim-allpass"
+  },
+  {
+    "id": "circuit-theory/ac-analysis/sim-bridge",
+    "bookId": "circuit-theory",
+    "title": "용량 브리지: 검출기 영점 맞히기",
+    "link": "chapters/ac-analysis.html#sim-bridge"
+  },
+  {
+    "id": "circuit-theory/ac-power/sim-load",
+    "bookId": "circuit-theory",
+    "title": "부하의 역률 맞히기",
+    "link": "chapters/ac-power.html#sim-load"
+  },
+  {
+    "id": "circuit-theory/ac-power/sim-tri",
+    "bookId": "circuit-theory",
+    "title": "전력 삼각형 쌓기: 세 부하의 복소 전력",
+    "link": "chapters/ac-power.html#sim-tri"
+  },
+  {
+    "id": "circuit-theory/ac-power/sim-pfc",
+    "bookId": "circuit-theory",
+    "title": "역률 개선 게임: 고정 커패시터 하나로 낮과 밤 모두 통과하기",
+    "link": "chapters/ac-power.html#sim-pfc"
+  },
+  {
+    "id": "circuit-theory/ac-power/sim-match",
+    "bookId": "circuit-theory",
+    "title": "켤레 정합 찾기: Z L 평면의 전력 등고선",
+    "link": "chapters/ac-power.html#sim-match"
+  },
+  {
+    "id": "circuit-theory/ac-power/sim-watt",
+    "bookId": "circuit-theory",
+    "title": "전력계를 어디에 걸까",
+    "link": "chapters/ac-power.html#sim-watt"
+  },
+  {
+    "id": "circuit-theory/analysis-methods/sim-stamp",
+    "bookId": "circuit-theory",
+    "title": "G 행렬 쌓기: 저항 하나가 남기는 네 칸",
+    "link": "chapters/analysis-methods.html#sim-stamp"
+  },
+  {
+    "id": "circuit-theory/analysis-methods/sim-mesh",
+    "bookId": "circuit-theory",
+    "title": "메시 전류: 공유 가지에는 차가 흐른다",
+    "link": "chapters/analysis-methods.html#sim-mesh"
+  },
+  {
+    "id": "circuit-theory/analysis-methods/sim-dep",
+    "bookId": "circuit-theory",
+    "title": "양의 되먹임과 특이 행렬",
+    "link": "chapters/analysis-methods.html#sim-dep"
+  },
+  {
+    "id": "circuit-theory/analysis-methods/sim-mna",
+    "bookId": "circuit-theory",
+    "title": "MNA 행렬 쌓기: 전압원은 행과 열을 하나씩 더한다",
+    "link": "chapters/analysis-methods.html#sim-mna"
+  },
+  {
+    "id": "circuit-theory/analysis-methods/sim-grid",
+    "bookId": "circuit-theory",
+    "title": "전원망 IR 강하: 패드를 옮겨 최악 강하를 5% 아래로",
+    "link": "chapters/analysis-methods.html#sim-grid"
+  },
+  {
+    "id": "circuit-theory/capacitors-inductors/sim-draw",
+    "bookId": "circuit-theory",
+    "title": "파형 그리기 실험실: 그리면 적분·미분이 된다",
+    "link": "chapters/capacitors-inductors.html#sim-draw"
+  },
+  {
+    "id": "circuit-theory/capacitors-inductors/sim-fly",
+    "bookId": "circuit-theory",
+    "title": "인덕터 전류 끊기: 플라이백 스파이크와 환류 다이오드",
+    "link": "chapters/capacitors-inductors.html#sim-fly"
+  },
+  {
+    "id": "circuit-theory/capacitors-inductors/sim-combo",
+    "bookId": "circuit-theory",
+    "title": "결합 퍼즐: 표준값으로 목표 등가 값 만들기",
+    "link": "chapters/capacitors-inductors.html#sim-combo"
+  },
+  {
+    "id": "circuit-theory/capacitors-inductors/sim-esr",
+    "bookId": "circuit-theory",
+    "title": "부품의 |Z|–주파수 곡선: 비탈과 바닥을 끌어 보기",
+    "link": "chapters/capacitors-inductors.html#sim-esr"
+  },
+  {
+    "id": "circuit-theory/capacitors-inductors/sim-pdn",
+    "bookId": "circuit-theory",
+    "title": "디커플링 설계: 목표 임피던스 아래로",
+    "link": "chapters/capacitors-inductors.html#sim-pdn"
+  },
+  {
+    "id": "circuit-theory/capacitors-inductors/sim-integ",
+    "bookId": "circuit-theory",
+    "title": "적분기·미분기: 사각파는 삼각파로",
+    "link": "chapters/capacitors-inductors.html#sim-integ"
+  },
+  {
+    "id": "circuit-theory/circuit-simulation/sim-net",
+    "bookId": "circuit-theory",
+    "title": "넷리스트 편집기: 글을 고치면 그래프와 행렬이 바뀐다",
+    "link": "chapters/circuit-simulation.html#sim-net"
+  },
+  {
+    "id": "circuit-theory/circuit-simulation/sim-stamp",
+    "bookId": "circuit-theory",
+    "title": "스탬프 쌓기: E · F · H · 연산 증폭기",
+    "link": "chapters/circuit-simulation.html#sim-stamp"
+  },
+  {
+    "id": "circuit-theory/circuit-simulation/sim-newton",
+    "bookId": "circuit-theory",
+    "title": "수렴 게임: 다섯 판을 모두 수렴시켜라",
+    "link": "chapters/circuit-simulation.html#sim-newton"
+  },
+  {
+    "id": "circuit-theory/circuit-simulation/sim-tran",
+    "bookId": "circuit-theory",
+    "title": "적분 방법 탐험: 후방 오일러 대 사다리꼴",
+    "link": "chapters/circuit-simulation.html#sim-tran"
+  },
+  {
+    "id": "circuit-theory/circuit-theorems/sim-super",
+    "bookId": "circuit-theory",
+    "title": "중첩: 전원을 하나씩 켜고 끄기",
+    "link": "chapters/circuit-theorems.html#sim-super"
+  },
+  {
+    "id": "circuit-theory/circuit-theorems/sim-box",
+    "bookId": "circuit-theory",
+    "title": "블랙박스 게임: 측정해서 테브난 등가 맞히기",
+    "link": "chapters/circuit-theorems.html#sim-box"
+  },
+  {
+    "id": "circuit-theory/circuit-theorems/sim-dep",
+    "bookId": "circuit-theory",
+    "title": "시험 전원법: 부트스트래핑과 음의 저항",
+    "link": "chapters/circuit-theorems.html#sim-dep"
+  },
+  {
+    "id": "circuit-theory/circuit-theorems/sim-mpt",
+    "bookId": "circuit-theory",
+    "title": "최대 전력 전달과 효율",
+    "link": "chapters/circuit-theorems.html#sim-mpt"
+  },
+  {
+    "id": "circuit-theory/circuit-theorems/sim-ll",
+    "bookId": "circuit-theory",
+    "title": "부하선 맞추기: LED 전류 제한 저항",
+    "link": "chapters/circuit-theorems.html#sim-ll"
+  },
+  {
+    "id": "circuit-theory/circuit-variables/sim-charge",
+    "bookId": "circuit-theory",
+    "title": "전하 곡선을 끌어 전류 만들기",
+    "link": "chapters/circuit-variables.html#sim-charge"
+  },
+  {
+    "id": "circuit-theory/circuit-variables/sim-psc",
+    "bookId": "circuit-theory",
+    "title": "흡수일까 공급일까: 부호 판정 게임",
+    "link": "chapters/circuit-variables.html#sim-psc"
+  },
+  {
+    "id": "circuit-theory/circuit-variables/sim-balance",
+    "bookId": "circuit-theory",
+    "title": "전력 장부: 누가 내고 누가 받나",
+    "link": "chapters/circuit-variables.html#sim-balance"
+  },
+  {
+    "id": "circuit-theory/circuit-variables/sim-iv",
+    "bookId": "circuit-theory",
+    "title": "전류–전압 특성 탐험",
+    "link": "chapters/circuit-variables.html#sim-iv"
+  },
+  {
+    "id": "circuit-theory/circuit-variables/sim-sheet",
+    "bookId": "circuit-theory",
+    "title": "칩 위의 저항 그리기: 목표 저항 맞히기",
+    "link": "chapters/circuit-variables.html#sim-sheet"
+  },
+  {
+    "id": "circuit-theory/first-order/sim-rcnet",
+    "bookId": "circuit-theory",
+    "title": "커패시터가 보는 테브난 저항",
+    "link": "chapters/first-order.html#sim-rcnet"
+  },
+  {
+    "id": "circuit-theory/first-order/sim-kick",
+    "bookId": "circuit-theory",
+    "title": "릴레이 코일 끄기: 스위치 전압과 해제 시간",
+    "link": "chapters/first-order.html#sim-kick"
+  },
+  {
+    "id": "circuit-theory/first-order/sim-por",
+    "bookId": "circuit-theory",
+    "title": "파워온 리셋 맞히기 게임",
+    "link": "chapters/first-order.html#sim-por"
+  },
+  {
+    "id": "circuit-theory/first-order/sim-pulse",
+    "bookId": "circuit-theory",
+    "title": "펄스열 응답: 주기 정상 상태가 만들어지는 과정",
+    "link": "chapters/first-order.html#sim-pulse"
+  },
+  {
+    "id": "circuit-theory/first-order/sim-oa",
+    "bookId": "circuit-theory",
+    "title": "적분기와 손실 적분기의 계단 응답",
+    "link": "chapters/first-order.html#sim-oa"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-eser",
+    "bookId": "circuit-theory",
+    "title": "표준값 찾기 — 가장 가까운 값과 두 개 조합",
+    "link": "chapters/formulas-data.html#sim-eser"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-color",
+    "bookId": "circuit-theory",
+    "title": "색띠 해독기 — 띠를 끌어 색 바꾸기",
+    "link": "chapters/formulas-data.html#sim-color"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-code",
+    "bookId": "circuit-theory",
+    "title": "표시 코드 해독기",
+    "link": "chapters/formulas-data.html#sim-code"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-res",
+    "bookId": "circuit-theory",
+    "title": "공진 계산기 — 봉우리를 끌어 f₀와 R 정하기",
+    "link": "chapters/formulas-data.html#sim-res"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-lap",
+    "bookId": "circuit-theory",
+    "title": "역라플라스 계산기 — 극을 끌어 보기",
+    "link": "chapters/formulas-data.html#sim-lap"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-fs",
+    "bookId": "circuit-theory",
+    "title": "푸리에 급수 계산기 — 고조파 수를 끌어 합성하기",
+    "link": "chapters/formulas-data.html#sim-fs"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-tp",
+    "bookId": "circuit-theory",
+    "title": "2포트 파라미터 변환기",
+    "link": "chapters/formulas-data.html#sim-tp"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-filt",
+    "bookId": "circuit-theory",
+    "title": "필터 설계기 — 차단 주파수를 끌고 사양 맞히기",
+    "link": "chapters/formulas-data.html#sim-filt"
+  },
+  {
+    "id": "circuit-theory/formulas-data/sim-db",
+    "bookId": "circuit-theory",
+    "title": "데시벨 환산기 — 눈금자 끌기",
+    "link": "chapters/formulas-data.html#sim-db"
+  },
+  {
+    "id": "circuit-theory/fourier/sim-build",
+    "bookId": "circuit-theory",
+    "title": "고조파 조립 게임: 막대를 끌어 목표 파형 만들기",
+    "link": "chapters/fourier.html#sim-build"
+  },
+  {
+    "id": "circuit-theory/fourier/sim-draw",
+    "bookId": "circuit-theory",
+    "title": "파형을 그리면 스펙트럼이 보인다",
+    "link": "chapters/fourier.html#sim-draw"
+  },
+  {
+    "id": "circuit-theory/fourier/sim-rc",
+    "bookId": "circuit-theory",
+    "title": "RC 필터와 구형파: 고조파마다 따로 감쇠한다",
+    "link": "chapters/fourier.html#sim-rc"
+  },
+  {
+    "id": "circuit-theory/fourier/sim-thd",
+    "bookId": "circuit-theory",
+    "title": "THD 과녁: 구형파 인버터의 출력 필터 설계",
+    "link": "chapters/fourier.html#sim-thd"
+  },
+  {
+    "id": "circuit-theory/fourier/sim-pulse",
+    "bookId": "circuit-theory",
+    "title": "펄스열의 양쪽 스펙트럼",
+    "link": "chapters/fourier.html#sim-pulse"
+  },
+  {
+    "id": "circuit-theory/fourier/sim-clock",
+    "bookId": "circuit-theory",
+    "title": "클록 모서리를 늦춰 EMI 한계선 아래로",
+    "link": "chapters/fourier.html#sim-clock"
+  },
+  {
+    "id": "circuit-theory/frequency-response/sim-rc",
+    "bookId": "circuit-theory",
+    "title": "RC 저역 통과 회로: 진동수를 끌어 보기",
+    "link": "chapters/frequency-response.html#sim-rc"
+  },
+  {
+    "id": "circuit-theory/frequency-response/sim-asym",
+    "bookId": "circuit-theory",
+    "title": "점근선 그리기 게임",
+    "link": "chapters/frequency-response.html#sim-asym"
+  },
+  {
+    "id": "circuit-theory/frequency-response/sim-series",
+    "bookId": "circuit-theory",
+    "title": "직렬 공진 실험실: Q와 대역폭",
+    "link": "chapters/frequency-response.html#sim-series"
+  },
+  {
+    "id": "circuit-theory/frequency-response/sim-filters",
+    "bookId": "circuit-theory",
+    "title": "한 회로, 네 가지 필터: 출력 단자 고르기",
+    "link": "chapters/frequency-response.html#sim-filters"
+  },
+  {
+    "id": "circuit-theory/frequency-response/sim-mask",
+    "bookId": "circuit-theory",
+    "title": "필터 설계 과제: 마스크를 통과하라",
+    "link": "chapters/frequency-response.html#sim-mask"
+  },
+  {
+    "id": "circuit-theory/laplace/sim-pairs",
+    "bookId": "circuit-theory",
+    "title": "변환 쌍 탐색기: 시간 함수 ↔ 극·영점",
+    "link": "chapters/laplace.html#sim-pairs"
+  },
+  {
+    "id": "circuit-theory/laplace/sim-fit",
+    "bookId": "circuit-theory",
+    "title": "과녁: 계단 응답에서 극 찾기",
+    "link": "chapters/laplace.html#sim-fit"
+  },
+  {
+    "id": "circuit-theory/laplace/sim-fvt",
+    "bookId": "circuit-theory",
+    "title": "최종값 정리가 맞을 때와 틀릴 때",
+    "link": "chapters/laplace.html#sim-fvt"
+  },
+  {
+    "id": "circuit-theory/laplace/sim-ode",
+    "bookId": "circuit-theory",
+    "title": "라플라스로 푸는 직렬 RLC (초기 조건 포함)",
+    "link": "chapters/laplace.html#sim-ode"
+  },
+  {
+    "id": "circuit-theory/laplace/sim-conv",
+    "bookId": "circuit-theory",
+    "title": "컨벌루션: 뒤집고, 밀고, 곱하고, 넓이 재기",
+    "link": "chapters/laplace.html#sim-conv"
+  },
+  {
+    "id": "circuit-theory/magnetic-coupling/sim-dot",
+    "bookId": "circuit-theory",
+    "title": "점 규약 게임: 네 항의 부호 맞히기",
+    "link": "chapters/magnetic-coupling.html#sim-dot"
+  },
+  {
+    "id": "circuit-theory/magnetic-coupling/sim-mesh",
+    "bookId": "circuit-theory",
+    "title": "결합 코일 메시 해석과 T 등가 회로",
+    "link": "chapters/magnetic-coupling.html#sim-mesh"
+  },
+  {
+    "id": "circuit-theory/magnetic-coupling/sim-refl",
+    "bookId": "circuit-theory",
+    "title": "반사 임피던스: 부하를 끌어 1차 임피던스를 과녁에 맞히기",
+    "link": "chapters/magnetic-coupling.html#sim-refl"
+  },
+  {
+    "id": "circuit-theory/magnetic-coupling/sim-wpt",
+    "bookId": "circuit-theory",
+    "title": "직렬 공진 무선 전력 링크: 간격과 진동수",
+    "link": "chapters/magnetic-coupling.html#sim-wpt"
+  },
+  {
+    "id": "circuit-theory/magnetic-coupling/sim-match",
+    "bookId": "circuit-theory",
+    "title": "권선비 고르기 게임: 부하에 최대 전력 보내기",
+    "link": "chapters/magnetic-coupling.html#sim-match"
+  },
+  {
+    "id": "circuit-theory/magnetic-coupling/sim-real",
+    "bookId": "circuit-theory",
+    "title": "펄스 변압기의 주파수 응답: 모서리 끌기",
+    "link": "chapters/magnetic-coupling.html#sim-real"
+  },
+  {
+    "id": "circuit-theory/op-amps/sim-gain",
+    "bookId": "circuit-theory",
+    "title": "목표 이득 만들기: E12 저항으로 1 % 안에",
+    "link": "chapters/op-amps.html#sim-gain"
+  },
+  {
+    "id": "circuit-theory/op-amps/sim-diff",
+    "bookId": "circuit-theory",
+    "title": "차동 증폭기와 저항 부정합",
+    "link": "chapters/op-amps.html#sim-diff"
+  },
+  {
+    "id": "circuit-theory/op-amps/sim-finite",
+    "bookId": "circuit-theory",
+    "title": "유한한 개루프 이득과 이득 오차",
+    "link": "chapters/op-amps.html#sim-finite"
+  },
+  {
+    "id": "circuit-theory/op-amps/sim-schmitt",
+    "bookId": "circuit-theory",
+    "title": "채터링 없애기: 가장 좁은 히스테리시스 찾기",
+    "link": "chapters/op-amps.html#sim-schmitt"
+  },
+  {
+    "id": "circuit-theory/phasors/sim-phase",
+    "bookId": "circuit-theory",
+    "title": "위상 맞히기: 식이 말하는 파형 만들기",
+    "link": "chapters/phasors.html#sim-phase"
+  },
+  {
+    "id": "circuit-theory/phasors/sim-sum",
+    "bookId": "circuit-theory",
+    "title": "두 정현파의 합: 화살표를 이어 붙이기",
+    "link": "chapters/phasors.html#sim-sum"
+  },
+  {
+    "id": "circuit-theory/phasors/sim-elem",
+    "bookId": "circuit-theory",
+    "title": "R·L·C의 전압과 전류: 회로, 파형, 페이저",
+    "link": "chapters/phasors.html#sim-elem"
+  },
+  {
+    "id": "circuit-theory/phasors/sim-lcr",
+    "bookId": "circuit-theory",
+    "title": "LCR 미터 게임: 상자 속 부품 알아맞히기",
+    "link": "chapters/phasors.html#sim-lcr"
+  },
+  {
+    "id": "circuit-theory/phasors/sim-rlc",
+    "bookId": "circuit-theory",
+    "title": "직렬 RLC의 페이저도: KVL을 화살표로 더하기",
+    "link": "chapters/phasors.html#sim-rlc"
+  },
+  {
+    "id": "circuit-theory/resistive-circuits/sim-kcl",
+    "bookId": "circuit-theory",
+    "title": "KCL 게임: 모르는 전류 맞히기",
+    "link": "chapters/resistive-circuits.html#sim-kcl"
+  },
+  {
+    "id": "circuit-theory/resistive-circuits/sim-kvl",
+    "bookId": "circuit-theory",
+    "title": "KVL 고리 걷기와 전위 계단",
+    "link": "chapters/resistive-circuits.html#sim-kvl"
+  },
+  {
+    "id": "circuit-theory/resistive-circuits/sim-reduce",
+    "bookId": "circuit-theory",
+    "title": "등가 저항 줄이기 게임",
+    "link": "chapters/resistive-circuits.html#sim-reduce"
+  },
+  {
+    "id": "circuit-theory/resistive-circuits/sim-divider",
+    "bookId": "circuit-theory",
+    "title": "부하가 달린 분압기: 3.3 V 기준 만들기",
+    "link": "chapters/resistive-circuits.html#sim-divider"
+  },
+  {
+    "id": "circuit-theory/resistive-circuits/sim-bridge",
+    "bookId": "circuit-theory",
+    "title": "휘트스톤 브리지: 미지 저항 재기",
+    "link": "chapters/resistive-circuits.html#sim-bridge"
+  },
+  {
+    "id": "circuit-theory/resistive-circuits/sim-probe",
+    "bookId": "circuit-theory",
+    "title": "2단자 측정과 4단자(켈빈) 측정",
+    "link": "chapters/resistive-circuits.html#sim-probe"
+  },
+  {
+    "id": "circuit-theory/s-domain/sim-sol",
+    "bookId": "circuit-theory",
+    "title": "s 영역 해석기 대 과도 해석",
+    "link": "chapters/s-domain.html#sim-sol"
+  },
+  {
+    "id": "circuit-theory/s-domain/sim-geo",
+    "bookId": "circuit-theory",
+    "title": "극·영점을 끌어 주파수 응답 만들기",
+    "link": "chapters/s-domain.html#sim-geo"
+  },
+  {
+    "id": "circuit-theory/s-domain/sim-sk",
+    "bookId": "circuit-theory",
+    "title": "이득을 올리면 극이 허축을 넘는다",
+    "link": "chapters/s-domain.html#sim-sk"
+  },
+  {
+    "id": "circuit-theory/s-domain/sim-spec",
+    "bookId": "circuit-theory",
+    "title": "극 과녁: 규격을 맞추는 가장 느긋한 RLC",
+    "link": "chapters/s-domain.html#sim-spec"
+  },
+  {
+    "id": "circuit-theory/s-domain/sim-loop",
+    "bookId": "circuit-theory",
+    "title": "연산 증폭기 되먹임 루프의 근궤적",
+    "link": "chapters/s-domain.html#sim-loop"
+  },
+  {
+    "id": "circuit-theory/second-order/sim-roots",
+    "bookId": "circuit-theory",
+    "title": "s 평면의 두 근과 자연 응답",
+    "link": "chapters/second-order.html#sim-roots"
+  },
+  {
+    "id": "circuit-theory/second-order/sim-gate",
+    "bookId": "circuit-theory",
+    "title": "게이트 저항 과녁: 가장 빠르고 깔끔한 V GS",
+    "link": "chapters/second-order.html#sim-gate"
+  },
+  {
+    "id": "circuit-theory/second-order/sim-sk",
+    "bookId": "circuit-theory",
+    "title": "샐런–키 회로의 계단 응답",
+    "link": "chapters/second-order.html#sim-sk"
+  },
+  {
+    "id": "circuit-theory/second-order/sim-phase",
+    "bookId": "circuit-theory",
+    "title": "위상 평면: (v C , i L )의 궤적",
+    "link": "chapters/second-order.html#sim-phase"
+  },
+  {
+    "id": "circuit-theory/second-order/sim-pdn",
+    "bookId": "circuit-theory",
+    "title": "다이 전원의 처짐과 링잉: 가장 작은 디커플링으로 통과하기",
+    "link": "chapters/second-order.html#sim-pdn"
+  },
+  {
+    "id": "circuit-theory/three-phase/sim-seq",
+    "bookId": "circuit-theory",
+    "title": "상순과 회전 방향: 펌프 결선 작업",
+    "link": "chapters/three-phase.html#sim-seq"
+  },
+  {
+    "id": "circuit-theory/three-phase/sim-pe",
+    "bookId": "circuit-theory",
+    "title": "단상 등가 회로: 목표 부하 만들기",
+    "link": "chapters/three-phase.html#sim-pe"
+  },
+  {
+    "id": "circuit-theory/three-phase/sim-pow",
+    "bookId": "circuit-theory",
+    "title": "세 상의 순시 전력을 더하면",
+    "link": "chapters/three-phase.html#sim-pow"
+  },
+  {
+    "id": "circuit-theory/three-phase/sim-2w",
+    "bookId": "circuit-theory",
+    "title": "2전력계 실험실: 눈금이 말하는 부하",
+    "link": "chapters/three-phase.html#sim-2w"
+  },
+  {
+    "id": "circuit-theory/three-phase/sim-unbal",
+    "bookId": "circuit-theory",
+    "title": "불평형 부하 실험실: 중성선 전류와 중성점 이동",
+    "link": "chapters/three-phase.html#sim-unbal"
+  },
+  {
+    "id": "circuit-theory/two-port/sim-zbox",
+    "bookId": "circuit-theory",
+    "title": "블랙박스 게임: 개방 시험으로 z 파라미터 맞히기",
+    "link": "chapters/two-port.html#sim-zbox"
+  },
+  {
+    "id": "circuit-theory/two-port/sim-ce",
+    "bookId": "circuit-theory",
+    "title": "h 모형 공통 이미터 증폭기: 목표 이득 맞히기",
+    "link": "chapters/two-port.html#sim-ce"
+  },
+  {
+    "id": "circuit-theory/two-port/sim-cascade",
+    "bookId": "circuit-theory",
+    "title": "종속 연결 조립기: 블록을 끌어 ABCD 곱 만들기",
+    "link": "chapters/two-port.html#sim-cascade"
+  },
+  {
+    "id": "circuit-theory/two-port/sim-term",
+    "bookId": "circuit-theory",
+    "title": "종단된 2포트: 부하 평면 → 입력 평면",
+    "link": "chapters/two-port.html#sim-term"
+  },
+  {
+    "id": "circuit-theory/two-port/sim-vna",
+    "bookId": "circuit-theory",
+    "title": "50 Ω VNA: S 11 ·S 21 측정과 감쇠기 설계",
+    "link": "chapters/two-port.html#sim-vna"
+  },
+  {
     "id": "electromagnetics/boundary-value/sim-image",
     "bookId": "electromagnetics",
     "title": "영상 전하 실험실: 유도 전하를 정확히 −0.5q로 만들어라",
