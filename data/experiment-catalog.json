@@ -14160,6 +14160,618 @@
     "link": "chapters/workloads.html#sim-area"
   },
   {
+    "id": "osbook/alloc/sim-bb",
+    "bookId": "osbook",
+    "title": "베이스와 한계로 주소 바꾸기",
+    "link": "chapters/alloc.html#sim-bb"
+  },
+  {
+    "id": "osbook/alloc/sim-seg",
+    "bookId": "osbook",
+    "title": "위 2비트가 세그먼트를 고른다",
+    "link": "chapters/alloc.html#sim-seg"
+  },
+  {
+    "id": "osbook/alloc/sim-heap",
+    "bookId": "osbook",
+    "title": "같은 요청, 네 가지 적합 정책",
+    "link": "chapters/alloc.html#sim-heap"
+  },
+  {
+    "id": "osbook/alloc/sim-fit",
+    "bookId": "osbook",
+    "title": "할당과 해제 1,600번: 정책별 실패율",
+    "link": "chapters/alloc.html#sim-fit"
+  },
+  {
+    "id": "osbook/alloc/sim-buddy",
+    "bookId": "osbook",
+    "title": "버디 할당자: 쪼개고 합치기",
+    "link": "chapters/alloc.html#sim-buddy"
+  },
+  {
+    "id": "osbook/alloc/sim-class",
+    "bookId": "osbook",
+    "title": "크기 등급의 간격과 낭비",
+    "link": "chapters/alloc.html#sim-class"
+  },
+  {
+    "id": "osbook/condvar/sim-spin",
+    "bookId": "osbook",
+    "title": "바쁜 대기는 CPU를 얼마나 태울까",
+    "link": "chapters/condvar.html#sim-spin"
+  },
+  {
+    "id": "osbook/condvar/sim-lost",
+    "bookId": "osbook",
+    "title": "모든 실행 순서를 세어 잃어버린 깨우기 찾기",
+    "link": "chapters/condvar.html#sim-lost"
+  },
+  {
+    "id": "osbook/condvar/sim-mesa",
+    "bookId": "osbook",
+    "title": "if와 while, 줄 하나와 둘",
+    "link": "chapters/condvar.html#sim-mesa"
+  },
+  {
+    "id": "osbook/condvar/sim-buffer",
+    "bookId": "osbook",
+    "title": "버퍼 칸 수와 처리량",
+    "link": "chapters/condvar.html#sim-buffer"
+  },
+  {
+    "id": "osbook/condvar/sim-pool",
+    "bookId": "osbook",
+    "title": "연결 풀의 세마포어 초깃값 정하기",
+    "link": "chapters/condvar.html#sim-pool"
+  },
+  {
+    "id": "osbook/crash/sim-states",
+    "bookId": "osbook",
+    "title": "세 블록 중 무엇이 디스크에 닿았나",
+    "link": "chapters/crash.html#sim-states"
+  },
+  {
+    "id": "osbook/crash/sim-recovery",
+    "bookId": "osbook",
+    "title": "복구 시간: 전체 검사와 저널 재생",
+    "link": "chapters/crash.html#sim-recovery"
+  },
+  {
+    "id": "osbook/crash/sim-journal",
+    "bookId": "osbook",
+    "title": "저널링 한 단계씩, 아무 데서나 전원 끄기",
+    "link": "chapters/crash.html#sim-journal"
+  },
+  {
+    "id": "osbook/crash/sim-replace",
+    "bookId": "osbook",
+    "title": "설정 파일을 바꾸는 네 가지 방법",
+    "link": "chapters/crash.html#sim-replace"
+  },
+  {
+    "id": "osbook/crash/sim-raid",
+    "bookId": "osbook",
+    "title": "디스크를 직접 고장 내 보는 RAID",
+    "link": "chapters/crash.html#sim-raid"
+  },
+  {
+    "id": "osbook/deadlock/sim-twolock",
+    "bookId": "osbook",
+    "title": "락 두 개, 두 스레드: 모든 실행 순서 세기",
+    "link": "chapters/deadlock.html#sim-twolock"
+  },
+  {
+    "id": "osbook/deadlock/sim-rag",
+    "bookId": "osbook",
+    "title": "자원 할당 그래프를 그리고 교착 찾기",
+    "link": "chapters/deadlock.html#sim-rag"
+  },
+  {
+    "id": "osbook/deadlock/sim-philo",
+    "bookId": "osbook",
+    "title": "식사하는 철학자: 네 가지 규칙",
+    "link": "chapters/deadlock.html#sim-philo"
+  },
+  {
+    "id": "osbook/deadlock/sim-banker",
+    "bookId": "osbook",
+    "title": "은행원의 판단: 이 요청을 들어줘도 될까",
+    "link": "chapters/deadlock.html#sim-banker"
+  },
+  {
+    "id": "osbook/deadlock/sim-inversion",
+    "bookId": "osbook",
+    "title": "세 작업과 뮤텍스 하나: 우선순위 역전 만들고 고치기",
+    "link": "chapters/deadlock.html#sim-inversion"
+  },
+  {
+    "id": "osbook/fairshare/sim-mlfq",
+    "bookId": "osbook",
+    "title": "MLFQ의 다섯 규칙을 켜고 끄기",
+    "link": "chapters/fairshare.html#sim-mlfq"
+  },
+  {
+    "id": "osbook/fairshare/sim-lottery",
+    "bookId": "osbook",
+    "title": "추첨은 언제 공정해질까",
+    "link": "chapters/fairshare.html#sim-lottery"
+  },
+  {
+    "id": "osbook/fairshare/sim-cfs",
+    "bookId": "osbook",
+    "title": "nice 값으로 CPU 나누기: vruntime 경주",
+    "link": "chapters/fairshare.html#sim-cfs"
+  },
+  {
+    "id": "osbook/fairshare/sim-balance",
+    "bookId": "osbook",
+    "title": "작업 48개를 코어에 나누는 세 가지 방법",
+    "link": "chapters/fairshare.html#sim-balance"
+  },
+  {
+    "id": "osbook/fairshare/sim-rt",
+    "bookId": "osbook",
+    "title": "주기 작업을 RM과 EDF로 스케줄하기",
+    "link": "chapters/fairshare.html#sim-rt"
+  },
+  {
+    "id": "osbook/fs/sim-fd",
+    "bookId": "osbook",
+    "title": "fork, dup, 두 번 open: 오프셋은 누구의 것인가",
+    "link": "chapters/fs.html#sim-fd"
+  },
+  {
+    "id": "osbook/fs/sim-inode",
+    "bookId": "osbook",
+    "title": "오프셋에서 데이터 블록까지 포인터 따라가기",
+    "link": "chapters/fs.html#sim-inode"
+  },
+  {
+    "id": "osbook/fs/sim-blocks",
+    "bookId": "osbook",
+    "title": "파일을 만들고 키우고 지우면 디스크는 어떻게 될까",
+    "link": "chapters/fs.html#sim-blocks"
+  },
+  {
+    "id": "osbook/fs/sim-path",
+    "bookId": "osbook",
+    "title": "경로 하나를 풀 때 커널이 읽는 것",
+    "link": "chapters/fs.html#sim-path"
+  },
+  {
+    "id": "osbook/fs/sim-links",
+    "bookId": "osbook",
+    "title": "이름, inode, 링크 수, 열린 파일",
+    "link": "chapters/fs.html#sim-links"
+  },
+  {
+    "id": "osbook/intro/sim-batch",
+    "bookId": "osbook",
+    "title": "긴 일괄 작업 옆에서 짧은 명령 실행하기",
+    "link": "chapters/intro.html#sim-batch"
+  },
+  {
+    "id": "osbook/intro/sim-timeshare",
+    "bookId": "osbook",
+    "title": "CPU 하나로 프로세스 여럿을 돌리면",
+    "link": "chapters/intro.html#sim-timeshare"
+  },
+  {
+    "id": "osbook/intro/sim-multiprog",
+    "bookId": "osbook",
+    "title": "프로세스를 몇 개 올려야 CPU가 바쁠까",
+    "link": "chapters/intro.html#sim-multiprog"
+  },
+  {
+    "id": "osbook/intro/sim-race",
+    "bookId": "osbook",
+    "title": "두 스레드의 count++를 100번 실행하면",
+    "link": "chapters/intro.html#sim-race"
+  },
+  {
+    "id": "osbook/intro/sim-flush",
+    "bookId": "osbook",
+    "title": "지연 쓰기와 갑작스러운 정전",
+    "link": "chapters/intro.html#sim-flush"
+  },
+  {
+    "id": "osbook/io/sim-notify",
+    "bookId": "osbook",
+    "title": "I/O를 기다리는 세 가지 방법의 CPU 타임라인",
+    "link": "chapters/io.html#sim-notify"
+  },
+  {
+    "id": "osbook/io/sim-hdd",
+    "bookId": "osbook",
+    "title": "요청 크기를 키우면 하드디스크는 얼마나 빨라질까",
+    "link": "chapters/io.html#sim-hdd"
+  },
+  {
+    "id": "osbook/io/sim-disk",
+    "bookId": "osbook",
+    "title": "디스크 헤드를 직접 움직여 보기",
+    "link": "chapters/io.html#sim-disk"
+  },
+  {
+    "id": "osbook/io/sim-ftl",
+    "bookId": "osbook",
+    "title": "작은 SSD 안의 가비지 컬렉션",
+    "link": "chapters/io.html#sim-ftl"
+  },
+  {
+    "id": "osbook/io/sim-qd",
+    "bookId": "osbook",
+    "title": "큐 깊이를 늘리면 처리량과 지연은 어디로 갈까",
+    "link": "chapters/io.html#sim-qd"
+  },
+  {
+    "id": "osbook/kernel/sim-path",
+    "bookId": "osbook",
+    "title": "시스템 콜 한 단계씩 따라가기",
+    "link": "chapters/kernel.html#sim-path"
+  },
+  {
+    "id": "osbook/kernel/sim-buffer",
+    "bookId": "osbook",
+    "title": "버퍼 크기와 시스템 콜 횟수",
+    "link": "chapters/kernel.html#sim-buffer"
+  },
+  {
+    "id": "osbook/kernel/sim-timer",
+    "bookId": "osbook",
+    "title": "무한 반복문 하나가 컴퓨터를 멈출 수 있을까",
+    "link": "chapters/kernel.html#sim-timer"
+  },
+  {
+    "id": "osbook/kernel/sim-boot",
+    "bookId": "osbook",
+    "title": "서비스를 동시에 시작하면 부팅이 얼마나 빨라질까",
+    "link": "chapters/kernel.html#sim-boot"
+  },
+  {
+    "id": "osbook/locks/sim-spin",
+    "bookId": "osbook",
+    "title": "코어 하나에서 락을 기다리는 세 가지 방법",
+    "link": "chapters/locks.html#sim-spin"
+  },
+  {
+    "id": "osbook/locks/sim-twophase",
+    "bookId": "osbook",
+    "title": "얼마나 돌다가 잠들까",
+    "link": "chapters/locks.html#sim-twophase"
+  },
+  {
+    "id": "osbook/locks/sim-fair",
+    "bookId": "osbook",
+    "title": "TAS 락과 티켓 락의 몫 나누기",
+    "link": "chapters/locks.html#sim-fair"
+  },
+  {
+    "id": "osbook/locks/sim-buckets",
+    "bookId": "osbook",
+    "title": "락을 쪼개면 처리량은 얼마나 오를까",
+    "link": "chapters/locks.html#sim-buckets"
+  },
+  {
+    "id": "osbook/locks/sim-rw",
+    "bookId": "osbook",
+    "title": "읽기 선호와 쓰기 선호",
+    "link": "chapters/locks.html#sim-rw"
+  },
+  {
+    "id": "osbook/locks/sim-aba",
+    "bookId": "osbook",
+    "title": "락 없는 스택에서 ABA 일으키기",
+    "link": "chapters/locks.html#sim-aba"
+  },
+  {
+    "id": "osbook/mmap/sim-cow",
+    "bookId": "osbook",
+    "title": "쓰기가 흩어지면 얼마나 복사될까",
+    "link": "chapters/mmap.html#sim-cow"
+  },
+  {
+    "id": "osbook/mmap/sim-readmmap",
+    "bookId": "osbook",
+    "title": "read와 mmap, 시간은 어디에 쓰이나",
+    "link": "chapters/mmap.html#sim-readmmap"
+  },
+  {
+    "id": "osbook/mmap/sim-share",
+    "bookId": "osbook",
+    "title": "RSS를 더하면 왜 실제보다 클까",
+    "link": "chapters/mmap.html#sim-share"
+  },
+  {
+    "id": "osbook/mmap/sim-cache",
+    "bookId": "osbook",
+    "title": "프로그램 메모리, 페이지 캐시, 적중률",
+    "link": "chapters/mmap.html#sim-cache"
+  },
+  {
+    "id": "osbook/mmap/sim-oom",
+    "bookId": "osbook",
+    "title": "배치 작업 하나가 13 GiB를 달라고 하면",
+    "link": "chapters/mmap.html#sim-oom"
+  },
+  {
+    "id": "osbook/paging/sim-split",
+    "bookId": "osbook",
+    "title": "비트를 눌러 주소 바꾸기",
+    "link": "chapters/paging.html#sim-split"
+  },
+  {
+    "id": "osbook/paging/sim-ptmem",
+    "bookId": "osbook",
+    "title": "흩어진 매핑과 페이지 테이블의 크기",
+    "link": "chapters/paging.html#sim-ptmem"
+  },
+  {
+    "id": "osbook/paging/sim-tlb",
+    "bookId": "osbook",
+    "title": "접근 순서가 TLB 적중률을 바꾼다",
+    "link": "chapters/paging.html#sim-tlb"
+  },
+  {
+    "id": "osbook/paging/sim-reach",
+    "bookId": "osbook",
+    "title": "작업 집합이 도달 범위를 넘을 때",
+    "link": "chapters/paging.html#sim-reach"
+  },
+  {
+    "id": "osbook/paging/sim-asid",
+    "bookId": "osbook",
+    "title": "번갈아 도는 두 프로세스와 TLB",
+    "link": "chapters/paging.html#sim-asid"
+  },
+  {
+    "id": "osbook/perf/sim-load",
+    "bookId": "osbook",
+    "title": "태스크 수가 바뀔 때 1·5·15분 부하 평균",
+    "link": "chapters/perf.html#sim-load"
+  },
+  {
+    "id": "osbook/perf/sim-iowait",
+    "bookId": "osbook",
+    "title": "디스크는 그대로인데 iowait가 사라지는 이유",
+    "link": "chapters/perf.html#sim-iowait"
+  },
+  {
+    "id": "osbook/perf/sim-queue",
+    "bookId": "osbook",
+    "title": "이용률을 올리면 평균과 p99는 어떻게 솟을까",
+    "link": "chapters/perf.html#sim-queue"
+  },
+  {
+    "id": "osbook/perf/sim-cache",
+    "bookId": "osbook",
+    "title": "페이지 캐시가 줄면 SSD 읽기는 얼마나 늘까",
+    "link": "chapters/perf.html#sim-cache"
+  },
+  {
+    "id": "osbook/perf/sim-incident",
+    "bookId": "osbook",
+    "title": "모아앨범 서버의 21시 피크를 다시 돌려 보기",
+    "link": "chapters/perf.html#sim-incident"
+  },
+  {
+    "id": "osbook/process/sim-layout",
+    "bookId": "osbook",
+    "title": "재귀와 malloc으로 주소 공간 채우기",
+    "link": "chapters/process.html#sim-layout"
+  },
+  {
+    "id": "osbook/process/sim-states",
+    "bookId": "osbook",
+    "title": "세 프로세스의 상태를 시간 위에 펼치기",
+    "link": "chapters/process.html#sim-states"
+  },
+  {
+    "id": "osbook/process/sim-ctx",
+    "bookId": "osbook",
+    "title": "레지스터 한 벌을 나눠 쓰는 두 프로세스",
+    "link": "chapters/process.html#sim-ctx"
+  },
+  {
+    "id": "osbook/process/sim-fork",
+    "bookId": "osbook",
+    "title": "fork가 만드는 프로세스 나무",
+    "link": "chapters/process.html#sim-fork"
+  },
+  {
+    "id": "osbook/process/sim-zombie",
+    "bookId": "osbook",
+    "title": "wait를 빠뜨린 썸네일 작업자",
+    "link": "chapters/process.html#sim-zombie"
+  },
+  {
+    "id": "osbook/race/sim-step",
+    "bookId": "osbook",
+    "title": "두 스레드의 명령을 직접 섞어 보기",
+    "link": "chapters/race.html#sim-step"
+  },
+  {
+    "id": "osbook/race/sim-enum",
+    "bookId": "osbook",
+    "title": "모든 순서를 실행해 결과를 세기",
+    "link": "chapters/race.html#sim-enum"
+  },
+  {
+    "id": "osbook/race/sim-race",
+    "bookId": "osbook",
+    "title": "타이머 선점과 두 코어의 실행",
+    "link": "chapters/race.html#sim-race"
+  },
+  {
+    "id": "osbook/race/sim-mutex",
+    "bookId": "osbook",
+    "title": "모든 상태를 탐색해 반례 찾기",
+    "link": "chapters/race.html#sim-mutex"
+  },
+  {
+    "id": "osbook/race/sim-atomic",
+    "bookId": "osbook",
+    "title": "세 가지 카운터를 같은 조건에서 돌리기",
+    "link": "chapters/race.html#sim-atomic"
+  },
+  {
+    "id": "osbook/race/sim-sb",
+    "bookId": "osbook",
+    "title": "저장 버퍼가 허용하는 결과를 모두 찾기",
+    "link": "chapters/race.html#sim-sb"
+  },
+  {
+    "id": "osbook/replace/sim-eat",
+    "bookId": "osbook",
+    "title": "폴트 비율과 평균 접근 시간",
+    "link": "chapters/replace.html#sim-eat"
+  },
+  {
+    "id": "osbook/replace/sim-replace",
+    "bookId": "osbook",
+    "title": "참조열을 한 칸씩 처리하기",
+    "link": "chapters/replace.html#sim-replace"
+  },
+  {
+    "id": "osbook/replace/sim-curve",
+    "bookId": "osbook",
+    "title": "프레임 수에 따른 폴트 곡선",
+    "link": "chapters/replace.html#sim-curve"
+  },
+  {
+    "id": "osbook/replace/sim-loop",
+    "bookId": "osbook",
+    "title": "반복해서 훑을 때 무너지는 LRU",
+    "link": "chapters/replace.html#sim-loop"
+  },
+  {
+    "id": "osbook/replace/sim-thrash",
+    "bookId": "osbook",
+    "title": "프로세스를 하나 더 넣으면: 스래싱",
+    "link": "chapters/replace.html#sim-thrash"
+  },
+  {
+    "id": "osbook/scheduling/sim-gantt",
+    "bookId": "osbook",
+    "title": "간트 차트 만들기: 여섯 가지 정책",
+    "link": "chapters/scheduling.html#sim-gantt"
+  },
+  {
+    "id": "osbook/scheduling/sim-predict",
+    "bookId": "osbook",
+    "title": "다음 버스트 길이 맞히기: 지수 평균의 α",
+    "link": "chapters/scheduling.html#sim-predict"
+  },
+  {
+    "id": "osbook/scheduling/sim-quantum",
+    "bookId": "osbook",
+    "title": "타임 슬라이스를 바꾸면 누가 이득을 볼까",
+    "link": "chapters/scheduling.html#sim-quantum"
+  },
+  {
+    "id": "osbook/scheduling/sim-overlap",
+    "bookId": "osbook",
+    "title": "CPU와 장치를 함께 바쁘게 만들기",
+    "link": "chapters/scheduling.html#sim-overlap"
+  },
+  {
+    "id": "osbook/scheduling/sim-aging",
+    "bookId": "osbook",
+    "title": "짧은 작업이 끝없이 몰려올 때 긴 작업의 운명",
+    "link": "chapters/scheduling.html#sim-aging"
+  },
+  {
+    "id": "osbook/security/sim-perm",
+    "bookId": "osbook",
+    "title": "커널은 어느 칸을 보는가",
+    "link": "chapters/security.html#sim-perm"
+  },
+  {
+    "id": "osbook/security/sim-caps",
+    "bookId": "osbook",
+    "title": "웹 서버를 빼앗기면 어디까지 닿을까",
+    "link": "chapters/security.html#sim-caps"
+  },
+  {
+    "id": "osbook/security/sim-stack",
+    "bookId": "osbook",
+    "title": "16바이트 버퍼에 긴 입력을 넣으면",
+    "link": "chapters/security.html#sim-stack"
+  },
+  {
+    "id": "osbook/security/sim-aslr",
+    "bookId": "osbook",
+    "title": "ASLR을 추측으로 뚫는 데 드는 시도",
+    "link": "chapters/security.html#sim-aslr"
+  },
+  {
+    "id": "osbook/security/sim-side",
+    "bookId": "osbook",
+    "title": "잡음 속에서 캐시 줄 하나 찾기",
+    "link": "chapters/security.html#sim-side"
+  },
+  {
+    "id": "osbook/thread/sim-share",
+    "bookId": "osbook",
+    "title": "fork로 만든 worker와 스레드로 만든 worker",
+    "link": "chapters/thread.html#sim-share"
+  },
+  {
+    "id": "osbook/thread/sim-models",
+    "bookId": "osbook",
+    "title": "블로킹 I/O를 만난 다섯 스레드",
+    "link": "chapters/thread.html#sim-models"
+  },
+  {
+    "id": "osbook/thread/sim-amdahl",
+    "bookId": "osbook",
+    "title": "병렬 비율과 조정 비용으로 보는 속도 향상",
+    "link": "chapters/thread.html#sim-amdahl"
+  },
+  {
+    "id": "osbook/thread/sim-pool",
+    "bookId": "osbook",
+    "title": "풀 크기에 따른 처리량과 꼬리 지연",
+    "link": "chapters/thread.html#sim-pool"
+  },
+  {
+    "id": "osbook/thread/sim-loop",
+    "bookId": "osbook",
+    "title": "썸네일 계산이 이벤트 루프를 막을 때",
+    "link": "chapters/thread.html#sim-loop"
+  },
+  {
+    "id": "osbook/virt/sim-trap",
+    "bookId": "osbook",
+    "title": "게스트 커널의 임계 구역을 네 가지 방식으로 돌리기",
+    "link": "chapters/virt.html#sim-trap"
+  },
+  {
+    "id": "osbook/virt/sim-npt",
+    "bookId": "osbook",
+    "title": "그림자 페이지 테이블과 중첩 페이지 테이블의 저울질",
+    "link": "chapters/virt.html#sim-npt"
+  },
+  {
+    "id": "osbook/virt/sim-pid",
+    "bookId": "osbook",
+    "title": "프로세스 하나, 번호 둘: PID 네임스페이스",
+    "link": "chapters/virt.html#sim-pid"
+  },
+  {
+    "id": "osbook/virt/sim-throttle",
+    "bookId": "osbook",
+    "title": "평균은 한도 안인데 왜 느려질까: CPU 할당량과 스로틀링",
+    "link": "chapters/virt.html#sim-throttle"
+  },
+  {
+    "id": "osbook/virt/sim-overlay",
+    "bookId": "osbook",
+    "title": "계층을 겹친 파일 시스템에서 읽고 쓰고 지우기",
+    "link": "chapters/virt.html#sim-overlay"
+  },
+  {
     "id": "networkbook/apps/sim-dns",
     "bookId": "networkbook",
     "title": "DNS 조회의 여행: 캐시와 TTL",

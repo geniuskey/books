@@ -88,6 +88,7 @@ window.FIELD_MAP_CROSS_LINKS = [
   ["computerbook", "digitalbook", "논리 게이트·순차 회로에서 CPU를 구성하는 회로로"],
   ["computerbook", "socbook", "CPU·캐시의 기초에서 SoC 내부 구조로"],
   ["computerbook", "memorybook", "메모리 계층·가상 메모리·저장장치와 실제 DRAM·SSD"],
+  ["osbook", "memorybook", "블록 입출력·페이지 캐시와 SSD의 FTL·가비지 컬렉션"],
   ["memorybook", "aibook", "HBM·메모리 대역폭과 모델·KV 캐시의 메모리 요구량"],
   ["networkbook", "analogbook", "SerDes·통신 회로의 ADC·PLL·잡음"],
   ["networkbook", "opticsbook", "광섬유·실리콘 포토닉스와 빛의 전파·간섭"],

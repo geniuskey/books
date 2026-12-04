@@ -2283,25 +2283,46 @@
       "code": "KRN",
       "title": "OSBook",
       "subtitle": "운영체제",
-      "description": "프로세스, 메모리, 파일 시스템을 한 단계 더 깊이.",
-      "field": "computing",
-      "status": "planned",
-      "phase": 2,
-      "ideas": [
-        "스케줄러 간트 차트",
-        "페이지 교체 대결",
-        "교착 상태 만들기와 풀기"
-      ],
       "headline": "프로그램 여럿이 한 컴퓨터를 나눠 쓰는 법",
+      "description": "스케줄러를 직접 골라 간트 차트를 그리고, 두 스레드의 실행 순서를 모두 탐색해 경쟁 상태를 찾고, 프레임 수를 바꿔 페이지 폴트를 셉니다. 프로세스와 스레드, 스케줄링, 락과 교착 상태, 가상 메모리, 파일 시스템과 크래시 일관성, 보안과 가상화, 성능 분석까지 리눅스 서버 하나를 따라가며 배웁니다.",
+      "en": {
+        "title": "OSBook",
+        "description": "Learn operating systems by running them step by step: schedulers, race conditions, locks and deadlocks, page replacement, file systems and journaling, virtualization, and server performance."
+      },
+      "url": "https://computing.euiyun.com/os/",
+      "repo": "https://github.com/geniuskey/computing-books",
+      "status": "published",
+      "level": "공대 학부",
+      "chapters": 21,
+      "simulators": 102,
       "color": "#c2410c",
       "colorDark": "#fb923c",
       "topics": [
         "프로세스·스레드",
         "스케줄링",
+        "락·교착 상태",
         "가상 메모리",
-        "파일 시스템"
+        "파일 시스템",
+        "보안·가상화",
+        "성능 분석"
       ],
       "motif": "scheduler",
+      "featured": [
+        {
+          "title": "간트 차트로 비교하는 여섯 가지 스케줄러",
+          "desc": "같은 작업 묶음을 FCFS·SJF·RR·우선순위로 돌려 평균 반환 시간과 응답 시간 비교하기",
+          "link": "chapters/scheduling.html#sim-gantt",
+          "image": "img/sims/osbook-sim-gantt.jpg"
+        },
+        {
+          "title": "count++ 두 개의 모든 실행 순서",
+          "desc": "두 스레드의 명령을 섞는 모든 순서를 실행해 증가를 잃는 경우가 얼마나 많은지 세어 보기",
+          "link": "chapters/race.html#sim-enum",
+          "image": "img/sims/osbook-sim-enum.jpg"
+        }
+      ],
+      "field": "computing",
+      "checkout": "computing-books/os",
       "stage": "system"
     },
     {
