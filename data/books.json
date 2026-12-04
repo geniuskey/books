@@ -2301,7 +2301,7 @@
         "가상 메모리",
         "파일 시스템"
       ],
-      "motif": "layers",
+      "motif": "scheduler",
       "stage": "system"
     },
     {
@@ -2376,7 +2376,7 @@
         "인덱스",
         "트랜잭션"
       ],
-      "motif": "grid",
+      "motif": "btree",
       "stage": "connect"
     },
     {

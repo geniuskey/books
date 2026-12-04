@@ -277,14 +277,29 @@
       });
       return svg(s);
     },
-    // FinFET 단면: 기판·핀·게이트가 한 층씩 쌓인다
-    layers() {
-      let s = `<rect x="10" y="100" width="190" height="30" fill="${W}" fill-opacity=".22"/>`;
-      s += `<rect x="10" y="86" width="190" height="14" fill="${W}" fill-opacity=".12"/>`;
-      [44, 92, 140].forEach((x) => { s += `<rect x="${x}" y="46" width="16" height="54" rx="2" fill="${W}" fill-opacity=".7"/>`; });
-      s += `<path class="cv-grow" d="M30 86 V38 Q30 30 38 30 H164 Q172 30 172 38 V86 H162 V42 H150 V86 H134 V42 H118 V86 H102 V42 H86 V86 H70 V42 H58 V86 Z" fill="${W}" fill-opacity=".32" stroke="${W}" stroke-opacity=".7"/>`;
-      s += `<rect x="20" y="14" width="162" height="8" rx="2" fill="${W}" fill-opacity=".45"/>`;
-      range(6).forEach((i) => { s += `<rect x="${30 + i * 26}" y="22" width="6" height="8" fill="${W}" fill-opacity=".5"/>`; });
+    // 운영체제: CPU 하나를 세 프로세스가 퀀텀마다 번갈아 쓰는 라운드 로빈 간트 차트. 재생 막대가 시간을 훑고,
+    // 아래 물리 메모리 프레임은 프로세스마다 나뉘어 있으며 빈 프레임 하나에 페이지 폴트로 불려 온 페이지가 내려앉는다.
+    scheduler() {
+      const A = "#ffd08a", op = [0.92, 0.58, 0.3], x0 = 60, q = 16, lane = (k) => 20 + k * 20;
+      let s = `<rect x="12" y="33" width="34" height="34" rx="4" fill="${W}" fill-opacity=".9"/><rect x="20" y="41" width="18" height="18" rx="2" fill="#000" fill-opacity=".22"/>`;
+      range(4).forEach((i) => {
+        const v = 17 + i * 8;
+        s += `<path d="M${v} 29v4M${v} 67v4M8 ${v + 21}h4" stroke="${W}" stroke-opacity=".7" stroke-width="1.6"/>`;
+      });
+      range(3).forEach((k) => {
+        const y = lane(k) + 5;
+        s += `<path d="M46 50C53 50 52 ${y} ${x0 - 3} ${y}" fill="none" stroke="${W}" stroke-opacity=".4" stroke-width="1.2"/>`;
+        s += `<rect x="${x0}" y="${lane(k)}" width="${8 * q}" height="10" rx="2" fill="${W}" fill-opacity=".08"/>`;
+      });
+      [0, 1, 2, 0, 1, 2, 0, 1].forEach((p, t) => { s += `<rect x="${x0 + t * q + 0.6}" y="${lane(p)}" width="${q - 1.6}" height="10" rx="1.6" fill="${W}" fill-opacity="${op[p]}"/>`; });
+      s += `<path d="M${x0} 80H${x0 + 8 * q}${range(9).map((t) => `M${x0 + t * q} 78v4`).join("")}" stroke="${W}" stroke-opacity=".5"/>`;
+      s += `<g class="cv-sweep" style="--dx:${8 * q}px"><path d="M${x0} 15V84" stroke="${A}" stroke-width="1.6"/><path d="M${x0 - 4} 11h8l-4 5z" fill="${A}"/></g>`;
+      [0, 0, 1, 2, 0, 1, -1, 2, 1, 0, 2, 1].forEach((p, i) => {
+        const x = (12 + i * 14.8).toFixed(1);
+        s += p < 0
+          ? `<rect x="${x}" y="94" width="12" height="22" rx="1.6" fill="none" stroke="${W}" stroke-opacity=".6" stroke-dasharray="2 2"/><rect class="cv-drop" x="${x}" y="94" width="12" height="22" rx="1.6" fill="${A}"/>`
+          : `<rect x="${x}" y="94" width="12" height="22" rx="1.6" fill="${W}" fill-opacity="${op[p]}"/>`;
+      });
       return svg(s);
     },
     // 이하 fab·process·etch·cmp·film·plasma·power는 SemiBooks에서 만들어 books 포털과 함께 쓰는 표지다. 움직임은 .fb-·.pr-·.et- 클래스가 맡고,
@@ -1076,6 +1091,36 @@
       s += `<rect x="100" y="28" width="62" height="14" rx="5" fill="${W}" fill-opacity=".85" transform="rotate(8 112 40)"/>`;
       s += `<path d="M118 44 L104 92 M150 50 L160 98" stroke="#ffc46b" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 3"/>`;
       s += `<circle class="cv-pulse" cx="100" cy="84" r="4.5" fill="#ffc46b"/><line x1="100" x2="100" y1="88" y2="112" stroke="#ffc46b" stroke-dasharray="2 2"/>`;
+      return svg(s);
+    },
+    // 데이터베이스: B-트리 인덱스가 수백만 줄 가운데 한 줄을 찾는다. 루트에서 잎까지 세 번 내려가는 길이 빛나고,
+    // 잎의 포인터가 가리킨 표의 한 줄이 맥동한다. 잎끼리는 범위 검색에 쓰는 형제 포인터로 이어져 있다.
+    btree() {
+      const A = "#ffd08a";
+      const node = (cx, y, w, n, hot) => {
+        let g = `<rect x="${cx - w / 2}" y="${y}" width="${w}" height="11" rx="2.5" fill="${W}" fill-opacity="${hot ? 0.9 : 0.16}" stroke="${hot ? A : W}" stroke-opacity="${hot ? 1 : 0.55}" stroke-width="${hot ? 1.6 : 1}"/>`;
+        range(n - 1).forEach((i) => { const x = cx - w / 2 + ((i + 1) * w) / n; g += `<path d="M${x} ${y + 2}v7" stroke="${hot ? "#000" : W}" stroke-opacity="${hot ? 0.3 : 0.4}"/>`; });
+        return g;
+      };
+      const edge = (x1, y1, x2, y2, hot) => hot
+        ? `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${A}" stroke-width="1.8"/><path class="cv-flow" d="M${x1} ${y1}L${x2} ${y2}" stroke="#fff" stroke-width="1.8" stroke-dasharray="4 6"/>`
+        : `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${W}" stroke-opacity=".35" stroke-width="1.2"/>`;
+      const mids = [40, 100, 160], leaves = [25, 55, 85, 115, 145, 175];
+      let s = "";
+      mids.forEach((x, k) => { s += edge(86 + k * 14, 21, x, 36, k === 1); });
+      leaves.forEach((x, k) => { const p = mids[k >> 1]; s += edge(p + (k % 2 ? 8 : -8), 47, x, 60, k === 3); });
+      s += node(100, 10, 42, 3, true);
+      mids.forEach((x, k) => { s += node(x, 36, 34, 2, k === 1); });
+      leaves.forEach((x, k) => { s += node(x, 60, 24, 3, k === 3); });
+      range(5).forEach((k) => { s += `<path d="M${leaves[k] + 13} 65.5h4" stroke="${W}" stroke-opacity=".6"/><path d="M${leaves[k] + 16} 63.5l2 2-2 2" fill="none" stroke="${W}" stroke-opacity=".6"/>`; });
+      s += `<rect x="12" y="82" width="176" height="6" rx="1.5" fill="${W}" fill-opacity=".5"/>`;
+      range(5).forEach((i) => {
+        const y = 92 + i * 6.5, hot = i === 2;
+        [[12, 38], [53, 66], [122, 66]].forEach(([x, w]) => {
+          s += `<rect${hot ? ' class="cv-pulse"' : ""} x="${x}" y="${y}" width="${w}" height="4.5" rx="1" fill="${hot ? A : W}" fill-opacity="${hot ? 0.95 : (0.3 - i * 0.05).toFixed(2)}"/>`;
+        });
+      });
+      s += edge(115, 71, 115, 101, true) + `<path d="M111.5 98l3.5 4 3.5-4" fill="none" stroke="${A}" stroke-width="1.6"/>`;
       return svg(s);
     },
     grid() {
