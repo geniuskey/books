@@ -62,26 +62,6 @@
     },
     {
       "book": {
-        "id": "algobook",
-        "code": "ALG",
-        "title": "AlgoBook",
-        "subtitle": "알고리즘·자료구조",
-        "description": "정렬, 탐색, 그래프, 동적 계획법을 눈으로.",
-        "field": "computing",
-        "status": "planned",
-        "phase": 1,
-        "ideas": [
-          "정렬 알고리즘 경주",
-          "해시 테이블 충돌",
-          "최단 경로 탐색 애니메이션"
-        ]
-      },
-      "disposition": "idea",
-      "targets": [],
-      "reason": "독립 출간을 약속하지 않고 수요와 차별화된 실험이 확인될 때 재검토한다."
-    },
-    {
-      "book": {
         "id": "webbook",
         "code": "WEB",
         "title": "WebBook",
