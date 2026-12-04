@@ -13,7 +13,7 @@ window.FIELD_MAPS = {
   // semiconductor: 지도는 semi-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
   semiconductor: {
     // [왼쪽, 위, 열 수]. 좌표는 읽는 순서가 아닌 주제의 이웃 관계를 표현합니다.
-    regions: [[12, 12, 1], [268, 12, 2], [12, 286, 3], [742, 386, 1], [742, 12, 2], [998, 386, 1]],
+    regions: [[12, 12, 1], [268, 12, 2], [12, 384, 3], [742, 384, 1], [742, 12, 2], [998, 384, 1]],
   },
   // computing: 지도는 computing-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
   // electronics: 지도는 system-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
