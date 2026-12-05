@@ -2446,25 +2446,47 @@
       "code": "DBS",
       "title": "DatabaseBook",
       "subtitle": "데이터베이스",
-      "description": "SQL, 인덱스, 트랜잭션.",
-      "field": "computing",
-      "status": "planned",
-      "phase": 2,
-      "ideas": [
-        "B-트리 인덱스 삽입",
-        "조인 실행 계획 비교",
-        "트랜잭션 격리 수준 실험"
-      ],
       "headline": "수백만 줄에서 한 줄을 바로 찾는 법",
+      "description": "브라우저 안의 SQL 엔진으로 질의를 고쳐 돌리고, B+트리가 쪼개지는 순간을 한 단계씩 보고, 두 트랜잭션을 엇갈려 실행해 이상 현상을 직접 만들어 봅니다. 관계형 모델과 SQL, 정규화, 페이지와 버퍼 풀, B+트리·LSM 트리와 인덱스 설계, 조인 알고리즘과 쿼리 최적화, 격리 수준·잠금·MVCC, 로그와 장애 회복, 복제와 샤딩까지 가상의 온라인 서점 하나를 따라가며 배웁니다.",
+      "en": {
+        "title": "DatabaseBook",
+        "description": "Learn databases by running them in the browser: SQL and the relational model, normalization, B+ tree and LSM indexes, joins and query optimization, isolation levels, locking and MVCC, recovery, replication and sharding."
+      },
+      "url": "https://computing.euiyun.com/database/",
+      "repo": "https://github.com/geniuskey/computing-books",
+      "status": "published",
+      "level": "학부·실무",
       "color": "#0c8599",
       "colorDark": "#3bc9db",
       "topics": [
         "SQL",
-        "인덱스",
-        "트랜잭션"
+        "정규화",
+        "B+트리·인덱스",
+        "쿼리 최적화",
+        "트랜잭션",
+        "MVCC·회복",
+        "복제·샤딩"
       ],
       "motif": "btree",
-      "stage": "connect"
+      "featured": [
+        {
+          "title": "이 키를 넣으면 어디까지 쪼개질까",
+          "desc": "꽉 찬 리프와 부모를 따라 올라가며 키 하나가 리프만 바꿀지, 루트까지 나눠 트리 높이를 늘릴지 먼저 맞혀 보기",
+          "link": "chapters/btree.html#sim-split",
+          "image": "img/sims/databasebook-sim-split.jpg"
+        },
+        {
+          "title": "두 트랜잭션을 엇갈려 이상 현상 만들기",
+          "desc": "읽기·쓰기 순서를 옮기고 격리 수준을 올리며 갱신 손실·더티 읽기·팬텀이 언제 생기고, 언제 대기와 철회로 막히는지",
+          "link": "chapters/txn.html#sim-anom",
+          "image": "img/sims/databasebook-sim-anom.jpg"
+        }
+      ],
+      "field": "computing",
+      "checkout": "computing-books/database",
+      "stage": "connect",
+      "chapters": 24,
+      "simulators": 158
     },
     {
       "id": "statbook",

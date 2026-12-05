@@ -16536,6 +16536,954 @@
     "link": "chapters/wifi.html#sim-pick"
   },
   {
+    "id": "databasebook/algebra/sim-sp",
+    "bookId": "databasebook",
+    "title": "선택은 가로로, 투영은 세로로",
+    "link": "chapters/algebra.html#sim-sp"
+  },
+  {
+    "id": "databasebook/algebra/sim-setops",
+    "bookId": "databasebook",
+    "title": "두 릴레이션의 집합 연산",
+    "link": "chapters/algebra.html#sim-setops"
+  },
+  {
+    "id": "databasebook/algebra/sim-join",
+    "bookId": "databasebook",
+    "title": "조인 가족을 한 화면에서",
+    "link": "chapters/algebra.html#sim-join"
+  },
+  {
+    "id": "databasebook/algebra/sim-div",
+    "bookId": "databasebook",
+    "title": "나눗셈을 기본 연산으로 한 단계씩",
+    "link": "chapters/algebra.html#sim-div"
+  },
+  {
+    "id": "databasebook/algebra/sim-push",
+    "bookId": "databasebook",
+    "title": "선택을 어디에 두느냐: 중간 결과 크기 비교",
+    "link": "chapters/algebra.html#sim-push"
+  },
+  {
+    "id": "databasebook/algebra/sim-ra",
+    "bookId": "databasebook",
+    "title": "관계 대수 식 편집기",
+    "link": "chapters/algebra.html#sim-ra"
+  },
+  {
+    "id": "databasebook/algebra/sim-raq",
+    "bookId": "databasebook",
+    "title": "목표 결과를 만드는 식을 써라",
+    "link": "chapters/algebra.html#sim-raq"
+  },
+  {
+    "id": "databasebook/apps/sim-pool",
+    "bookId": "databasebook",
+    "title": "풀 크기와 응답 시간: 대기 줄 시뮬레이션",
+    "link": "chapters/apps.html#sim-pool"
+  },
+  {
+    "id": "databasebook/apps/sim-rt",
+    "bookId": "databasebook",
+    "title": "N+1 vs JOIN vs IN: 왕복을 세어 보기",
+    "link": "chapters/apps.html#sim-rt"
+  },
+  {
+    "id": "databasebook/apps/sim-page",
+    "bookId": "databasebook",
+    "title": "OFFSET vs 키셋: 읽는 행 수와 밀리는 경계",
+    "link": "chapters/apps.html#sim-page"
+  },
+  {
+    "id": "databasebook/apps/sim-inj",
+    "bookId": "databasebook",
+    "title": "이어 붙이기 vs 매개변수: 같은 입력, 다른 결과",
+    "link": "chapters/apps.html#sim-inj"
+  },
+  {
+    "id": "databasebook/apps/sim-idem",
+    "bookId": "databasebook",
+    "title": "응답이 사라지는 네트워크에서 주문 1,000건 보내기",
+    "link": "chapters/apps.html#sim-idem"
+  },
+  {
+    "id": "databasebook/apps/sim-triage",
+    "bookId": "databasebook",
+    "title": "느린 쿼리 진단을 한 단계씩",
+    "link": "chapters/apps.html#sim-triage"
+  },
+  {
+    "id": "databasebook/apps/sim-bug",
+    "bookId": "databasebook",
+    "title": "코드 리뷰: 문제가 있는 줄 찾기",
+    "link": "chapters/apps.html#sim-bug"
+  },
+  {
+    "id": "databasebook/apps/sim-cache",
+    "bookId": "databasebook",
+    "title": "캐시 어사이드: 무효화 전략과 낡은 값",
+    "link": "chapters/apps.html#sim-cache"
+  },
+  {
+    "id": "databasebook/btree/sim-sorted",
+    "bookId": "databasebook",
+    "title": "이분 탐색 vs 다단계 인덱스: 찾기 한 번에 읽는 페이지",
+    "link": "chapters/btree.html#sim-sorted"
+  },
+  {
+    "id": "databasebook/btree/sim-desc",
+    "bookId": "databasebook",
+    "title": "B+트리에서 다음에 내려갈 자식을 골라라",
+    "link": "chapters/btree.html#sim-desc"
+  },
+  {
+    "id": "databasebook/btree/sim-range",
+    "bookId": "databasebook",
+    "title": "범위 검색: 한 번 내려가고 리프 사슬을 따라 걷기",
+    "link": "chapters/btree.html#sim-range"
+  },
+  {
+    "id": "databasebook/btree/sim-bt",
+    "bookId": "databasebook",
+    "title": "B+트리 삽입과 삭제를 한 단계씩",
+    "link": "chapters/btree.html#sim-bt"
+  },
+  {
+    "id": "databasebook/btree/sim-split",
+    "bookId": "databasebook",
+    "title": "이 키를 넣으면 어디까지 쪼개질까",
+    "link": "chapters/btree.html#sim-split"
+  },
+  {
+    "id": "databasebook/btree/sim-height",
+    "bookId": "databasebook",
+    "title": "키 수와 높이: 팬아웃이 정하는 계단",
+    "link": "chapters/btree.html#sim-height"
+  },
+  {
+    "id": "databasebook/btree/sim-bulk",
+    "bookId": "databasebook",
+    "title": "대량 적재 vs 하나씩 넣기: 리프 수, 채움, 쓰기",
+    "link": "chapters/btree.html#sim-bulk"
+  },
+  {
+    "id": "databasebook/er/sim-attr",
+    "bookId": "databasebook",
+    "title": "다중 값 속성을 어디에 둘까: 쉼표 목록 · 열 셋 · 별도 테이블",
+    "link": "chapters/er.html#sim-attr"
+  },
+  {
+    "id": "databasebook/er/sim-map",
+    "bookId": "databasebook",
+    "title": "ER 다이어그램에서 CREATE TABLE로: 제약을 바꾸고 실제로 넣어 보기",
+    "link": "chapters/er.html#sim-map"
+  },
+  {
+    "id": "databasebook/er/sim-weak",
+    "bookId": "databasebook",
+    "title": "약한 개체 테이블에 SQL 던지기: 부분 키와 연쇄 삭제",
+    "link": "chapters/er.html#sim-weak"
+  },
+  {
+    "id": "databasebook/er/sim-tern",
+    "bookId": "databasebook",
+    "title": "3항 관계를 이항 관계로 쪼개면 생기는 가짜 사실",
+    "link": "chapters/er.html#sim-tern"
+  },
+  {
+    "id": "databasebook/er/sim-inherit",
+    "bookId": "databasebook",
+    "title": "상속 매핑 세 가지 비교: NULL, 테이블, 조인",
+    "link": "chapters/er.html#sim-inherit"
+  },
+  {
+    "id": "databasebook/er/sim-req",
+    "bookId": "databasebook",
+    "title": "요구 사항 문장에서 비율과 참여를 읽고 외래 키 자리 고르기",
+    "link": "chapters/er.html#sim-req"
+  },
+  {
+    "id": "databasebook/exec/sim-iter",
+    "bookId": "databasebook",
+    "title": "반복자 모델을 한 호출씩: 파이프라인과 블로킹 정렬",
+    "link": "chapters/exec.html#sim-iter"
+  },
+  {
+    "id": "databasebook/exec/sim-xsort",
+    "bookId": "databasebook",
+    "title": "외부 병합 정렬: 런 만들기와 (B−1)-방향 병합",
+    "link": "chapters/exec.html#sim-xsort"
+  },
+  {
+    "id": "databasebook/exec/sim-nlj",
+    "bookId": "databasebook",
+    "title": "중첩 루프 조인 네 가지를 한 단계씩: 읽은 페이지 세기",
+    "link": "chapters/exec.html#sim-nlj"
+  },
+  {
+    "id": "databasebook/exec/sim-smj",
+    "bookId": "databasebook",
+    "title": "정렬 병합 조인의 병합: 두 포인터와 되감기",
+    "link": "chapters/exec.html#sim-smj"
+  },
+  {
+    "id": "databasebook/exec/sim-hj",
+    "bookId": "databasebook",
+    "title": "그레이스 해시 조인: 분할하고, 조각마다 빌드·탐사",
+    "link": "chapters/exec.html#sim-hj"
+  },
+  {
+    "id": "databasebook/exec/sim-iob",
+    "bookId": "databasebook",
+    "title": "버퍼 크기 B에 따른 조인 알고리즘의 I/O",
+    "link": "chapters/exec.html#sim-iob"
+  },
+  {
+    "id": "databasebook/exec/sim-pick",
+    "bookId": "databasebook",
+    "title": "가장 싼 조인 알고리즘을 골라라",
+    "link": "chapters/exec.html#sim-pick"
+  },
+  {
+    "id": "databasebook/indexdesign/sim-be",
+    "bookId": "databasebook",
+    "title": "선택도에 따른 세 가지 스캔의 비용",
+    "link": "chapters/indexdesign.html#sim-be"
+  },
+  {
+    "id": "databasebook/indexdesign/sim-pg",
+    "bookId": "databasebook",
+    "title": "조건에 맞는 행은 몇 개의 페이지에 흩어져 있나",
+    "link": "chapters/indexdesign.html#sim-pg"
+  },
+  {
+    "id": "databasebook/indexdesign/sim-comp",
+    "bookId": "databasebook",
+    "title": "복합 인덱스 열 순서 탐색기",
+    "link": "chapters/indexdesign.html#sim-comp"
+  },
+  {
+    "id": "databasebook/indexdesign/sim-cover",
+    "bookId": "databasebook",
+    "title": "인덱스 네 가지로 같은 질의를 실행하면",
+    "link": "chapters/indexdesign.html#sim-cover"
+  },
+  {
+    "id": "databasebook/indexdesign/sim-sarg",
+    "bookId": "databasebook",
+    "title": "이 조건은 인덱스를 쓸 수 있을까",
+    "link": "chapters/indexdesign.html#sim-sarg"
+  },
+  {
+    "id": "databasebook/indexdesign/sim-write",
+    "bookId": "databasebook",
+    "title": "인덱스 개수와 삽입 한 번의 디스크 I/O",
+    "link": "chapters/indexdesign.html#sim-write"
+  },
+  {
+    "id": "databasebook/indexdesign/sim-pick",
+    "bookId": "databasebook",
+    "title": "이 워크로드에 가장 좋은 인덱스를 골라라",
+    "link": "chapters/indexdesign.html#sim-pick"
+  },
+  {
+    "id": "databasebook/intro/sim-dup",
+    "bookId": "databasebook",
+    "title": "복사한 주소는 갈라진다: 시트 한 장 vs 표 두 개",
+    "link": "chapters/intro.html#sim-dup"
+  },
+  {
+    "id": "databasebook/intro/sim-lost",
+    "bookId": "databasebook",
+    "title": "두 직원이 같은 데이터를 고칠 때: 파일 저장 vs DBMS 갱신",
+    "link": "chapters/intro.html#sim-lost"
+  },
+  {
+    "id": "databasebook/intro/sim-crash",
+    "bookId": "databasebook",
+    "title": "주문 처리 중 전원이 나가면: 한 줄씩 쓰기 vs 트랜잭션",
+    "link": "chapters/intro.html#sim-crash"
+  },
+  {
+    "id": "databasebook/intro/sim-schema",
+    "bookId": "databasebook",
+    "title": "스키마와 인스턴스: 무엇이 바뀌는가",
+    "link": "chapters/intro.html#sim-schema"
+  },
+  {
+    "id": "databasebook/intro/sim-indep",
+    "bookId": "databasebook",
+    "title": "스키마를 바꾸면 응용은 버티는가",
+    "link": "chapters/intro.html#sim-indep"
+  },
+  {
+    "id": "databasebook/intro/sim-indepq",
+    "bookId": "databasebook",
+    "title": "이 변경 뒤에 응용은 어떻게 되는가",
+    "link": "chapters/intro.html#sim-indepq"
+  },
+  {
+    "id": "databasebook/intro/sim-decl",
+    "bookId": "databasebook",
+    "title": "무엇을 묻고, DBMS는 어떻게 답하나",
+    "link": "chapters/intro.html#sim-decl"
+  },
+  {
+    "id": "databasebook/join/sim-joinviz",
+    "bookId": "databasebook",
+    "title": "조인 종류마다 짝지어지는 행과 NULL로 채우는 행",
+    "link": "chapters/join.html#sim-joinviz"
+  },
+  {
+    "id": "databasebook/join/sim-onwhere",
+    "bookId": "databasebook",
+    "title": "LEFT JOIN의 조건을 ON에 둘까 WHERE에 둘까",
+    "link": "chapters/join.html#sim-onwhere"
+  },
+  {
+    "id": "databasebook/join/sim-fanout",
+    "bookId": "databasebook",
+    "title": "팬아웃: 다대다 조인 뒤의 SUM과 세 가지 고침",
+    "link": "chapters/join.html#sim-fanout"
+  },
+  {
+    "id": "databasebook/join/sim-corr",
+    "bookId": "databasebook",
+    "title": "서브쿼리는 몇 번 실행될까",
+    "link": "chapters/join.html#sim-corr"
+  },
+  {
+    "id": "databasebook/join/sim-notin",
+    "bookId": "databasebook",
+    "title": "NOT IN vs NOT EXISTS vs LEFT JOIN … IS NULL",
+    "link": "chapters/join.html#sim-notin"
+  },
+  {
+    "id": "databasebook/join/sim-guess",
+    "bookId": "databasebook",
+    "title": "이 조인은 몇 행을 돌려줄까",
+    "link": "chapters/join.html#sim-guess"
+  },
+  {
+    "id": "databasebook/join/sim-jwrite",
+    "bookId": "databasebook",
+    "title": "여러 테이블을 이어 이 결과표를 만들어라",
+    "link": "chapters/join.html#sim-jwrite"
+  },
+  {
+    "id": "databasebook/locking/sim-prec",
+    "bookId": "databasebook",
+    "title": "스케줄 편집기와 우선순위 그래프",
+    "link": "chapters/locking.html#sim-prec"
+  },
+  {
+    "id": "databasebook/locking/sim-judge",
+    "bookId": "databasebook",
+    "title": "직렬 가능한가? 그렇다면 어떤 순서와 같은가?",
+    "link": "chapters/locking.html#sim-judge"
+  },
+  {
+    "id": "databasebook/locking/sim-rec",
+    "bookId": "databasebook",
+    "title": "스케줄 분류기: 직렬 가능성과 회복 가능성",
+    "link": "chapters/locking.html#sim-rec"
+  },
+  {
+    "id": "databasebook/locking/sim-2pl",
+    "bookId": "databasebook",
+    "title": "잠금 관리자를 한 단계씩: 잠금 표, 대기, 대기 그래프",
+    "link": "chapters/locking.html#sim-2pl"
+  },
+  {
+    "id": "databasebook/locking/sim-dl",
+    "bookId": "databasebook",
+    "title": "탐지 vs wait-die vs wound-wait: 무작위 작업 200묶음",
+    "link": "chapters/locking.html#sim-dl"
+  },
+  {
+    "id": "databasebook/locking/sim-intent",
+    "bookId": "databasebook",
+    "title": "의도 잠금 탐색기: 두 작업이 부딪히는 곳",
+    "link": "chapters/locking.html#sim-intent"
+  },
+  {
+    "id": "databasebook/locking/sim-nk",
+    "bookId": "databasebook",
+    "title": "다음 키 잠금: 범위를 훑을 때 어디가 잠기나",
+    "link": "chapters/locking.html#sim-nk"
+  },
+  {
+    "id": "databasebook/lsm/sim-flush",
+    "bookId": "databasebook",
+    "title": "쓰기 경로를 한 단계씩: 멤테이블, 플러시, 컴팩션",
+    "link": "chapters/lsm.html#sim-flush"
+  },
+  {
+    "id": "databasebook/lsm/sim-read",
+    "bookId": "databasebook",
+    "title": "get(k)를 한 단계씩: 범위 확인, 블룸 필터, 블록 읽기",
+    "link": "chapters/lsm.html#sim-read"
+  },
+  {
+    "id": "databasebook/lsm/sim-guess",
+    "bookId": "databasebook",
+    "title": "get(k)가 읽을 SSTable을 순서대로 눌러라",
+    "link": "chapters/lsm.html#sim-guess"
+  },
+  {
+    "id": "databasebook/lsm/sim-bloom",
+    "bookId": "databasebook",
+    "title": "블룸 필터의 거짓 양성률: 이론과 실험",
+    "link": "chapters/lsm.html#sim-bloom"
+  },
+  {
+    "id": "databasebook/lsm/sim-compact",
+    "bookId": "databasebook",
+    "title": "두 컴팩션 전략에 같은 쓰기를 넣으면",
+    "link": "chapters/lsm.html#sim-compact"
+  },
+  {
+    "id": "databasebook/lsm/sim-tomb",
+    "bookId": "databasebook",
+    "title": "묘비가 사라지기까지: 지운 값이 되살아나는 경우",
+    "link": "chapters/lsm.html#sim-tomb"
+  },
+  {
+    "id": "databasebook/lsm/sim-rum",
+    "bookId": "databasebook",
+    "title": "크기 비 T를 바꿔 가며 잰 쓰기 증폭과 읽기 증폭",
+    "link": "chapters/lsm.html#sim-rum"
+  },
+  {
+    "id": "databasebook/mvcc/sim-chain",
+    "bookId": "databasebook",
+    "title": "버전 사슬과 가시성 판정을 한 단계씩",
+    "link": "chapters/mvcc.html#sim-chain"
+  },
+  {
+    "id": "databasebook/mvcc/sim-see",
+    "bookId": "databasebook",
+    "title": "T3은 어느 버전을 볼까?",
+    "link": "chapters/mvcc.html#sim-see"
+  },
+  {
+    "id": "databasebook/mvcc/sim-stmt",
+    "bookId": "databasebook",
+    "title": "이체가 끼어드는 시점과 두 스냅숏 방식",
+    "link": "chapters/mvcc.html#sim-stmt"
+  },
+  {
+    "id": "databasebook/mvcc/sim-fcw",
+    "bookId": "databasebook",
+    "title": "마지막 한 권을 두 손님이 동시에 산다",
+    "link": "chapters/mvcc.html#sim-fcw"
+  },
+  {
+    "id": "databasebook/mvcc/sim-skew",
+    "bookId": "databasebook",
+    "title": "당직 의사: 스냅숏 격리와 SSI",
+    "link": "chapters/mvcc.html#sim-skew"
+  },
+  {
+    "id": "databasebook/mvcc/sim-ssist",
+    "bookId": "databasebook",
+    "title": "무작위 스케줄 200개: 스냅숏 격리 vs SSI",
+    "link": "chapters/mvcc.html#sim-ssist"
+  },
+  {
+    "id": "databasebook/mvcc/sim-vac",
+    "bookId": "databasebook",
+    "title": "긴 트랜잭션이 붙잡은 청소 경계와 죽은 버전",
+    "link": "chapters/mvcc.html#sim-vac"
+  },
+  {
+    "id": "databasebook/normal/sim-anom",
+    "bookId": "databasebook",
+    "title": "세 가지 이상 현상을 실제 SQL로 만들기",
+    "link": "chapters/normal.html#sim-anom"
+  },
+  {
+    "id": "databasebook/normal/sim-fdchk",
+    "bookId": "databasebook",
+    "title": "이 종속은 데이터에서 성립할까, 규칙일까",
+    "link": "chapters/normal.html#sim-fdchk"
+  },
+  {
+    "id": "databasebook/normal/sim-clo",
+    "bookId": "databasebook",
+    "title": "속성 폐포를 한 단계씩",
+    "link": "chapters/normal.html#sim-clo"
+  },
+  {
+    "id": "databasebook/normal/sim-key",
+    "bookId": "databasebook",
+    "title": "함수 종속으로 후보 키를 모두 찾아라",
+    "link": "chapters/normal.html#sim-key"
+  },
+  {
+    "id": "databasebook/normal/sim-nf",
+    "bookId": "databasebook",
+    "title": "정규형 판정기: 키, 주요 속성, 위반 종속",
+    "link": "chapters/normal.html#sim-nf"
+  },
+  {
+    "id": "databasebook/normal/sim-bcnf",
+    "bookId": "databasebook",
+    "title": "BCNF 분해를 한 단계씩, 체이스 표로 무손실 확인",
+    "link": "chapters/normal.html#sim-bcnf"
+  },
+  {
+    "id": "databasebook/normal/sim-3nf",
+    "bookId": "databasebook",
+    "title": "3NF 한 테이블 vs BCNF 두 테이블: 누가 무엇을 못 막는가",
+    "link": "chapters/normal.html#sim-3nf"
+  },
+  {
+    "id": "databasebook/nosql/sim-doc",
+    "bookId": "databasebook",
+    "title": "같은 주문, 세 가지 모델의 읽기·쓰기 수",
+    "link": "chapters/nosql.html#sim-doc"
+  },
+  {
+    "id": "databasebook/nosql/sim-wide",
+    "bookId": "databasebook",
+    "title": "파티션 키·정렬 키를 바꾸며 질의 네 개 돌리기",
+    "link": "chapters/nosql.html#sim-wide"
+  },
+  {
+    "id": "databasebook/nosql/sim-wprac",
+    "bookId": "databasebook",
+    "title": "접근 패턴에 맞는 키 고르기",
+    "link": "chapters/nosql.html#sim-wprac"
+  },
+  {
+    "id": "databasebook/nosql/sim-graph",
+    "bookId": "databasebook",
+    "title": "여러 단계 관계 탐색: 조인 반복 vs 그래프 순회",
+    "link": "chapters/nosql.html#sim-graph"
+  },
+  {
+    "id": "databasebook/nosql/sim-ts",
+    "bookId": "databasebook",
+    "title": "다운샘플링이 남기는 것과 지우는 것",
+    "link": "chapters/nosql.html#sim-ts"
+  },
+  {
+    "id": "databasebook/nosql/sim-inv",
+    "bookId": "databasebook",
+    "title": "역색인으로 제목 검색하기",
+    "link": "chapters/nosql.html#sim-inv"
+  },
+  {
+    "id": "databasebook/nosql/sim-ann",
+    "bookId": "databasebook",
+    "title": "전수 비교 vs IVF: 재현율과 일의 양",
+    "link": "chapters/nosql.html#sim-ann"
+  },
+  {
+    "id": "databasebook/olap/sim-rowcol",
+    "bookId": "databasebook",
+    "title": "행 저장과 열 저장이 읽는 페이지",
+    "link": "chapters/olap.html#sim-rowcol"
+  },
+  {
+    "id": "databasebook/olap/sim-comp",
+    "bookId": "databasebook",
+    "title": "열마다 인코딩을 바꿔 크기 재기",
+    "link": "chapters/olap.html#sim-comp"
+  },
+  {
+    "id": "databasebook/olap/sim-zone",
+    "bookId": "databasebook",
+    "title": "존 맵이 건너뛰는 블록",
+    "link": "chapters/olap.html#sim-zone"
+  },
+  {
+    "id": "databasebook/olap/sim-zprac",
+    "bookId": "databasebook",
+    "title": "이 블록은 건너뛸 수 있는가",
+    "link": "chapters/olap.html#sim-zprac"
+  },
+  {
+    "id": "databasebook/olap/sim-vec",
+    "bookId": "databasebook",
+    "title": "묶음 크기와 행당 비용",
+    "link": "chapters/olap.html#sim-vec"
+  },
+  {
+    "id": "databasebook/olap/sim-cube",
+    "bookId": "databasebook",
+    "title": "ROLLUP·CUBE를 책다락 미니에 돌리기",
+    "link": "chapters/olap.html#sim-cube"
+  },
+  {
+    "id": "databasebook/olap/sim-mv",
+    "bookId": "databasebook",
+    "title": "구체화 뷰가 낡는 순간과 갱신 비용",
+    "link": "chapters/olap.html#sim-mv"
+  },
+  {
+    "id": "databasebook/optimizer/sim-push",
+    "bookId": "databasebook",
+    "title": "선택 밀어 내리기: 중간 결과의 크기를 실제로 센다",
+    "link": "chapters/optimizer.html#sim-push"
+  },
+  {
+    "id": "databasebook/optimizer/sim-hist",
+    "bookId": "databasebook",
+    "title": "등폭 vs 등깊이 히스토그램: 추정과 실제",
+    "link": "chapters/optimizer.html#sim-hist"
+  },
+  {
+    "id": "databasebook/optimizer/sim-corr",
+    "bookId": "databasebook",
+    "title": "상관된 두 열: 독립 가정의 추정 vs 실제",
+    "link": "chapters/optimizer.html#sim-corr"
+  },
+  {
+    "id": "databasebook/optimizer/sim-dp",
+    "bookId": "databasebook",
+    "title": "셀린저 동적 계획법을 한 집합씩",
+    "link": "chapters/optimizer.html#sim-dp"
+  },
+  {
+    "id": "databasebook/optimizer/sim-order",
+    "bookId": "databasebook",
+    "title": "조인 순서를 골라 최적과 비교하라",
+    "link": "chapters/optimizer.html#sim-order"
+  },
+  {
+    "id": "databasebook/optimizer/sim-explain",
+    "bookId": "databasebook",
+    "title": "EXPLAIN ANALYZE: 예상 행과 실제 행",
+    "link": "chapters/optimizer.html#sim-explain"
+  },
+  {
+    "id": "databasebook/optimizer/sim-stale",
+    "bookId": "databasebook",
+    "title": "오래된 통계가 계획을 뒤집는다",
+    "link": "chapters/optimizer.html#sim-stale"
+  },
+  {
+    "id": "databasebook/recovery/sim-policy",
+    "bookId": "databasebook",
+    "title": "네 가지 정책에서 장애를 내 보면",
+    "link": "chapters/recovery.html#sim-policy"
+  },
+  {
+    "id": "databasebook/recovery/sim-wal",
+    "bookId": "databasebook",
+    "title": "WAL 규칙을 하나씩 어겨 보기",
+    "link": "chapters/recovery.html#sim-wal"
+  },
+  {
+    "id": "databasebook/recovery/sim-group",
+    "bookId": "databasebook",
+    "title": "그룹 커밋: 처리량과 지연",
+    "link": "chapters/recovery.html#sim-group"
+  },
+  {
+    "id": "databasebook/recovery/sim-ckpt",
+    "bookId": "databasebook",
+    "title": "체크포인트 간격과 회복할 로그의 양",
+    "link": "chapters/recovery.html#sim-ckpt"
+  },
+  {
+    "id": "databasebook/recovery/sim-aries",
+    "bookId": "databasebook",
+    "title": "원하는 순간에 장애를 내고 ARIES로 회복하기",
+    "link": "chapters/recovery.html#sim-aries"
+  },
+  {
+    "id": "databasebook/recovery/sim-redo",
+    "bookId": "databasebook",
+    "title": "어느 로그 레코드를 재실행할까?",
+    "link": "chapters/recovery.html#sim-redo"
+  },
+  {
+    "id": "databasebook/relational/sim-keys",
+    "bookId": "databasebook",
+    "title": "속성 집합을 골라 키인지 시험하기",
+    "link": "chapters/relational.html#sim-keys"
+  },
+  {
+    "id": "databasebook/relational/sim-keyq",
+    "bookId": "databasebook",
+    "title": "이 인스턴스의 최소 유일 집합을 모두 찾아라",
+    "link": "chapters/relational.html#sim-keyq"
+  },
+  {
+    "id": "databasebook/relational/sim-con",
+    "bookId": "databasebook",
+    "title": "제약을 어겨 보기",
+    "link": "chapters/relational.html#sim-con"
+  },
+  {
+    "id": "databasebook/relational/sim-fk",
+    "bookId": "databasebook",
+    "title": "부모 행을 지울 때: CASCADE vs SET NULL vs RESTRICT",
+    "link": "chapters/relational.html#sim-fk"
+  },
+  {
+    "id": "databasebook/relational/sim-3vl",
+    "bookId": "databasebook",
+    "title": "3값 논리 탐색기: 어떤 행이 WHERE를 통과하나",
+    "link": "chapters/relational.html#sim-3vl"
+  },
+  {
+    "id": "databasebook/relational/sim-3vlq",
+    "bookId": "databasebook",
+    "title": "이 조건의 참값은?",
+    "link": "chapters/relational.html#sim-3vlq"
+  },
+  {
+    "id": "databasebook/replication/sim-sync",
+    "bookId": "databasebook",
+    "title": "커밋 지연과 장애 때 잃는 커밋",
+    "link": "chapters/replication.html#sim-sync"
+  },
+  {
+    "id": "databasebook/replication/sim-lag",
+    "bookId": "databasebook",
+    "title": "읽기 경로를 바꿔 이상한 읽기 막기",
+    "link": "chapters/replication.html#sim-lag"
+  },
+  {
+    "id": "databasebook/replication/sim-spot",
+    "bookId": "databasebook",
+    "title": "이 기록에서 깨진 보장은?",
+    "link": "chapters/replication.html#sim-spot"
+  },
+  {
+    "id": "databasebook/replication/sim-fence",
+    "bookId": "databasebook",
+    "title": "멈췄다 깨어난 리더와 펜싱",
+    "link": "chapters/replication.html#sim-fence"
+  },
+  {
+    "id": "databasebook/replication/sim-lww",
+    "bookId": "databasebook",
+    "title": "마지막 쓰기 승리가 버리는 좋아요",
+    "link": "chapters/replication.html#sim-lww"
+  },
+  {
+    "id": "databasebook/replication/sim-quorum",
+    "bookId": "databasebook",
+    "title": "정족수에서 오래된 값을 읽을 확률",
+    "link": "chapters/replication.html#sim-quorum"
+  },
+  {
+    "id": "databasebook/sharding/sim-part",
+    "bookId": "databasebook",
+    "title": "파티션 키와 핫스팟: 샤드마다 받는 쓰기",
+    "link": "chapters/sharding.html#sim-part"
+  },
+  {
+    "id": "databasebook/sharding/sim-ring",
+    "bookId": "databasebook",
+    "title": "해시 링에 서버 하나 더하기",
+    "link": "chapters/sharding.html#sim-ring"
+  },
+  {
+    "id": "databasebook/sharding/sim-vnode",
+    "bookId": "databasebook",
+    "title": "옮기는 비율과 부하 불균형: 이론과 비교",
+    "link": "chapters/sharding.html#sim-vnode"
+  },
+  {
+    "id": "databasebook/sharding/sim-move",
+    "bookId": "databasebook",
+    "title": "새 서버 E가 들어오면 어떤 키가 옮겨질까?",
+    "link": "chapters/sharding.html#sim-move"
+  },
+  {
+    "id": "databasebook/sharding/sim-scatter",
+    "bookId": "databasebook",
+    "title": "책다락 미니를 샤드로 나눠 질의하기",
+    "link": "chapters/sharding.html#sim-scatter"
+  },
+  {
+    "id": "databasebook/sharding/sim-2pc",
+    "bookId": "databasebook",
+    "title": "2단계 커밋을 한 단계씩: 장애와 블로킹",
+    "link": "chapters/sharding.html#sim-2pc"
+  },
+  {
+    "id": "databasebook/sharding/sim-raft",
+    "bookId": "databasebook",
+    "title": "Raft: 리더 선출과 과반수 커밋",
+    "link": "chapters/sharding.html#sim-raft"
+  },
+  {
+    "id": "databasebook/sql/sim-play",
+    "bookId": "databasebook",
+    "title": "SQL 놀이터: 책다락 미니에 묻기",
+    "link": "chapters/sql.html#sim-play"
+  },
+  {
+    "id": "databasebook/sql/sim-tvl",
+    "bookId": "databasebook",
+    "title": "행마다 TRUE·FALSE·UNKNOWN: WHERE가 남기는 행",
+    "link": "chapters/sql.html#sim-tvl"
+  },
+  {
+    "id": "databasebook/sql/sim-sort",
+    "bookId": "databasebook",
+    "title": "ORDER BY와 LIMIT·OFFSET: NULL 위치와 경계의 동점",
+    "link": "chapters/sql.html#sim-sort"
+  },
+  {
+    "id": "databasebook/sql/sim-stage",
+    "bookId": "databasebook",
+    "title": "SELECT 한 문장을 논리적 처리 순서대로 한 단계씩",
+    "link": "chapters/sql.html#sim-stage"
+  },
+  {
+    "id": "databasebook/sql/sim-agg",
+    "bookId": "databasebook",
+    "title": "집계 함수는 NULL을 어떻게 세나",
+    "link": "chapters/sql.html#sim-agg"
+  },
+  {
+    "id": "databasebook/sql/sim-dml",
+    "bookId": "databasebook",
+    "title": "데이터 바꾸기 실험실: WHERE를 빠뜨리면",
+    "link": "chapters/sql.html#sim-dml"
+  },
+  {
+    "id": "databasebook/sql/sim-write",
+    "bookId": "databasebook",
+    "title": "이 결과표를 만드는 SQL을 써라",
+    "link": "chapters/sql.html#sim-write"
+  },
+  {
+    "id": "databasebook/storage/sim-lat",
+    "bookId": "databasebook",
+    "title": "지연 사다리: 페이지 n개를 읽는 데 걸리는 시간",
+    "link": "chapters/storage.html#sim-lat"
+  },
+  {
+    "id": "databasebook/storage/sim-slot",
+    "bookId": "databasebook",
+    "title": "슬롯 페이지 놀이터: 넣기·지우기·고치기·압축",
+    "link": "chapters/storage.html#sim-slot"
+  },
+  {
+    "id": "databasebook/storage/sim-rec",
+    "bookId": "databasebook",
+    "title": "레코드 인코더: NULL 비트맵과 끝 위치 배열",
+    "link": "chapters/storage.html#sim-rec"
+  },
+  {
+    "id": "databasebook/storage/sim-buf",
+    "bookId": "databasebook",
+    "title": "버퍼 풀을 한 단계씩: 페이지 테이블, 더티 비트, 고정",
+    "link": "chapters/storage.html#sim-buf"
+  },
+  {
+    "id": "databasebook/storage/sim-pol",
+    "bookId": "databasebook",
+    "title": "교체 정책 비교: 참조 패턴과 프레임 수에 따른 적중률",
+    "link": "chapters/storage.html#sim-pol"
+  },
+  {
+    "id": "databasebook/storage/sim-clk",
+    "bookId": "databasebook",
+    "title": "클럭의 시계바늘이 내보낼 프레임을 골라라",
+    "link": "chapters/storage.html#sim-clk"
+  },
+  {
+    "id": "databasebook/storage/sim-flood",
+    "bookId": "databasebook",
+    "title": "순차 넘침: 스캔이 지나간 뒤 점 조회의 적중률",
+    "link": "chapters/storage.html#sim-flood"
+  },
+  {
+    "id": "databasebook/storage/sim-rc",
+    "bookId": "databasebook",
+    "title": "행 저장 vs 열 저장: 읽는 페이지 수",
+    "link": "chapters/storage.html#sim-rc"
+  },
+  {
+    "id": "databasebook/txn/sim-atom",
+    "bookId": "databasebook",
+    "title": "이체를 중간에 끊어 보기: 원자성",
+    "link": "chapters/txn.html#sim-atom"
+  },
+  {
+    "id": "databasebook/txn/sim-tput",
+    "bookId": "databasebook",
+    "title": "하나씩 vs 끼워 넣기: 기다리는 동안 CPU를 쓰게 하기",
+    "link": "chapters/txn.html#sim-tput"
+  },
+  {
+    "id": "databasebook/txn/sim-anom",
+    "bookId": "databasebook",
+    "title": "이상 현상 놀이터: 순서와 격리 수준을 바꿔 보기",
+    "link": "chapters/txn.html#sim-anom"
+  },
+  {
+    "id": "databasebook/txn/sim-name",
+    "bookId": "databasebook",
+    "title": "이 스케줄에 나타난 이상 현상은?",
+    "link": "chapters/txn.html#sim-name"
+  },
+  {
+    "id": "databasebook/txn/sim-mx",
+    "bookId": "databasebook",
+    "title": "격리 수준 × 이상 현상 표를 직접 채우기",
+    "link": "chapters/txn.html#sim-mx"
+  },
+  {
+    "id": "databasebook/txn/sim-fix",
+    "bookId": "databasebook",
+    "title": "재고 줄이기 네 가지: 손실, 기다림, 재시도",
+    "link": "chapters/txn.html#sim-fix"
+  },
+  {
+    "id": "databasebook/window/sim-rank",
+    "bookId": "databasebook",
+    "title": "세 순위 함수를 나란히: 동점에서 무엇이 달라지나",
+    "link": "chapters/window.html#sim-rank"
+  },
+  {
+    "id": "databasebook/window/sim-topn",
+    "bookId": "databasebook",
+    "title": "분류별 상위 n권: 함수에 따라 몇 행이 남나",
+    "link": "chapters/window.html#sim-topn"
+  },
+  {
+    "id": "databasebook/window/sim-lag",
+    "bookId": "databasebook",
+    "title": "월별 매출: LAG·LEAD와 이동 평균",
+    "link": "chapters/window.html#sim-lag"
+  },
+  {
+    "id": "databasebook/window/sim-frame",
+    "bookId": "databasebook",
+    "title": "프레임을 한 행씩: ROWS와 RANGE, 동점과 기본 프레임",
+    "link": "chapters/window.html#sim-frame"
+  },
+  {
+    "id": "databasebook/window/sim-rec",
+    "bookId": "databasebook",
+    "title": "재귀 CTE의 반복을 한 단계씩",
+    "link": "chapters/window.html#sim-rec"
+  },
+  {
+    "id": "databasebook/window/sim-rankpick",
+    "bookId": "databasebook",
+    "title": "표시한 책의 순위는 몇일까",
+    "link": "chapters/window.html#sim-rankpick"
+  },
+  {
+    "id": "databasebook/window/sim-winq",
+    "bookId": "databasebook",
+    "title": "윈도 함수와 CTE로 이 결과표를 만들어라",
+    "link": "chapters/window.html#sim-winq"
+  },
+  {
     "id": "statbook/abtest/sim-hash",
     "bookId": "statbook",
     "title": "해시로 사용자 10,000명 배정하기",
