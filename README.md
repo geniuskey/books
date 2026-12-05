@@ -60,7 +60,7 @@ npm run migrate:remote
 npm run deploy
 ```
 
-배포 출력의 Worker URL에 `/api/feedback`을 붙여 `data/feedback-config.json`의 `endpoint`를 채웁니다. 사이트 변경을 배포하기 전에 실제 접수와 D1 저장을 확인하세요. endpoint가 비어 있거나 설정을 불러오지 못하면 폼은 전송을 막고 GitHub 창구를 안내합니다. API는 `https://books.euiyun.com`에서의 요청만 허용합니다. 토큰·비밀 키를 프런트엔드나 저장소에 넣지 않습니다.
+Worker는 `wrangler.jsonc`의 `routes`로 Custom Domain `books-api.euiyun.com`에 연결되며, `data/feedback-config.json`의 `endpoint`는 `https://books-api.euiyun.com/api/feedback`입니다. `*.workers.dev`는 회사 등 일부 네트워크에서 차단되므로 endpoint에 쓰지 않습니다. 사이트 변경을 배포하기 전에 실제 접수와 D1 저장을 확인하세요. endpoint가 비어 있거나 설정을 불러오지 못하면 폼은 전송을 막고 GitHub 창구를 안내합니다. API는 `https://books.euiyun.com`에서의 요청만 허용합니다. 토큰·비밀 키를 프런트엔드나 저장소에 넣지 않습니다.
 
 로컬 개발:
 

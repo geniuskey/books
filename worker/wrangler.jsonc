@@ -4,6 +4,7 @@
   "main": "index.js",
   "compatibility_date": "2026-10-05",
   "workers_dev": true,
+  "routes": [{ "pattern": "books-api.euiyun.com", "custom_domain": true }],
   "vars": {
     "ALLOWED_ORIGINS": "https://books.euiyun.com",
     "GOOGLE_CLIENT_ID": "1096392442707-8invmdo5vadvh6anbr04ocm9d26aecj1.apps.googleusercontent.com",
