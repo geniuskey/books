@@ -99,6 +99,8 @@ window.FIELD_MAP_CROSS_LINKS = [
   ["colorbook", "camerabook", "화이트 밸런스·색공간과 RAW 색 보정"],
   ["colorbook", "artbook-color", "측색·색공간과 지각·배색의 관계"],
   ["colorbook", "phonebook", "화면에서 빛과 색 재현하기"],
+  ["colorbook", "ledbook", "측색·색온도·연색성과 백색 LED의 형광체 스펙트럼"],
+  ["ledbook", "carbook", "LED 헤드램프·매트릭스 빔과 차량 조명"],
   ["camerabook", "artbook-image", "촬영의 원리에서 이미지 표현으로"],
   ["camerabook", "artbook-composition", "촬영 프레임·자르기와 시선의 흐름"],
   ["camerabook", "artbook-color", "화이트 밸런스·색 보정과 색의 대비·조화"],

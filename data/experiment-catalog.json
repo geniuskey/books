@@ -12096,6 +12096,936 @@
     "link": "chapters/thermal.html#sim-tsep"
   },
   {
+    "id": "ledbook/applications/sim-tco",
+    "bookId": "ledbook",
+    "title": "총소유비용과 회수 기간",
+    "link": "chapters/applications.html#sim-tco"
+  },
+  {
+    "id": "ledbook/applications/sim-haitz",
+    "bookId": "ledbook",
+    "title": "하이츠 법칙: 지수 추세와 배증 시간",
+    "link": "chapters/applications.html#sim-haitz"
+  },
+  {
+    "id": "ledbook/applications/sim-ppf",
+    "bookId": "ledbook",
+    "title": "스펙트럼에서 PPF와 µmol/J 계산",
+    "link": "chapters/applications.html#sim-ppf"
+  },
+  {
+    "id": "ledbook/applications/sim-ppfd",
+    "bookId": "ledbook",
+    "title": "재배대 PPFD 지도: 기구 수·높이·균일도",
+    "link": "chapters/applications.html#sim-ppfd"
+  },
+  {
+    "id": "ledbook/applications/sim-vlc",
+    "bookId": "ledbook",
+    "title": "변조 대역폭과 데이터 속도",
+    "link": "chapters/applications.html#sim-vlc"
+  },
+  {
+    "id": "ledbook/applications/sim-adb",
+    "bookId": "ledbook",
+    "title": "매트릭스 빔: 칸을 꺼서 눈부심 피하기",
+    "link": "chapters/applications.html#sim-adb"
+  },
+  {
+    "id": "ledbook/applications/sim-dim",
+    "bookId": "ledbook",
+    "title": "미니 LED 국소 디밍: 구역 수와 명암비·전력",
+    "link": "chapters/applications.html#sim-dim"
+  },
+  {
+    "id": "ledbook/applications/sim-global",
+    "bookId": "ledbook",
+    "title": "LED 보급률과 전 세계 조명 전력",
+    "link": "chapters/applications.html#sim-global"
+  },
+  {
+    "id": "ledbook/applications/sim-next",
+    "bookId": "ledbook",
+    "title": "남은 손실: 손잡이별 효율 상한",
+    "link": "chapters/applications.html#sim-next"
+  },
+  {
+    "id": "ledbook/beyond/sim-uvx",
+    "bookId": "ledbook",
+    "title": "파장 → AlGaN 조성·도핑·편광",
+    "link": "chapters/beyond.html#sim-uvx"
+  },
+  {
+    "id": "ledbook/beyond/sim-bud",
+    "bookId": "ledbook",
+    "title": "UVC EQE 예산 폭포",
+    "link": "chapters/beyond.html#sim-bud"
+  },
+  {
+    "id": "ledbook/beyond/sim-dose",
+    "bookId": "ledbook",
+    "title": "살균 조사 시간 계산기",
+    "link": "chapters/beyond.html#sim-dose"
+  },
+  {
+    "id": "ledbook/beyond/sim-ph",
+    "bookId": "ledbook",
+    "title": "광자 수와 단색 LX 소자",
+    "link": "chapters/beyond.html#sim-ph"
+  },
+  {
+    "id": "ledbook/beyond/sim-gn",
+    "bookId": "ledbook",
+    "title": "양자 우물 이득 스펙트럼",
+    "link": "chapters/beyond.html#sim-gn"
+  },
+  {
+    "id": "ledbook/beyond/sim-cav",
+    "bookId": "ledbook",
+    "title": "공진기 설계 → 문턱과 기울기",
+    "link": "chapters/beyond.html#sim-cav"
+  },
+  {
+    "id": "ledbook/beyond/sim-rate",
+    "bookId": "ledbook",
+    "title": "LX-LD 비율 방정식: L–I와 턴온",
+    "link": "chapters/beyond.html#sim-rate"
+  },
+  {
+    "id": "ledbook/beyond/sim-sp",
+    "bookId": "ledbook",
+    "title": "문턱을 지나며 좁아지는 스펙트럼",
+    "link": "chapters/beyond.html#sim-sp"
+  },
+  {
+    "id": "ledbook/beyond/sim-dbr",
+    "bookId": "ledbook",
+    "title": "DBR 거울과 VCSEL 문턱 이득",
+    "link": "chapters/beyond.html#sim-dbr"
+  },
+  {
+    "id": "ledbook/beyond/sim-et",
+    "bookId": "ledbook",
+    "title": "휘도와 에텐듀: LED vs 레이저 + 형광체",
+    "link": "chapters/beyond.html#sim-et"
+  },
+  {
+    "id": "ledbook/chip/sim-arch",
+    "bookId": "ledbook",
+    "title": "같은 에피, 세 가지 칩",
+    "link": "chapters/chip.html#sim-arch"
+  },
+  {
+    "id": "ledbook/chip/sim-3d",
+    "bookId": "ledbook",
+    "title": "LX-1 플립칩 분해 모델",
+    "link": "chapters/chip.html#sim-3d"
+  },
+  {
+    "id": "ledbook/chip/sim-ls",
+    "bookId": "ledbook",
+    "title": "비저항과 전류 퍼짐 길이 계산기",
+    "link": "chapters/chip.html#sim-ls"
+  },
+  {
+    "id": "ledbook/chip/sim-tlm",
+    "bookId": "ledbook",
+    "title": "1차원 전송선: 전류 밀집과 그 대가",
+    "link": "chapters/chip.html#sim-tlm"
+  },
+  {
+    "id": "ledbook/chip/sim-grid",
+    "bookId": "ledbook",
+    "title": "전극 패턴 설계기: 2차원 전류 밀도 지도",
+    "link": "chapters/chip.html#sim-grid"
+  },
+  {
+    "id": "ledbook/chip/sim-rs",
+    "bookId": "ledbook",
+    "title": "직렬 저항 분해와 비아 개수의 저울질",
+    "link": "chapters/chip.html#sim-rs"
+  },
+  {
+    "id": "ledbook/chip/sim-flow",
+    "bookId": "ledbook",
+    "title": "칩 공정 단계별 단면",
+    "link": "chapters/chip.html#sim-flow"
+  },
+  {
+    "id": "ledbook/chip/sim-wafer",
+    "bookId": "ledbook",
+    "title": "100 mm 웨이퍼의 칩 수와 원가",
+    "link": "chapters/chip.html#sim-wafer"
+  },
+  {
+    "id": "ledbook/driver/sim-iv",
+    "bookId": "ledbook",
+    "title": "전압 구동 vs 전류 구동: LX-1 한 개",
+    "link": "chapters/driver.html#sim-iv"
+  },
+  {
+    "id": "ledbook/driver/sim-par",
+    "bookId": "ledbook",
+    "title": "병렬 스트링 몬테카를로: 불균형과 전류 독점",
+    "link": "chapters/driver.html#sim-par"
+  },
+  {
+    "id": "ledbook/driver/sim-lin",
+    "bookId": "ledbook",
+    "title": "입력 전압이 흔들릴 때: 저항 · 리니어 · 벅",
+    "link": "chapters/driver.html#sim-lin"
+  },
+  {
+    "id": "ledbook/driver/sim-buck",
+    "bookId": "ledbook",
+    "title": "벅 정전류 드라이버: 스위치 노드 · 인덕터 · LED 전류",
+    "link": "chapters/driver.html#sim-buck"
+  },
+  {
+    "id": "ledbook/driver/sim-dim",
+    "bookId": "ledbook",
+    "title": "PWM vs 아날로그 디밍: LX-Lamp의 광속 · 효율 · 파장 · 색",
+    "link": "chapters/driver.html#sim-dim"
+  },
+  {
+    "id": "ledbook/driver/sim-flk",
+    "bookId": "ledbook",
+    "title": "플리커 계산기와 IEEE 1789 위험 영역",
+    "link": "chapters/driver.html#sim-flk"
+  },
+  {
+    "id": "ledbook/driver/sim-ac",
+    "bookId": "ledbook",
+    "title": "교류 직결 램프: 플리커 · 역률 · 효율",
+    "link": "chapters/driver.html#sim-ac"
+  },
+  {
+    "id": "ledbook/driver/sim-crv",
+    "bookId": "ledbook",
+    "title": "조광 곡선: 손잡이 위치 → 광속 → 인지 밝기",
+    "link": "chapters/driver.html#sim-crv"
+  },
+  {
+    "id": "ledbook/droop/sim-eqe",
+    "bookId": "ledbook",
+    "title": "LX-1의 EQE(J): 드룹 영역 읽기",
+    "link": "chapters/droop.html#sim-eqe"
+  },
+  {
+    "id": "ledbook/droop/sim-mech",
+    "bookId": "ledbook",
+    "title": "원인별 모델 비교: 같은 곡선, 다른 온도 지문",
+    "link": "chapters/droop.html#sim-mech"
+  },
+  {
+    "id": "ledbook/droop/sim-ebl",
+    "bookId": "ledbook",
+    "title": "EBL 넘침: 장벽 높이와 온도",
+    "link": "chapters/droop.html#sim-ebl"
+  },
+  {
+    "id": "ledbook/droop/sim-well",
+    "bookId": "ledbook",
+    "title": "두꺼운 우물·여러 우물: d eff 와 350 mA의 IQE",
+    "link": "chapters/droop.html#sim-well"
+  },
+  {
+    "id": "ledbook/droop/sim-size",
+    "bookId": "ledbook",
+    "title": "칩 면적 vs 효율 vs 비용: 1,700 lm 모듈",
+    "link": "chapters/droop.html#sim-size"
+  },
+  {
+    "id": "ledbook/droop/sim-hot",
+    "bookId": "ledbook",
+    "title": "열 드룹: LX-1과 LX-R의 고온/저온 비",
+    "link": "chapters/droop.html#sim-hot"
+  },
+  {
+    "id": "ledbook/droop/sim-vf",
+    "bookId": "ledbook",
+    "title": "V F 방법과 펄스 측정 파형",
+    "link": "chapters/droop.html#sim-vf"
+  },
+  {
+    "id": "ledbook/droop/sim-loop",
+    "bookId": "ledbook",
+    "title": "자기 가열 고정점 반복: 수렴과 폭주",
+    "link": "chapters/droop.html#sim-loop"
+  },
+  {
+    "id": "ledbook/droop/sim-wl",
+    "bookId": "ledbook",
+    "title": "피크 파장: 펄스 vs DC(자기 가열)",
+    "link": "chapters/droop.html#sim-wl"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-mo",
+    "bookId": "ledbook",
+    "title": "회전 디스크 MOCVD: 경계층과 성장 속도",
+    "link": "chapters/epitaxy.html#sim-mo"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-rg",
+    "bookId": "ledbook",
+    "title": "성장 영역 아레니우스 그림",
+    "link": "chapters/epitaxy.html#sim-rg"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-rc",
+    "bookId": "ledbook",
+    "title": "LX-1 성장 순서: 온도·두께·반사율",
+    "link": "chapters/epitaxy.html#sim-rc"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-td",
+    "bookId": "ledbook",
+    "title": "관통 전위 밀도 → A → 최대 IQE",
+    "link": "chapters/epitaxy.html#sim-td"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-ps",
+    "bookId": "ledbook",
+    "title": "PSS 측면 과성장과 전위 밀도",
+    "link": "chapters/epitaxy.html#sim-ps"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-in",
+    "bookId": "ledbook",
+    "title": "우물 온도 → In 조성 → 파장, 그리고 상분리 지도",
+    "link": "chapters/epitaxy.html#sim-in"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-wf",
+    "bookId": "ledbook",
+    "title": "100 mm 웨이퍼 파장 지도와 비닝 수율",
+    "link": "chapters/epitaxy.html#sim-wf"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-mg",
+    "bookId": "ledbook",
+    "title": "Mg 활성화 열처리와 정공 농도",
+    "link": "chapters/epitaxy.html#sim-mg"
+  },
+  {
+    "id": "ledbook/epitaxy/sim-rf",
+    "bookId": "ledbook",
+    "title": "반사율 진동 → 성장 속도 역산",
+    "link": "chapters/epitaxy.html#sim-rf"
+  },
+  {
+    "id": "ledbook/extraction/sim-sn",
+    "bookId": "ledbook",
+    "title": "경계면 한 번: 스넬 굴절과 프레넬 반사",
+    "link": "chapters/extraction.html#sim-sn"
+  },
+  {
+    "id": "ledbook/extraction/sim-cn",
+    "bookId": "ledbook",
+    "title": "탈출 원뿔: 광자를 쏘아 세어 보기",
+    "link": "chapters/extraction.html#sim-cn"
+  },
+  {
+    "id": "ledbook/extraction/sim-cb",
+    "bookId": "ledbook",
+    "title": "방향 공간 지도: 어느 면으로 나가는가",
+    "link": "chapters/extraction.html#sim-cb"
+  },
+  {
+    "id": "ledbook/extraction/sim-dm",
+    "bookId": "ledbook",
+    "title": "봉지재 굴절률과 돔 크기",
+    "link": "chapters/extraction.html#sim-dm"
+  },
+  {
+    "id": "ledbook/extraction/sim-rt",
+    "bookId": "ledbook",
+    "title": "몬테카를로 광선 추적기: LX-1 단면",
+    "link": "chapters/extraction.html#sim-rt"
+  },
+  {
+    "id": "ledbook/extraction/sim-tx",
+    "bookId": "ledbook",
+    "title": "평평한 면 vs 무작위 텍스처: 몇 번 만에 나가나",
+    "link": "chapters/extraction.html#sim-tx"
+  },
+  {
+    "id": "ledbook/extraction/sim-pc",
+    "bookId": "ledbook",
+    "title": "광결정 회절 추출: 면내 파수 지도",
+    "link": "chapters/extraction.html#sim-pc"
+  },
+  {
+    "id": "ledbook/extraction/sim-rc",
+    "bookId": "ledbook",
+    "title": "광자 재활용의 등비급수",
+    "link": "chapters/extraction.html#sim-rc"
+  },
+  {
+    "id": "ledbook/extraction/sim-ff",
+    "bookId": "ledbook",
+    "title": "광선 추적으로 그린 원거리장 배광",
+    "link": "chapters/extraction.html#sim-ff"
+  },
+  {
+    "id": "ledbook/glossary/sim-cm",
+    "bookId": "ledbook",
+    "title": "장 사이 공유 용어 네트워크",
+    "link": "chapters/glossary.html#sim-cm"
+  },
+  {
+    "id": "ledbook/glossary/sim-fc",
+    "bookId": "ledbook",
+    "title": "플래시 카드",
+    "link": "chapters/glossary.html#sim-fc"
+  },
+  {
+    "id": "ledbook/junction/sim-band",
+    "bookId": "ledbook",
+    "title": "순방향 바이어스 밴드 다이어그램: 준페르미 준위와 캐리어 주입",
+    "link": "chapters/junction.html#sim-band"
+  },
+  {
+    "id": "ledbook/junction/sim-ideal",
+    "bookId": "ledbook",
+    "title": "log I–V 분해와 국소 이상 계수",
+    "link": "chapters/junction.html#sim-ideal"
+  },
+  {
+    "id": "ledbook/junction/sim-fit",
+    "bookId": "ledbook",
+    "title": "LX-1 I–V 맞춤: n, I s , R s 뽑기",
+    "link": "chapters/junction.html#sim-fit"
+  },
+  {
+    "id": "ledbook/junction/sim-mats",
+    "bookId": "ledbook",
+    "title": "턴온 전압과 밴드갭: 다섯 LX 소자 비교",
+    "link": "chapters/junction.html#sim-mats"
+  },
+  {
+    "id": "ledbook/junction/sim-inj",
+    "bookId": "ledbook",
+    "title": "주입 효율: 동종 접합 vs 이종 접합",
+    "link": "chapters/junction.html#sim-inj"
+  },
+  {
+    "id": "ledbook/junction/sim-pgan",
+    "bookId": "ledbook",
+    "title": "Mg 이온화와 p-GaN의 정공 농도",
+    "link": "chapters/junction.html#sim-pgan"
+  },
+  {
+    "id": "ledbook/junction/sim-veff",
+    "bookId": "ledbook",
+    "title": "전압 효율과 열 펌핑: η V > 1인 영역",
+    "link": "chapters/junction.html#sim-veff"
+  },
+  {
+    "id": "ledbook/junction/sim-tj",
+    "bookId": "ledbook",
+    "title": "V F 온도계: 자기 가열과 측정 지연",
+    "link": "chapters/junction.html#sim-tj"
+  },
+  {
+    "id": "ledbook/junction/sim-rev",
+    "bookId": "ledbook",
+    "title": "역방향 I–V와 HBM 방전 에너지",
+    "link": "chapters/junction.html#sim-rev"
+  },
+  {
+    "id": "ledbook/light/sim-ph",
+    "bookId": "ledbook",
+    "title": "광자 계산기: 와트·광자 수·전자 수",
+    "link": "chapters/light.html#sim-ph"
+  },
+  {
+    "id": "ledbook/light/sim-vis",
+    "bookId": "ledbook",
+    "title": "단색광의 루멘과 명소시·박명시·암소시",
+    "link": "chapters/light.html#sim-vis"
+  },
+  {
+    "id": "ledbook/light/sim-sp",
+    "bookId": "ledbook",
+    "title": "스펙트럼 편집기: 선을 끌어 LER·광속·색좌표 보기",
+    "link": "chapters/light.html#sim-sp"
+  },
+  {
+    "id": "ledbook/light/sim-rgb",
+    "bookId": "ledbook",
+    "title": "세 선으로 백색 만들기: 출력 비율과 LER",
+    "link": "chapters/light.html#sim-rgb"
+  },
+  {
+    "id": "ledbook/light/sim-dom",
+    "bookId": "ledbook",
+    "title": "주파장·순도: 피크 파장과 무엇이 다른가",
+    "link": "chapters/light.html#sim-dom"
+  },
+  {
+    "id": "ledbook/light/sim-bm",
+    "bookId": "ledbook",
+    "title": "배광과 광도: 같은 루멘, 다른 칸델라",
+    "link": "chapters/light.html#sim-bm"
+  },
+  {
+    "id": "ledbook/light/sim-fl",
+    "bookId": "ledbook",
+    "title": "LX-Lamp 아래 바닥 조도 지도",
+    "link": "chapters/light.html#sim-fl"
+  },
+  {
+    "id": "ledbook/light/sim-lm",
+    "bookId": "ledbook",
+    "title": "발광 면적과 휘도, 점광원 근사가 맞는 거리",
+    "link": "chapters/light.html#sim-lm"
+  },
+  {
+    "id": "ledbook/light/sim-ms",
+    "bookId": "ledbook",
+    "title": "고니오미터 적분 오차와 적분구 배율",
+    "link": "chapters/light.html#sim-ms"
+  },
+  {
+    "id": "ledbook/materials/sim-ek",
+    "bookId": "ledbook",
+    "title": "E–k 그림과 복사 효율: 직접 vs 간접",
+    "link": "chapters/materials.html#sim-ek"
+  },
+  {
+    "id": "ledbook/materials/sim-xt",
+    "bookId": "ledbook",
+    "title": "단위 격자 돌려 보기: 결합 길이·원자 밀도·c/a",
+    "link": "chapters/materials.html#sim-xt"
+  },
+  {
+    "id": "ledbook/materials/sim-map",
+    "bookId": "ledbook",
+    "title": "밴드갭–격자 상수 지도: 합금 곡선과 발광색",
+    "link": "chapters/materials.html#sim-map"
+  },
+  {
+    "id": "ledbook/materials/sim-comp",
+    "bookId": "ledbook",
+    "title": "조성 ↔ 파장 계산기 (휨 계수·우물 보정)",
+    "link": "chapters/materials.html#sim-comp"
+  },
+  {
+    "id": "ledbook/materials/sim-hc",
+    "bookId": "ledbook",
+    "title": "변형과 임계 두께, 압전 분극 미리보기",
+    "link": "chapters/materials.html#sim-hc"
+  },
+  {
+    "id": "ledbook/materials/sim-agip",
+    "bookId": "ledbook",
+    "title": "AlGaInP: Γ·X 골짜기와 Γ 전자 몫",
+    "link": "chapters/materials.html#sim-agip"
+  },
+  {
+    "id": "ledbook/materials/sim-gap",
+    "bookId": "ledbook",
+    "title": "EQE–파장 지도: 녹색 공백이 생기는 곳",
+    "link": "chapters/materials.html#sim-gap"
+  },
+  {
+    "id": "ledbook/materials/sim-sub",
+    "bookId": "ledbook",
+    "title": "기판 비교: 냉각 중 열 변형과 응력",
+    "link": "chapters/materials.html#sim-sub"
+  },
+  {
+    "id": "ledbook/materials/sim-pick",
+    "bookId": "ledbook",
+    "title": "파장 → 재료 선택기",
+    "link": "chapters/materials.html#sim-pick"
+  },
+  {
+    "id": "ledbook/microled/sim-pa",
+    "bookId": "ledbook",
+    "title": "둘레/면적 비와 가장자리 띠",
+    "link": "chapters/microled.html#sim-pa"
+  },
+  {
+    "id": "ledbook/microled/sim-size",
+    "bookId": "ledbook",
+    "title": "크기별 IQE(J): 최대점이 오른쪽 아래로",
+    "link": "chapters/microled.html#sim-size"
+  },
+  {
+    "id": "ledbook/microled/sim-pass",
+    "bookId": "ledbook",
+    "title": "패시베이션 상태별 IQE와 크기 한계",
+    "link": "chapters/microled.html#sim-pass"
+  },
+  {
+    "id": "ledbook/microled/sim-pixel",
+    "bookId": "ledbook",
+    "title": "화면 휘도 → 부화소 전류 → 전류 밀도",
+    "link": "chapters/microled.html#sim-pixel"
+  },
+  {
+    "id": "ledbook/microled/sim-red",
+    "bookId": "ledbook",
+    "title": "적색 세 경로의 EQE와 크기",
+    "link": "chapters/microled.html#sim-red"
+  },
+  {
+    "id": "ledbook/microled/sim-qd",
+    "bookId": "ledbook",
+    "title": "양자점층 두께 → 흡수·누설·색",
+    "link": "chapters/microled.html#sim-qd"
+  },
+  {
+    "id": "ledbook/microled/sim-xfer",
+    "bookId": "ledbook",
+    "title": "전사 처리량 → 화면 하나의 전사 시간",
+    "link": "chapters/microled.html#sim-xfer"
+  },
+  {
+    "id": "ledbook/microled/sim-yield",
+    "bookId": "ledbook",
+    "title": "전사 수율 → 결함 지도와 리페어 시간 (4K)",
+    "link": "chapters/microled.html#sim-yield"
+  },
+  {
+    "id": "ledbook/microled/sim-wafer",
+    "bookId": "ledbook",
+    "title": "웨이퍼 파장 지도 → 허용 범위 안의 칩",
+    "link": "chapters/microled.html#sim-wafer"
+  },
+  {
+    "id": "ledbook/overview/sim-flow",
+    "bookId": "ledbook",
+    "title": "전자와 정공이 광자가 되기까지",
+    "link": "chapters/overview.html#sim-flow"
+  },
+  {
+    "id": "ledbook/overview/sim-chain",
+    "bookId": "ledbook",
+    "title": "효율 사슬을 전류와 온도로 훑기",
+    "link": "chapters/overview.html#sim-chain"
+  },
+  {
+    "id": "ledbook/overview/sim-sankey",
+    "bookId": "ledbook",
+    "title": "에너지 흐름 샌키 그림",
+    "link": "chapters/overview.html#sim-sankey"
+  },
+  {
+    "id": "ledbook/overview/sim-spec",
+    "bookId": "ledbook",
+    "title": "세 광원의 스펙트럼과 발광 효율",
+    "link": "chapters/overview.html#sim-spec"
+  },
+  {
+    "id": "ledbook/overview/sim-lamp",
+    "bookId": "ledbook",
+    "title": "같은 밝기, 다른 전력",
+    "link": "chapters/overview.html#sim-lamp"
+  },
+  {
+    "id": "ledbook/overview/sim-hist",
+    "bookId": "ledbook",
+    "title": "연도를 돌려 보는 LED의 색과 밝기",
+    "link": "chapters/overview.html#sim-hist"
+  },
+  {
+    "id": "ledbook/overview/sim-3d",
+    "bookId": "ledbook",
+    "title": "LX-W 패키지 분해와 광자",
+    "link": "chapters/overview.html#sim-3d"
+  },
+  {
+    "id": "ledbook/overview/sim-wl",
+    "bookId": "ledbook",
+    "title": "파장을 고르면: 재료·광자·밝기·효율",
+    "link": "chapters/overview.html#sim-wl"
+  },
+  {
+    "id": "ledbook/overview/sim-fam",
+    "bookId": "ledbook",
+    "title": "LX 계열 한눈에 비교",
+    "link": "chapters/overview.html#sim-fam"
+  },
+  {
+    "id": "ledbook/package/sim-fam",
+    "bookId": "ledbook",
+    "title": "패키지 형태 비교기",
+    "link": "chapters/package.html#sim-fam"
+  },
+  {
+    "id": "ledbook/package/sim-att",
+    "bookId": "ledbook",
+    "title": "다이 접합과 칩 방향",
+    "link": "chapters/package.html#sim-att"
+  },
+  {
+    "id": "ledbook/package/sim-sp",
+    "bookId": "ledbook",
+    "title": "열 퍼짐 저항과 최적 두께",
+    "link": "chapters/package.html#sim-sp"
+  },
+  {
+    "id": "ledbook/package/sim-net",
+    "bookId": "ledbook",
+    "title": "층별 열 회로와 열 흐름",
+    "link": "chapters/package.html#sim-net"
+  },
+  {
+    "id": "ledbook/package/sim-lamp",
+    "bookId": "ledbook",
+    "title": "LX-Lamp 전기–열 반복",
+    "link": "chapters/package.html#sim-lamp"
+  },
+  {
+    "id": "ledbook/package/sim-tr",
+    "bookId": "ledbook",
+    "title": "가열 곡선과 구조 함수(카우어 사다리)",
+    "link": "chapters/package.html#sim-tr"
+  },
+  {
+    "id": "ledbook/package/sim-op",
+    "bookId": "ledbook",
+    "title": "봉지재 모양·굴절률·황변: 단면 광선 추적",
+    "link": "chapters/package.html#sim-op"
+  },
+  {
+    "id": "ledbook/package/sim-bm",
+    "bookId": "ledbook",
+    "title": "배광 극좌표와 빔 각",
+    "link": "chapters/package.html#sim-bm"
+  },
+  {
+    "id": "ledbook/package/sim-x3",
+    "bookId": "ledbook",
+    "title": "LX-W 분해 모델: 열과 빛의 길",
+    "link": "chapters/package.html#sim-x3"
+  },
+  {
+    "id": "ledbook/quantum/sim-dh",
+    "bookId": "ledbook",
+    "title": "가둠 두께 → 캐리어 밀도 → IQE",
+    "link": "chapters/quantum.html#sim-dh"
+  },
+  {
+    "id": "ledbook/quantum/sim-align",
+    "bookId": "ledbook",
+    "title": "띠 정렬 계산기: 조성 → ΔE c , ΔE v , 탈출 인자",
+    "link": "chapters/quantum.html#sim-align"
+  },
+  {
+    "id": "ledbook/quantum/sim-fw",
+    "bookId": "ledbook",
+    "title": "유한 양자 우물 솔버: 초월 방정식, 파동 함수, 전이 파장",
+    "link": "chapters/quantum.html#sim-fw"
+  },
+  {
+    "id": "ledbook/quantum/sim-qcse",
+    "bookId": "ledbook",
+    "title": "기울어진 우물 솔버: 파동 함수 분리와 적색 편이",
+    "link": "chapters/quantum.html#sim-qcse"
+  },
+  {
+    "id": "ledbook/quantum/sim-width",
+    "bookId": "ledbook",
+    "title": "우물 폭 → 파장과 겹침: 평탄 띠 vs 분극 전계",
+    "link": "chapters/quantum.html#sim-width"
+  },
+  {
+    "id": "ledbook/quantum/sim-screen",
+    "bookId": "ledbook",
+    "title": "구동 전류 → 피크 파장: 자기 일관 슈뢰딩거–푸아송",
+    "link": "chapters/quantum.html#sim-screen"
+  },
+  {
+    "id": "ledbook/quantum/sim-pol",
+    "bookId": "ledbook",
+    "title": "성장면 각도 → 분극 전계 → 겹침·파장",
+    "link": "chapters/quantum.html#sim-pol"
+  },
+  {
+    "id": "ledbook/quantum/sim-ebl",
+    "bookId": "ledbook",
+    "title": "EBL 높이·온도 → 전자 넘침과 주입 효율",
+    "link": "chapters/quantum.html#sim-ebl"
+  },
+  {
+    "id": "ledbook/quantum/sim-mqw",
+    "bookId": "ledbook",
+    "title": "정공 분포 장난감 모델: 우물 수·장벽·온도 → 유효 두께",
+    "link": "chapters/quantum.html#sim-mqw"
+  },
+  {
+    "id": "ledbook/recombination/sim-ek",
+    "bookId": "ledbook",
+    "title": "E–k 그림 위의 천이: 광자만으로 되는가, 포논이 필요한가",
+    "link": "chapters/recombination.html#sim-ek"
+  },
+  {
+    "id": "ledbook/recombination/sim-mat",
+    "bookId": "ledbook",
+    "title": "같은 결함, 다른 재료: B가 IQE를 얼마나 바꾸나",
+    "link": "chapters/recombination.html#sim-mat"
+  },
+  {
+    "id": "ledbook/recombination/sim-srh",
+    "bookId": "ledbook",
+    "title": "결함 준위 실험실: 깊이와 농도에 따른 SRH 수명",
+    "link": "chapters/recombination.html#sim-srh"
+  },
+  {
+    "id": "ledbook/recombination/sim-aug",
+    "bookId": "ledbook",
+    "title": "재결합 추첨기: 100번 중 몇 번이 빛이 되나",
+    "link": "chapters/recombination.html#sim-aug"
+  },
+  {
+    "id": "ledbook/recombination/sim-abc",
+    "bookId": "ledbook",
+    "title": "ABC 모델 본진: IQE 곡선과 재결합 성분",
+    "link": "chapters/recombination.html#sim-abc"
+  },
+  {
+    "id": "ledbook/recombination/sim-mod",
+    "bookId": "ledbook",
+    "title": "미분 수명과 3 dB 변조 대역폭",
+    "link": "chapters/recombination.html#sim-mod"
+  },
+  {
+    "id": "ledbook/recombination/sim-trpl",
+    "bookId": "ledbook",
+    "title": "시간 분해 PL 감쇠: 속도 방정식 수치 풀이",
+    "link": "chapters/recombination.html#sim-trpl"
+  },
+  {
+    "id": "ledbook/recombination/sim-spec",
+    "bookId": "ledbook",
+    "title": "발광 스펙트럼: 열적 모양 + 합금 넓어짐 + 온도",
+    "link": "chapters/recombination.html#sim-spec"
+  },
+  {
+    "id": "ledbook/recombination/sim-reabs",
+    "bookId": "ledbook",
+    "title": "광자 재흡수: 스펙트럼이 두께를 지나면",
+    "link": "chapters/recombination.html#sim-reabs"
+  },
+  {
+    "id": "ledbook/reliability/sim-lm",
+    "bookId": "ledbook",
+    "title": "광속 유지 곡선: L p 와 B y",
+    "link": "chapters/reliability.html#sim-lm"
+  },
+  {
+    "id": "ledbook/reliability/sim-tm",
+    "bookId": "ledbook",
+    "title": "TM-21 외삽기: 시드 고정 LM-80 데이터",
+    "link": "chapters/reliability.html#sim-tm"
+  },
+  {
+    "id": "ledbook/reliability/sim-arr",
+    "bookId": "ledbook",
+    "title": "아레니우스 그림: E a 추출과 온도 보간",
+    "link": "chapters/reliability.html#sim-arr"
+  },
+  {
+    "id": "ledbook/reliability/sim-mech",
+    "bookId": "ledbook",
+    "title": "원인별 열화 속도: 누가 α를 지배하나",
+    "link": "chapters/reliability.html#sim-mech"
+  },
+  {
+    "id": "ledbook/reliability/sim-ag",
+    "bookId": "ledbook",
+    "title": "황화: 반사율 → 광속 유지",
+    "link": "chapters/reliability.html#sim-ag"
+  },
+  {
+    "id": "ledbook/reliability/sim-color",
+    "bookId": "ledbook",
+    "title": "수명 중 색 이동 Δu′v′(t)",
+    "link": "chapters/reliability.html#sim-color"
+  },
+  {
+    "id": "ledbook/reliability/sim-weib",
+    "bookId": "ledbook",
+    "title": "와이블 치명 고장 + 광속 열화",
+    "link": "chapters/reliability.html#sim-weib"
+  },
+  {
+    "id": "ledbook/reliability/sim-alt",
+    "bookId": "ledbook",
+    "title": "가속 시험 계획: 몇 시간, 몇 개, 몇 도",
+    "link": "chapters/reliability.html#sim-alt"
+  },
+  {
+    "id": "ledbook/reliability/sim-map",
+    "bookId": "ledbook",
+    "title": "L70 지도: 접합 온도 × 전류",
+    "link": "chapters/reliability.html#sim-map"
+  },
+  {
+    "id": "ledbook/reliability/sim-cap",
+    "bookId": "ledbook",
+    "title": "LED L70 vs 드라이버 커패시터",
+    "link": "chapters/reliability.html#sim-cap"
+  },
+  {
+    "id": "ledbook/white/sim-rt",
+    "bookId": "ledbook",
+    "title": "세 길 비교: 같은 5,000 K, 다른 스펙트럼",
+    "link": "chapters/white.html#sim-rt"
+  },
+  {
+    "id": "ledbook/white/sim-mc",
+    "bookId": "ledbook",
+    "title": "형광체층 몬테카를로: 청색 광자의 운명",
+    "link": "chapters/white.html#sim-mc"
+  },
+  {
+    "id": "ledbook/white/sim-am",
+    "bookId": "ledbook",
+    "title": "형광체 양 → 스펙트럼 → 색좌표·CCT·광속",
+    "link": "chapters/white.html#sim-am"
+  },
+  {
+    "id": "ledbook/white/sim-bn",
+    "bookId": "ledbook",
+    "title": "생산 산포와 빈닝 수율",
+    "link": "chapters/white.html#sim-bn"
+  },
+  {
+    "id": "ledbook/white/sim-cr",
+    "bookId": "ledbook",
+    "title": "교육용 연색 지수 계산기",
+    "link": "chapters/white.html#sim-cr"
+  },
+  {
+    "id": "ledbook/white/sim-rd",
+    "bookId": "ledbook",
+    "title": "연색성 vs 광속: 적색을 얼마나 넣을까",
+    "link": "chapters/white.html#sim-rd"
+  },
+  {
+    "id": "ledbook/white/sim-qd",
+    "bookId": "ledbook",
+    "title": "선폭의 거래: 양자점 백색",
+    "link": "chapters/white.html#sim-qd"
+  },
+  {
+    "id": "ledbook/white/sim-an",
+    "bookId": "ledbook",
+    "title": "각도별 색: 노란 고리",
+    "link": "chapters/white.html#sim-an"
+  },
+  {
+    "id": "ledbook/white/sim-th",
+    "bookId": "ledbook",
+    "title": "온도가 오르면: 광속과 색 이동",
+    "link": "chapters/white.html#sim-th"
+  },
+  {
     "id": "chipindustrybook/business/sim-bm-map",
     "bookId": "chipindustrybook",
     "title": "사업 모델 지도: 공장을 가진 회사는 어디에 있나",
