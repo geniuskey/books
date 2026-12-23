@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "stats": {
     "since": "2026-10-30",
-    "until": "2026-12-22",
-    "visitors": 21305,
-    "returning": 5969,
-    "pageViews": 126428
+    "until": "2026-12-23",
+    "visitors": 21601,
+    "returning": 6066,
+    "pageViews": 128453
   },
   "opens": {
     "period": "최근 28일",
@@ -13,278 +13,282 @@
     "books": [
       {
         "id": "memorybook",
-        "opens": 6391
+        "opens": 6324
       },
       {
         "id": "processbook",
-        "opens": 3600
+        "opens": 3520
       },
       {
         "id": "devicebook",
-        "opens": 3135
+        "opens": 3125
       },
       {
         "id": "packagingbook",
-        "opens": 1985
+        "opens": 1961
       },
       {
         "id": "aibook",
-        "opens": 1193
+        "opens": 1162
       },
       {
         "id": "moneybook",
-        "opens": 1136
+        "opens": 1142
       },
       {
         "id": "sensorbook",
-        "opens": 1067
+        "opens": 1055
       },
       {
         "id": "designbook",
-        "opens": 1057
+        "opens": 1024
       },
       {
         "id": "yieldbook",
-        "opens": 1011
+        "opens": 1007
       },
       {
         "id": "stockbook",
-        "opens": 862
+        "opens": 857
       },
       {
         "id": "socbook",
-        "opens": 835
-      },
-      {
-        "id": "digitalbook",
-        "opens": 788
+        "opens": 803
       },
       {
         "id": "failurebook",
-        "opens": 787
+        "opens": 784
       },
       {
         "id": "analogbook",
-        "opens": 782
+        "opens": 745
+      },
+      {
+        "id": "digitalbook",
+        "opens": 744
       },
       {
         "id": "etchbook",
-        "opens": 732
+        "opens": 710
       },
       {
         "id": "axbook",
-        "opens": 690
-      },
-      {
-        "id": "chipindustrybook",
-        "opens": 657
-      },
-      {
-        "id": "lithobook",
-        "opens": 650
+        "opens": 681
       },
       {
         "id": "testbook",
-        "opens": 640
+        "opens": 645
+      },
+      {
+        "id": "lithobook",
+        "opens": 633
+      },
+      {
+        "id": "chipindustrybook",
+        "opens": 632
       },
       {
         "id": "infrabook",
-        "opens": 627
+        "opens": 619
       },
       {
         "id": "cmpbook",
-        "opens": 567
-      },
-      {
-        "id": "plasmabook",
-        "opens": 504
+        "opens": 613
       },
       {
         "id": "estatebook",
+        "opens": 534
+      },
+      {
+        "id": "plasmabook",
         "opens": 494
       },
       {
         "id": "displaybook",
-        "opens": 439
+        "opens": 449
       },
       {
         "id": "thinfilmbook",
-        "opens": 427
+        "opens": 422
       },
       {
         "id": "computerbook",
-        "opens": 413
+        "opens": 398
       },
       {
         "id": "general-physics",
-        "opens": 385
+        "opens": 382
       },
       {
         "id": "general-chemistry",
-        "opens": 375
+        "opens": 365
       },
       {
         "id": "carbook",
-        "opens": 349
+        "opens": 355
       },
       {
         "id": "bodybook",
-        "opens": 334
+        "opens": 316
       },
       {
         "id": "tcadbook",
-        "opens": 332
+        "opens": 312
       },
       {
         "id": "anatomybook",
-        "opens": 305
-      },
-      {
-        "id": "phonebook",
-        "opens": 305
+        "opens": 307
       },
       {
         "id": "taxbook",
-        "opens": 290
+        "opens": 303
+      },
+      {
+        "id": "phonebook",
+        "opens": 300
       },
       {
         "id": "pianobook",
+        "opens": 280
+      },
+      {
+        "id": "gpubook",
         "opens": 275
       },
       {
         "id": "mathbook",
-        "opens": 269
-      },
-      {
-        "id": "gpubook",
-        "opens": 261
+        "opens": 268
       },
       {
         "id": "electromagnetics",
-        "opens": 251
-      },
-      {
-        "id": "opticsbook",
-        "opens": 245
+        "opens": 262
       },
       {
         "id": "musicbook",
-        "opens": 241
+        "opens": 237
       },
       {
         "id": "networkbook",
-        "opens": 236
+        "opens": 237
+      },
+      {
+        "id": "opticsbook",
+        "opens": 231
       },
       {
         "id": "probability-statistics",
-        "opens": 235
-      },
-      {
-        "id": "powerbook",
         "opens": 230
       },
       {
+        "id": "powerbook",
+        "opens": 228
+      },
+      {
         "id": "calculusbook",
-        "opens": 223
+        "opens": 211
       },
       {
         "id": "dopingbook",
-        "opens": 214
+        "opens": 204
       },
       {
         "id": "colorbook",
-        "opens": 193
+        "opens": 199
       },
       {
         "id": "camerabook",
-        "opens": 188
+        "opens": 190
       },
       {
         "id": "economicsbook",
-        "opens": 172
+        "opens": 171
       },
       {
         "id": "fluid-mechanics",
-        "opens": 163
-      },
-      {
-        "id": "artbook-type",
         "opens": 148
       },
       {
+        "id": "artbook-type",
+        "opens": 145
+      },
+      {
         "id": "shipbook",
-        "opens": 146
+        "opens": 145
       },
       {
         "id": "linearbook",
-        "opens": 143
+        "opens": 135
       },
       {
         "id": "artbook-drawing",
-        "opens": 128
-      },
-      {
-        "id": "solid-state",
         "opens": 127
       },
       {
+        "id": "solid-state",
+        "opens": 125
+      },
+      {
         "id": "mechanicsbook",
-        "opens": 123
-      },
-      {
-        "id": "organic-chemistry",
-        "opens": 120
-      },
-      {
-        "id": "sitebook",
-        "opens": 120
+        "opens": 121
       },
       {
         "id": "quantum-mechanics",
-        "opens": 116
+        "opens": 112
+      },
+      {
+        "id": "sitebook",
+        "opens": 112
       },
       {
         "id": "thermal-physics",
-        "opens": 113
+        "opens": 111
+      },
+      {
+        "id": "organic-chemistry",
+        "opens": 108
       },
       {
         "id": "materials-science",
-        "opens": 101
+        "opens": 102
       },
       {
         "id": "algobook",
-        "opens": 89
-      },
-      {
-        "id": "genbook",
-        "opens": 89
+        "opens": 97
       },
       {
         "id": "circuit-theory",
-        "opens": 88
-      },
-      {
-        "id": "osbook",
-        "opens": 85
+        "opens": 95
       },
       {
         "id": "insurebook",
-        "opens": 81
+        "opens": 92
+      },
+      {
+        "id": "genbook",
+        "opens": 91
+      },
+      {
+        "id": "osbook",
+        "opens": 89
       },
       {
         "id": "artbook-composition",
-        "opens": 79
+        "opens": 88
+      },
+      {
+        "id": "guitarbook",
+        "opens": 77
       },
       {
         "id": "bimbook",
         "opens": 76
       },
       {
-        "id": "guitarbook",
+        "id": "modern-physics",
         "opens": 75
       },
       {
-        "id": "modern-physics",
+        "id": "statbook",
         "opens": 73
       },
       {
@@ -301,26 +305,26 @@
       },
       {
         "id": "artbook-color",
-        "opens": 64
+        "opens": 67
       },
       {
         "id": "artbook-image",
-        "opens": 64
-      },
-      {
-        "id": "statbook",
-        "opens": 62
+        "opens": 65
       },
       {
         "id": "databasebook",
+        "opens": 63
+      },
+      {
+        "id": "numericalbook",
         "opens": 56
       },
       {
-        "id": "artbook-web",
-        "opens": 54
+        "id": "ensemblebook",
+        "opens": 53
       },
       {
-        "id": "ensemblebook",
+        "id": "artbook-web",
         "opens": 52
       },
       {
@@ -328,24 +332,20 @@
         "opens": 52
       },
       {
-        "id": "civilbook",
-        "opens": 51
-      },
-      {
-        "id": "concretebook",
-        "opens": 51
-      },
-      {
-        "id": "numericalbook",
-        "opens": 51
-      },
-      {
         "id": "artbook-history",
-        "opens": 49
+        "opens": 50
+      },
+      {
+        "id": "civilbook",
+        "opens": 50
       },
       {
         "id": "bassbook",
         "opens": 46
+      },
+      {
+        "id": "concretebook",
+        "opens": 45
       },
       {
         "id": "artbook-industrial",
@@ -357,11 +357,11 @@
       },
       {
         "id": "geotechbook",
-        "opens": 40
+        "opens": 39
       },
       {
         "id": "ledbook",
-        "opens": 34
+        "opens": 37
       }
     ]
   }
