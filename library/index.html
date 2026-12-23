@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전체 책장 · 반도체·AI·과학·돈·건강 인터랙티브 교과서 · Books</title>
-<meta name="description" content="Books의 모든 교과서 — 출간, 집필 중, 집필 예정인 책을 분야와 상태로 찾아보세요.">
+<meta name="description" content="Books의 모든 교과서를 분야별로 살펴보고, 책·장·용어 검색으로 필요한 대목을 바로 찾아보세요.">
 <link rel="canonical" href="https://books.euiyun.com/library/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#201c1f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Books">
 <meta property="og:title" content="전체 책장 · 반도체·AI·과학·돈·건강 인터랙티브 교과서 · Books">
-<meta property="og:description" content="Books의 모든 교과서 — 출간, 집필 중, 집필 예정인 책을 분야와 상태로 찾아보세요.">
+<meta property="og:description" content="Books의 모든 교과서를 분야별로 살펴보고, 책·장·용어 검색으로 필요한 대목을 바로 찾아보세요.">
 <meta property="og:url" content="https://books.euiyun.com/library/">
 <meta property="og:image" content="https://books.euiyun.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,12 +19,12 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="/css/style.css?v=20261115-wide-home">
+<link rel="stylesheet" href="/css/style.css?v=20261223-term-search">
 <link rel="stylesheet" href="/css/cover-animations.css?v=20261212-ledbook">
 <link rel="stylesheet" href="/css/field-navigation.css?v=20261115-static-catalog">
 <script src="/js/covers.js?v=20261212-ledbook" defer></script>
-<script src="/js/core.js?v=20261112-coffee" defer></script>
-<script src="/js/library.js?v=20261115-static-catalog" defer></script>
+<script src="/js/core.js?v=20261223-term-search" defer></script>
+<script src="/js/library.js?v=20261223-term-search" defer></script>
 <script>try { sessionStorage.removeItem("feedback-admin-session"); } catch (e) {}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LST8C5WL08"></script>
@@ -50,6 +50,12 @@
     </div>
   </section>
   <div class="wrap">
+    <section class="term-results" id="term-results" aria-labelledby="term-results-title" hidden>
+      <div class="group-head"><h2 id="term-results-title">장·용어 <small id="term-count"></small></h2><a id="term-experiments" href="/simulators/">실험에서 찾기 →</a></div>
+      <ul class="term-list" id="term-list"></ul>
+      <button class="btn" id="term-more" type="button" hidden>더 보기</button>
+    </section>
+    <div class="group-head" id="book-results" hidden><h2>책 <small id="book-count"></small></h2></div>
     <div id="shelf-groups"><!-- static-catalog:start -->
 <div class="static-catalog">
 <section class="group"><h2>반도체</h2><ul>
@@ -160,7 +166,7 @@
 </ul></section>
 </div>
 <!-- static-catalog:end --></div>
-    <p class="no-result" id="no-result" hidden>조건에 맞는 교과서가 없습니다. 다른 검색어를 입력하거나 <a href="/library/">검색 조건을 초기화</a>해 보세요.</p>
+    <p class="no-result" id="no-result" hidden>조건에 맞는 책, 장, 용어가 없습니다. 다른 검색어를 입력하거나 <a href="/library/">검색 조건을 초기화</a>해 보세요.</p>
   </div>
 </main>
 </body>

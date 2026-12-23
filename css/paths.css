@@ -31,7 +31,7 @@ body[data-page="paths"] { --atlas-ink: #203e3b; --atlas-gold: #e1c39a; }
 .atlas-lines { z-index: 1; }
 .atlas-lines path { stroke: color-mix(in srgb, var(--c) 44%, var(--border)); stroke-width: 1.5; }
 .map-book { z-index: 2; gap: 10px; padding: 12px; border-color: var(--border); border-radius: 6px; box-shadow: 0 2px 3px #201c1f05, 0 4px 9px #201c1f06; }
-.map-book-code { position: relative; isolation: isolate; overflow: hidden; flex-basis: 38px; height: 50px; border: 0; border-left: 3px solid color-mix(in srgb, var(--c) 65%, #000); border-radius: 2px 4px 4px 2px; background: var(--c); color: #fff; font-size: 10px; text-shadow: 0 1px 3px #0008; box-shadow: inset -2px 0 0 #ffffff35, 2px 2px 0 color-mix(in srgb, var(--c) 14%, var(--bg-elev)); }
+.map-book-code { position: relative; isolation: isolate; overflow: hidden; flex-basis: 38px; height: 50px; border: 0; border-left: 3px solid color-mix(in srgb, var(--c) 65%, #000); border-radius: 2px 4px 4px 2px; background: color-mix(in srgb, var(--c-l, var(--c)) 84%, #000); color: #fff; font-size: 10px; text-shadow: 0 1px 3px #0008; box-shadow: inset -2px 0 0 #ffffff35, 2px 2px 0 color-mix(in srgb, var(--c) 14%, var(--bg-elev)); }
 .map-book-code::before { position: absolute; z-index: -1; content: ""; width: 42px; height: 42px; right: -19px; top: -16px; border: 1px solid #ffffff60; border-radius: 50%; box-shadow: 0 0 0 7px #ffffff10, 0 0 0 14px #ffffff10; }
 .map-book-code::after { position: absolute; content: ""; left: 6px; bottom: 8px; width: 12px; height: 1px; background: #ffffff80; box-shadow: 0 3px 0 #ffffff50; }
 .map-book-name b { font-weight: 650; font-size: 13px; }
@@ -196,7 +196,7 @@ body[data-page="paths"] { --atlas-ink: #203e3b; --atlas-gold: #e1c39a; }
 .map-book:has(.map-book-read) .map-book-name small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; }
 .map-book:has([aria-pressed="true"]) { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--bg-elev)); }
 .map-book-select:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-.map-book-read { position: absolute; right: 6px; bottom: 4px; display: inline-flex; align-items: center; justify-content: center; min-height: 24px; padding: 2px 8px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--border)); border-radius: 4px; background: var(--bg-elev); color: var(--c); font-size: 10px; font-weight: 650; line-height: 1.2; text-decoration: none; }
+.map-book-read { position: absolute; right: 6px; bottom: 4px; display: inline-flex; align-items: center; justify-content: center; min-height: 24px; padding: 2px 8px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--border)); border-radius: 4px; background: var(--bg-elev); color: color-mix(in srgb, var(--c) 58%, var(--text)); font-size: 10px; font-weight: 650; line-height: 1.2; text-decoration: none; }
 .map-book-read:hover { background: color-mix(in srgb, var(--c) 12%, var(--bg-elev)); }
 .map-book-read:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 .map-book:not(:has(.map-book-read)) .map-book-select { padding-bottom: 8px; }

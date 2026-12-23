@@ -6,9 +6,6 @@ window.FIELD_MAPS = {
   math: {
     regions: [[12, 12, 1], [268, 12, 3], [998, 12, 1]],
   },
-  math: {
-    regions: [[12, 12, 1], [268, 12, 3], [998, 12, 1]],
-  },
   // construction: 지도는 construction-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
   // semiconductor: 지도는 semi-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
   semiconductor: {
@@ -20,10 +17,6 @@ window.FIELD_MAPS = {
   // money: 지도는 money-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.
   money: {
     // [왼쪽, 위, 열 수]. 서가 묶음 순서(돈과 경제 → 투자·집 → 세금·보험)를 따릅니다.
-    regions: [[12, 12, 2], [504, 12, 2], [12, 210, 2]],
-  },
-  money: {
-    // MoneyBooks 서가의 분야 구분(돈과 경제 → 투자·집 → 세금·보험)을 따릅니다.
     regions: [[12, 12, 2], [504, 12, 2], [12, 210, 2]],
   },
   // health: 지도는 medical-books의 book.json(map)에서 tools/sync-books.py로 data/books.json에 옵니다.

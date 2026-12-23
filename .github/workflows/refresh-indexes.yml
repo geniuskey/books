@@ -1,0 +1,54 @@
+name: Refresh experiment and search indexes
+
+# 매일 모든 서가의 공개된 main을 받아 실험 목록과 장·용어 검색 색인을 다시 만들고, 바뀐 때만 커밋한다.
+# 서가가 모두 있으므로 check-discovery.py가 앵커와 색인 전체를 검사한다. 검사에 실패하면 이전 색인을 그대로 둔다.
+# 이 커밋은 GITHUB_TOKEN으로 푸시해 다른 워크플로를 깨우지 않으므로 필요한 검사를 여기서 돌린다.
+
+on:
+  schedule:
+    - cron: '41 21 * * *'  # 매일 UTC 21:41 = KST 06:41
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-indexes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: books
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check out every shelf next to the hub
+        run: |
+          python3 -c "import json; print(*sorted({b['checkout'].split('/')[0] for b in json.load(open('books/data/books.json'))['books'] if b['status'] == 'published'}), sep='\n')" |
+          while read -r shelf; do
+            git clone --quiet --depth 1 "https://github.com/geniuskey/$shelf.git" "$shelf"
+          done
+      - name: Rebuild and check the indexes
+        working-directory: books
+        run: |
+          python3 tools/collect-experiments.py
+          python3 tools/build-discovery.py
+          python3 tools/build-search.py
+          python3 tools/check-discovery.py
+      - name: Commit when an index changed
+        working-directory: books
+        run: |
+          if [ -z "$(git status --porcelain -- data)" ]; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/experiment-catalog.json data/discovery.json data/paths.json data/search.json
+          git commit -m "Refresh experiment and search indexes"
+          git pull --rebase --quiet origin main
+          git push

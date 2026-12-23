@@ -1,4 +1,4 @@
-/* 홈: GA4 방문 통계, 인기 분야순 서가, 대표 실험, 저자 노트 */
+/* 홈: GA4 방문 통계, 새로 나온 책과 인기 분야순 서가, 대표 실험, 저자 노트 */
 EB.start("home", (d) => {
   "use strict";
   const { $, esc } = EB;
@@ -14,20 +14,22 @@ EB.start("home", (d) => {
   const shelves = $("#home-shelves");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const PAGE_SIZE = 4;
+  const RECENT_SIZE = 12;
+  const day = (iso) => { const [, m, dd] = String(iso).split("-"); return `${Number(m)}월 ${Number(dd)}일`; };
   const arrow = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 
-  function cover(b, placement) {
-    return `<a class="shelf-cover" href="${esc(b.url)}" target="_blank" rel="noopener" data-book-id="${esc(b.id)}" data-placement="${placement}" style="--book-color:${esc(b.color)}" aria-label="${esc(b.title)} · ${esc(b.subtitle)} 읽기 (새 탭)"><small>${esc(b.fieldObj.name)}</small><strong>${esc(EB.coverTitle(b))}</strong><span class="shelf-art" aria-hidden="true">${window.coverArt ? window.coverArt(b.motif) : ""}</span><span class="shelf-cover-title">${esc(b.title)}</span></a>`;
+  function cover(b, placement, tag) {
+    return `<a class="shelf-cover" href="${esc(b.url)}" target="_blank" rel="noopener" data-book-id="${esc(b.id)}" data-placement="${placement}" style="--book-color:${esc(b.color)}" aria-label="${esc(b.title)} · ${esc(b.subtitle)} 읽기 (새 탭)"><small>${esc(tag ? tag(b) : b.fieldObj.name)}</small><strong>${esc(EB.coverTitle(b))}</strong><span class="shelf-art" aria-hidden="true">${window.coverArt ? window.coverArt(b.motif) : ""}</span><span class="shelf-cover-title">${esc(b.title)}</span></a>`;
   }
 
-  function shelf({ id, title, note, link, linkLabel, books, placement, half }) {
+  function shelf({ id, title, note, link, linkLabel, books, placement, half, tag }) {
     const row = document.createElement("section");
     row.className = "shelf-row" + (half ? " half" : "");
     row.id = id;
     row.setAttribute("aria-labelledby", `${id}-title`);
     row.innerHTML = `<div class="shelf-head"><h2 id="${id}-title">${esc(title)}${note ? ` <small>${esc(note)}</small>` : ""}</h2>${link ? `<a href="${esc(link)}">${esc(linkLabel)} →</a>` : ""}
       <div class="shelf-nav" hidden><button type="button" data-dir="-1" aria-label="${esc(title)} 이전 책">${arrow("m14 6-6 6 6 6")}</button><button type="button" data-dir="1" aria-label="${esc(title)} 다음 책">${arrow("m10 6 6 6-6 6")}</button></div></div>
-      <div class="shelf-track" tabindex="0" role="region" aria-labelledby="${id}-title">${books.map((b) => cover(b, placement)).join("")}</div>`;
+      <div class="shelf-track" tabindex="0" role="region" aria-label="${esc(title)} 책 목록">${books.map((b) => cover(b, placement, tag)).join("")}</div>`;
     shelves.appendChild(row);
     const track = $(".shelf-track", row);
     const nav = $(".shelf-nav", row);
@@ -71,6 +73,10 @@ EB.start("home", (d) => {
     // 많이 펼친 순서. 같으면 books.json의 순서를 지킨다.
     const popular = (books) => books.map((b, i) => ({ b, i })).sort((x, y) => (opens[y.b.id] || 0) - (opens[x.b.id] || 0) || x.i - y.i).map((x) => x.b);
 
+    // 새 책은 조회수 순서에서 뒤로 밀리므로 맨 앞 서가에 출간일 순서로 따로 둔다.
+    const recent = published.filter((b) => b.publishedAt).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, RECENT_SIZE);
+    if (recent.length) shelf({ id: "shelf-recent", title: "새로 나온 책", books: recent, placement: "recent", link: "/roadmap/", linkLabel: "출간 기록", half: true, tag: (b) => day(b.publishedAt) });
+
     // 분야별 서가: 분야 전체 조회수가 많은 분야부터, 각 분야 안에서는 많이 펼친 순서. 같으면 books.json의 분야 순서를 지킨다.
     // 서가마다 PAGE_SIZE권씩 보이고 < > 버튼으로 다음 묶음을 넘긴다. 데스크톱에서는 두 서가씩 한 줄에 나란히 둔다.
     const fieldShelves = d.fields.map((f, i) => {
@@ -91,7 +97,6 @@ EB.start("home", (d) => {
     const st = ga && ga.stats;
     if (st && st.visitors) {
       const num = (n) => Number(n || 0).toLocaleString("ko-KR");
-      const day = (iso) => { const [, m, dd] = String(iso).split("-"); return `${Number(m)}월 ${Number(dd)}일`; };
       const box = $("#home-stats");
       box.innerHTML = `<dl>
         <div><dt>펼쳐 볼 책</dt><dd>${num(published.length)}<small>권</small></dd></div>

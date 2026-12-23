@@ -4,20 +4,16 @@ Run when book content changes. The resulting catalog is committed so the
 discovery site can be rebuilt without checking out every book.
 """
 import argparse
-import html
 import json
 import re
 from pathlib import Path
+
+from shelf_text import clean
 
 ROOT = Path(__file__).resolve().parents[1]
 TAG = re.compile(r'<(?:div|section|article)\b[^>]*>', re.I)
 ATTRIBUTE = re.compile(r'([\w-]+)\s*=\s*(["\'])(.*?)\2', re.S)
 HEADING = re.compile(r'<h[234]\b[^>]*>(.*?)</h[234]>', re.I | re.S)
-STRIP = re.compile(r'<[^>]+>')
-
-
-def clean(markup):
-    return ' '.join(html.unescape(STRIP.sub(' ', markup)).split())
 
 
 def collect(book_ids=None):

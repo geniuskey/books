@@ -1,5 +1,27 @@
-.roadmap-science { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); }
-.roadmap-science p { margin: 2px 0; font-size: 14px; }
-.roadmap-process { margin: 8px 0; font-size: 14px; }
+.roadmap-head { padding: 22px 0 0; }
+.roadmap-head h1 { margin: 0 0 6px; font-size: 26px; }
+.roadmap-head .lead { max-width: none; font-size: 15px; }
+.roadmap-head .lead a, .roadmap-note a { text-decoration: underline; text-underline-offset: 3px; }
+.roadmap-body { padding-top: 18px; padding-bottom: 36px; }
+.roadmap-body .group-head { margin-bottom: 6px; }
+#rm-progress { display: grid; gap: 14px; margin-bottom: 22px; }
+#rm-progress[hidden] { display: none; }
+@media (min-width: 900px) { #rm-progress { grid-template-columns: 1fr 1.6fr; align-items: start; } }
+
+.rm-month { border-bottom: 1px solid var(--border); }
+.rm-month summary { padding: 9px 2px; font-size: 15px; cursor: pointer; }
+.rm-month summary small { margin-left: 4px; color: var(--text-dim); font: 12px var(--mono); }
+.rm-month ul { columns: 4 230px; column-gap: 24px; margin: 0; padding: 0 0 10px; list-style: none; }
+.rm-month li { break-inside: avoid; }
+.rm-month a { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 3px 4px; border-radius: 6px; color: var(--text); font-size: 14px; line-height: 1.35; }
+.rm-month a:hover { background: var(--surface); text-decoration: none; }
+.rm-month a i { flex: none; width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
+.rm-month a time { flex: none; width: 32px; color: var(--text-dim); font: 12px var(--mono); }
+.rm-month a b { font-weight: 600; }
+.rm-month a span { color: var(--text-dim); font-size: 12px; }
+@media (max-width: 760px) { .rm-month a { min-height: 40px; } }
+
+.roadmap-note { margin: 12px 0 0; color: var(--text-dim); font-size: 13px; }
+.roadmap-process { margin: 4px 0; font-size: 14px; }
 .roadmap-process summary { min-height: 44px; align-content: center; cursor: pointer; }
 .roadmap-process p { margin: 4px 0; }

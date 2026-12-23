@@ -1,4 +1,4 @@
-/* 전체 책장: 상단 검색, 분야 선택, 간결한 목록과 즐겨찾기. */
+/* 전체 책장: 책·장·용어 검색, 분야 선택, 간결한 목록과 즐겨찾기. */
 EB.start("library", (d) => {
   "use strict";
   const { $, esc } = EB;
@@ -168,7 +168,7 @@ EB.start("library", (d) => {
         ["pointerup", "pointercancel", "pointermove"].forEach((type) => row.addEventListener(type, () => clearTimeout(timer)));
         row.addEventListener("click", (event) => { if (held) { event.preventDefault(); held = false; } });
       }
-      const entry = { book, row, text: [book.title, book.subtitle, book.headline, book.description, field.name, book.stageObj?.name, ...topics, ...(book.ideas || [])].join(" ").toLowerCase() };
+      const entry = { book, row, text: [book.title, EB.coverTitle(book), book.subtitle, book.headline, book.description, field.name, book.stageObj?.name, ...topics, ...(book.ideas || [])].map(EB.fold).join("|") };
       rows.push(entry);
       entries.push(entry);
       $(".catalog-list", section).appendChild(row);
@@ -177,8 +177,65 @@ EB.start("library", (d) => {
     $("#shelf-groups").appendChild(section);
   });
 
+  /* 검색어가 있으면 책장 위에 그 말이 나오는 장과 용어를 먼저 보여 준다. */
+  const terms = { index: null, loading: null, failed: false, query: "", limit: 0 };
+  const termList = $("#term-list");
+  const termMore = $("#term-more");
+  const narrow = matchMedia("(max-width: 760px)").matches;
+  const firstTerms = narrow ? 6 : 12;
+  function placeLink(group, entry) {
+    const { book, label, title } = entry.place;
+    return `<a href="${esc(EB.placeUrl(entry))}"><b>${esc(EB.coverTitle(book))}</b> ${esc(EB.fold(title) === group.id ? label : `${label} ${title}`)}</a>`;
+  }
+  function termItem(group) {
+    const english = EB.termEnglish(group);
+    const links = [...group.places.values()].map((entry) => placeLink(group, entry));
+    const rest = links.splice(group.rank > 0 ? 3 : narrow ? 5 : 10); // 찾던 바로 그 말은 더 많이 펼쳐 둔다.
+    return `<li><p class="term-name"><strong>${esc(group.name)}</strong>${group.heading ? '<em>장</em>' : ""}${english ? ` <span>${esc(english)}</span>` : ""}</p>
+      <p class="term-places">${links.join("")}${rest.length ? `<button type="button" aria-expanded="false">외 ${rest.length}곳</button><span hidden>${rest.join("")}</span>` : ""}</p></li>`;
+  }
+  /* 찾은 묶음 수를 돌려준다. 색인을 받는 중이면 null이다. */
+  function showTerms(q) {
+    const panel = $("#term-results");
+    if (!EB.parseQuery(q).whole) { panel.hidden = true; return 0; }
+    if (!terms.index) {
+      terms.loading ||= EB.loadSearchIndex().then((index) => { terms.index = index; }, (err) => { console.error(err); terms.failed = true; }).then(sync);
+      panel.hidden = !terms.failed;
+      if (terms.failed) {
+        $("#term-count").textContent = "";
+        termList.innerHTML = '<li>장·용어 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</li>';
+        termMore.hidden = true;
+      }
+      return terms.failed ? 0 : null;
+    }
+    const query = `${state.field}|${q}`;
+    if (terms.query !== query) { terms.query = query; terms.limit = firstTerms; }
+    const groups = EB.findTerms(terms.index, q, (book) => state.field === "all" || book.field === state.field);
+    panel.hidden = !groups.length;
+    $("#term-count").textContent = `${groups.length.toLocaleString("ko-KR")}개`;
+    termList.innerHTML = groups.slice(0, terms.limit).map(termItem).join("");
+    termMore.hidden = groups.length <= terms.limit;
+    termMore.textContent = `더 보기 (${Math.min(terms.limit, groups.length)} / ${groups.length.toLocaleString("ko-KR")})`;
+    const experiments = new URLSearchParams({ q });
+    if (state.field !== "all") experiments.set("field", state.field);
+    $("#term-experiments").href = `/simulators/?${experiments}`;
+    return groups.length;
+  }
+  termMore.addEventListener("click", () => {
+    const shown = termList.children.length;
+    terms.limit += 48;
+    showTerms(search.value.trim());
+    $("a", termList.children[shown])?.focus({ preventScroll: true });
+  });
+  termList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    button.nextElementSibling.hidden = false;
+    button.hidden = true;
+    $("a", button.nextElementSibling).focus({ preventScroll: true });
+  });
+
   const search = $(".header-search input");
-  search.setAttribute("aria-label", "전체 책장 검색");
   search.addEventListener("input", sync);
   $(".header-search").addEventListener("submit", (event) => { event.preventDefault(); sync(); });
   const query = new URLSearchParams(location.search);
@@ -191,10 +248,11 @@ EB.start("library", (d) => {
       const button = fieldButtons.get(field.id);
       button.setAttribute("aria-pressed", String(state.field === field.id));
     });
-    const q = search.value.trim().toLowerCase();
+    const q = search.value.trim();
+    const { words, whole } = EB.parseQuery(q);
     let shown = 0;
     rows.forEach(({ book, row, text }) => {
-      const visible = (state.field === "all" || book.field === state.field) && (!q || text.includes(q));
+      const visible = (state.field === "all" || book.field === state.field) && (text.includes(whole) || words.every((word) => text.includes(word)));
       row.hidden = !visible;
       $(".catalog-star", row).hidden = !favorites.has(book.id);
       if (visible) shown++;
@@ -204,11 +262,16 @@ EB.start("library", (d) => {
       section.hidden = !count;
       $(".field-result-count", section).textContent = `${count}권`;
     });
-    $("#shown").textContent = `${shown}권`;
-    $("#no-result").hidden = shown > 0;
+    const found = showTerms(q);
+    // 검색 중에는 분야를 나누지 않고 찾은 책을 한데 모은다.
+    $("#shelf-groups").classList.toggle("searching", Boolean(whole));
+    $("#book-results").hidden = !whole || !shown;
+    $("#book-count").textContent = `${shown}권`;
+    $("#shown").textContent = found ? `장·용어 ${found}개, 책 ${shown}권` : `${shown}권`;
+    $("#no-result").hidden = shown > 0 || found !== 0;
     const params = new URLSearchParams();
     if (state.field !== "all") params.set("field", state.field);
-    if (q) params.set("q", search.value.trim());
+    if (q) params.set("q", q);
     history.replaceState(null, "", `${location.pathname}${params.size ? "?" + params : ""}${location.hash}`);
   }
   sync();

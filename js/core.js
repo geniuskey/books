@@ -58,9 +58,9 @@
     const h = document.createElement("header");
     h.className = "topbar";
     h.innerHTML = `<div class="wrap">
-      <a class="brand" href="/"><img src="/favicon.svg" alt=""> Books <small>인터랙티브 교과서 시리즈</small></a>
+      <a class="brand" href="/"><img src="/favicon.svg" alt=""> <span>Books</span> <small>인터랙티브 교과서 시리즈</small></a>
       <form class="header-search" action="/library/" method="get" role="search" aria-label="전체 책 검색">
-        <input type="search" name="q" role="combobox" aria-label="책 이름이나 주제 검색" aria-autocomplete="list" aria-expanded="false" aria-controls="header-search-suggestions" placeholder="책 이름이나 주제로 검색" autocomplete="off">
+        <input type="search" name="q" role="combobox" aria-label="책, 장, 용어 검색" aria-autocomplete="list" aria-expanded="false" aria-controls="header-search-suggestions" placeholder="책·장·용어 검색" autocomplete="off">
         <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
         <ul class="header-search-suggestions" id="header-search-suggestions" role="listbox" aria-label="관련 검색어" hidden></ul>
       </form>
@@ -89,25 +89,94 @@
     });
   };
 
+  /* ---------- 장·용어 검색 ---------- */
+  /* 띄어쓰기, 붙임표, 가운뎃점, 발음 부호가 달라도 같은 말로 찾는다(문턱전압 = 문턱 전압). */
+  EB.fold = (value) => String(value ?? "").normalize("NFKD").replace(/\p{M}/gu, "").normalize("NFC")
+    .toLowerCase().replace(/[^\p{L}\p{N}+#]/gu, "");
+  /* 한글을 조합하는 중에 끝에 남는 낱자(문ㅌ)는 검색어로 보지 않는다. */
+  EB.parseQuery = (value) => {
+    const words = value.replace(/[ㄱ-ㅣ]+$/, "").split(/\s+/).map(EB.fold).filter(Boolean);
+    return { words, whole: words.join("") };
+  };
+  /* 0 똑같은 말, 1 앞이 같은 말, 2 들어 있는 말. key는 |말|말| 꼴이다. */
+  const matchRank = (key, whole) => (key.includes(`|${whole}|`) ? 0 : key.includes(`|${whole}`) ? 1 : key.includes(whole) ? 2 : -1);
+
+  let searchIndex = null;
+  EB.loadSearchIndex = () => {
+    searchIndex ||= fetch("/data/search.json", { cache: "no-cache" }).then((res) => {
+      if (!res.ok) throw new Error(`Search index request failed: ${res.status}`);
+      return res.json();
+    }).then(({ books }) => EB.data.books.flatMap((book) => (books[book.id] || []).flatMap(([page, number, title, terms]) => {
+      const place = {
+        book, page, title,
+        label: /^\d/.test(number) ? `${number}장` : number ? `부록 ${number}` : "",
+        key: [EB.coverTitle(book), book.title, title].map(EB.fold).join("|"),
+      };
+      const entry = (name, english = "", abbreviation = "", heading = false) =>
+        ({ place, name, english, heading, id: EB.fold(name), key: `|${[name, english, abbreviation].map(EB.fold).join("|")}|` });
+      return [entry(title, "", "", true), ...terms.split("|").filter(Boolean).map((term) => entry(...term.split("~")))];
+    })));
+    searchIndex.catch(() => { searchIndex = null; });
+    return searchIndex;
+  };
+  /* 여러 책에 나오는 같은 용어를 한 묶음으로 모아 가까운 말부터 돌려준다. */
+  EB.findTerms = (index, value, accepts = () => true) => {
+    const { words, whole } = EB.parseQuery(value);
+    if (!whole) return [];
+    // 두 글자 이하 영문은 다른 낱말 속에 우연히 들어 있는 일이 많아 앞부분만 본다.
+    const inside = whole.length > 2 || /[가-힣]/.test(whole);
+    const groups = new Map();
+    index.forEach((entry) => {
+      const { key, place } = entry;
+      let rank = matchRank(key, whole);
+      if (rank === 2 && !inside) rank = -1;
+      // "메모리 문턱 전압"처럼 책이나 장 이름을 함께 적어 좁힐 수 있다.
+      if (rank < 0 && words.length > 1 && words.some((word) => key.includes(word))
+        && words.every((word) => key.includes(word) || place.key.includes(word))) rank = 3;
+      if (rank < 0 || !accepts(place.book)) return;
+      let group = groups.get(entry.id);
+      if (!group) groups.set(entry.id, group = { id: entry.id, name: entry.name, rank, heading: false, english: [], places: new Map() });
+      group.rank = Math.min(group.rank, rank);
+      group.heading ||= entry.heading;
+      if (entry.english) group.english.push(entry.english);
+      const where = `${place.book.id}/${place.page}`;
+      if (!group.places.has(where)) group.places.set(where, entry);
+    });
+    return [...groups.values()].sort((a, b) => a.rank - b.rank || b.places.size - a.places.size
+      || a.name.length - b.name.length || a.name.localeCompare(b.name, "ko"));
+  };
+  /* 책마다 조금씩 다른 영어 표기에서 서로 다른 말만 남긴다. */
+  EB.termEnglish = (group) => group.english.reduce((kept, english) => {
+    const key = EB.fold(english);
+    return key === group.id || kept.some((item) => EB.fold(item).includes(key) || key.includes(EB.fold(item))) ? kept : [...kept, english];
+  }, []).slice(0, 2).join(" · ");
+  /* 용어가 나오는 문장으로 이동한다. 브라우저는 앞 문구부터 찾고, 없으면 장의 첫머리를 연다. */
+  EB.placeUrl = ({ place, name, english, heading }) => {
+    const url = new URL(`chapters/${encodeURIComponent(place.page)}.html`, place.book.url).href;
+    if (heading || !("fragmentDirective" in document)) return url;
+    const phrases = new Set([name, name.split(/\s*[·,(]/)[0], english.split(/\s*[,(;/]/)[0]].filter(Boolean));
+    return `${url}#:~:${[...phrases].map((phrase) => `text=${encodeURIComponent(phrase).replace(/-/g, "%2D")}`).join("&")}`;
+  };
+
   EB.initHeaderSearch = (d) => {
     const form = $(".header-search");
     const input = $("input", form);
     const list = $(".header-search-suggestions", form);
-    const normalize = (value) => value.normalize("NFC").trim().toLowerCase();
-    const terms = new Map();
-    const add = (value, detail, label = value) => {
-      if (!value) return;
-      const key = normalize(value);
-      if (!terms.has(key)) terms.set(key, { value, label, detail, text: normalize(`${value} ${label}`) });
+    const subjects = new Map();
+    const add = (value, detail, label = value, alias = "") => {
+      const id = EB.fold(value);
+      if (id && !subjects.has(id)) subjects.set(id, { id, value, label, detail, key: `|${[value, label, alias].map(EB.fold).join("|")}|` });
     };
     d.fields.filter((field) => field.books.length).forEach((field) => {
       add(field.name, "분야");
       (field.stages || []).forEach((stage) => add(stage.name, "분류"));
     });
     d.books.forEach((book) => {
-      add(book.title, book.title, book.subtitle || book.title);
+      add(book.title, book.title, book.subtitle || book.title, EB.coverTitle(book));
       (book.topics || []).forEach((topic) => add(topic, "주제"));
     });
+    let index = null;
+    let loading = false;
     let matches = [];
     let selected = -1;
     let composing = false;
@@ -117,28 +186,59 @@
       input.setAttribute("aria-expanded", "false");
       input.removeAttribute("aria-activedescendant");
     };
+    // 한 곳에만 나오는 용어는 그 장을 바로 열고, 여러 책에 나오면 검색 결과에서 고르게 한다.
+    const termOption = (group) => {
+      const [entry] = group.places.values();
+      const single = group.places.size === 1;
+      return {
+        rank: group.rank, order: 1, value: group.name, label: group.name, english: EB.termEnglish(group),
+        detail: single ? `${EB.coverTitle(entry.place.book)} ${entry.place.label} ↗` : `장 ${group.places.size}곳`,
+        url: single ? EB.placeUrl(entry) : "",
+      };
+    };
     const render = () => {
-      const query = normalize(input.value);
-      if (!query) { close(); return; }
-      const rank = (term) => normalize(term.value) === query ? 0
-        : normalize(term.value).startsWith(query) || normalize(term.label).startsWith(query) ? 1 : 2;
-      matches = [...terms.values()].filter((term) => term.text.includes(query))
-        .sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+      const { whole } = EB.parseQuery(input.value);
+      if (!whole) { matches = []; close(); return; }
+      const terms = index ? EB.findTerms(index, input.value).slice(0, 8) : [];
+      const listed = new Set(terms.map((group) => group.id));
+      const found = [...subjects.values()]
+        .filter((subject) => subject.key.includes(whole) && !(subject.detail === "주제" && listed.has(subject.id)))
+        .map((subject) => ({ ...subject, rank: matchRank(subject.key, whole), order: subject.detail === "주제" ? 2 : 0 }));
+      // 가까운 말부터, 같은 정도면 책·분야, 용어, 책의 주제 순서로 보여 준다.
+      const next = [...found, ...terms.map(termOption)].sort((a, b) => a.rank - b.rank || a.order - b.order).slice(0, 8);
+      // 글자를 조합하는 짧은 동안에는 앞의 제안을 그대로 둔다.
+      if (!next.length && composing && matches.length) return;
+      matches = next;
       selected = -1;
       input.removeAttribute("aria-activedescendant");
-      list.innerHTML = matches.length ? matches.map((term, index) => `<li id="header-search-option-${index}" role="option" aria-selected="false" data-index="${index}"><span>${esc(term.label)}</span><small>${esc(term.detail)}</small></li>`).join("")
-        : '<li class="header-search-empty" role="presentation">관련 검색어가 없습니다.</li>';
+      list.innerHTML = matches.length ? matches.map((match, at) => `<li id="header-search-option-${at}" role="option" aria-selected="false" data-index="${at}"><span>${esc(match.label)}${match.english ? ` <i>${esc(match.english)}</i>` : ""}</span><small>${esc(match.detail)}</small></li>`).join("")
+        : `<li class="header-search-empty" role="presentation">${loading ? "찾는 중입니다." : "관련 검색어가 없습니다."}</li>`;
       list.hidden = false;
       input.setAttribute("aria-expanded", "true");
     };
-    const choose = (index) => {
-      input.value = matches[index].value;
+    // 용어 색인은 크므로 검색창을 쓸 때 한 번만 받는다.
+    const prepare = () => {
+      if (index || loading) return;
+      loading = true;
+      EB.loadSearchIndex().then((loaded) => { index = loaded; }, console.error).then(() => {
+        loading = false;
+        if (document.activeElement === input) render();
+      });
+    };
+    const choose = (at) => {
+      const match = matches[at];
+      if (match.url) {
+        close();
+        window.open(match.url, "_blank", "noopener");
+        return;
+      }
+      input.value = match.value;
       input.dispatchEvent(new Event("input", { bubbles: true }));
       close();
       form.requestSubmit();
     };
-    input.addEventListener("input", render);
-    input.addEventListener("focus", render);
+    input.addEventListener("input", () => { prepare(); render(); });
+    input.addEventListener("focus", () => { prepare(); render(); });
     input.addEventListener("compositionstart", () => { composing = true; });
     input.addEventListener("compositionend", () => { composing = false; render(); });
     input.addEventListener("keydown", (event) => {
@@ -153,7 +253,7 @@
         if (!matches.length || list.hidden) return;
         selected = selected < 0 ? (event.key === "ArrowDown" ? 0 : matches.length - 1)
           : (selected + (event.key === "ArrowDown" ? 1 : -1) + matches.length) % matches.length;
-        $$("[role=option]", list).forEach((option, index) => option.setAttribute("aria-selected", String(index === selected)));
+        $$("[role=option]", list).forEach((option, at) => option.setAttribute("aria-selected", String(at === selected)));
         const option = list.children[selected];
         input.setAttribute("aria-activedescendant", option.id);
         option.scrollIntoView({ block: "nearest" });
@@ -177,7 +277,7 @@
     document.addEventListener("click", (event) => {
       if (!form.contains(event.target)) close();
     });
-    if (document.activeElement === input) render();
+    if (document.activeElement === input) { prepare(); render(); }
   };
 
   EB.footer = () => {

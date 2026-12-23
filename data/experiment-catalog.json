@@ -8,7 +8,7 @@
   {
     "id": "devicebook/bjt/sim-gain",
     "bookId": "devicebook",
-    "title": "γ, α T , β 설계하기",
+    "title": "γ, αT, β 설계하기",
     "link": "chapters/bjt.html#sim-gain"
   },
   {
@@ -20,7 +20,7 @@
   {
     "id": "devicebook/bjt/sim-gummel",
     "bookId": "devicebook",
-    "title": "거멜 플롯과 β–I C 곡선",
+    "title": "거멜 플롯과 β–IC 곡선",
     "link": "chapters/bjt.html#sim-gummel"
   },
   {
@@ -38,7 +38,7 @@
   {
     "id": "devicebook/bjt/sim-ft",
     "bookId": "devicebook",
-    "title": "f T –I C 종 모양 곡선",
+    "title": "fT–IC 종 모양 곡선",
     "link": "chapters/bjt.html#sim-ft"
   },
   {
@@ -50,7 +50,7 @@
   {
     "id": "devicebook/carriers/sim-ni",
     "bookId": "devicebook",
-    "title": "진성 캐리어 농도 n i (T): 다섯 재료의 아레니우스 그림",
+    "title": "진성 캐리어 농도 ni(T): 다섯 재료의 아레니우스 그림",
     "link": "chapters/carriers.html#sim-ni"
   },
   {
@@ -74,7 +74,7 @@
   {
     "id": "devicebook/carriers/sim-fz",
     "bookId": "devicebook",
-    "title": "n(T)와 E F (T): 불완전 이온화를 포함한 전하 중성 풀이",
+    "title": "n(T)와 EF(T): 불완전 이온화를 포함한 전하 중성 풀이",
     "link": "chapters/carriers.html#sim-fz"
   },
   {
@@ -158,7 +158,7 @@
   {
     "id": "devicebook/diode/sim-fit",
     "bookId": "devicebook",
-    "title": "측정 I–V에서 이상 계수 n과 I 0 뽑기",
+    "title": "측정 I–V에서 이상 계수 n과 I₀ 뽑기",
     "link": "chapters/diode.html#sim-fit"
   },
   {
@@ -350,7 +350,7 @@
   {
     "id": "devicebook/mos/sim-psi",
     "bookId": "devicebook",
-    "title": "문턱을 넘은 뒤 ψ s 는 얼마나 더 올라갈까?",
+    "title": "문턱을 넘은 뒤 ψs는 얼마나 더 올라갈까?",
     "link": "chapters/mos.html#sim-psi"
   },
   {
@@ -368,7 +368,7 @@
   {
     "id": "devicebook/mos/sim-ext",
     "bookId": "devicebook",
-    "title": "측정된 고주파 C–V에서 t ox , N A , V fb 맞히기",
+    "title": "측정된 고주파 C–V에서 tox, NA, Vfb 맞히기",
     "link": "chapters/mos.html#sim-ext"
   },
   {
@@ -416,13 +416,13 @@
   {
     "id": "devicebook/mosfet/sim-ex",
     "bookId": "devicebook",
-    "title": "V th 와 SS를 추출하라",
+    "title": "Vth와 SS를 추출하라",
     "link": "chapters/mosfet.html#sim-ex"
   },
   {
     "id": "devicebook/mosfet/sim-inv",
     "bookId": "devicebook",
-    "title": "V M = V DD /2 인버터 설계",
+    "title": "VM = VDD/2 인버터 설계",
     "link": "chapters/mosfet.html#sim-inv"
   },
   {
@@ -464,7 +464,7 @@
   {
     "id": "devicebook/ms/sim-tlm",
     "bookId": "devicebook",
-    "title": "TLM 측정점에 직선을 맞춰 R sh 와 R c 뽑기",
+    "title": "TLM 측정점에 직선을 맞춰 Rsh와 Rc 뽑기",
     "link": "chapters/ms.html#sim-tlm"
   },
   {
@@ -548,7 +548,7 @@
   {
     "id": "devicebook/pn/sim-chal",
     "bookId": "devicebook",
-    "title": "미지의 접합: 1/C² 직선 맞춤으로 N D 와 V bi 찾기",
+    "title": "미지의 접합: 1/C² 직선 맞춤으로 ND와 Vbi 찾기",
     "link": "chapters/pn.html#sim-chal"
   },
   {
@@ -560,7 +560,7 @@
   {
     "id": "devicebook/power/sim-pt",
     "bookId": "devicebook",
-    "title": "드리프트층 설계기: 도핑과 두께로 BV와 R drift 맞추기",
+    "title": "드리프트층 설계기: 도핑과 두께로 BV와 Rdrift 맞추기",
     "link": "chapters/power.html#sim-pt"
   },
   {
@@ -662,13 +662,13 @@
   {
     "id": "devicebook/reliability/sim-gb",
     "bookId": "devicebook",
-    "title": "노화로 이동하고 퍼지는 V th 분포와 전압 가드밴드",
+    "title": "노화로 이동하고 퍼지는 Vth 분포와 전압 가드밴드",
     "link": "chapters/reliability.html#sim-gb"
   },
   {
     "id": "devicebook/reliability/sim-ch",
     "bookId": "devicebook",
-    "title": "V DD 와 온도 가드밴드를 골라 10년 수명과 속도를 동시에",
+    "title": "VDD와 온도 가드밴드를 골라 10년 수명과 속도를 동시에",
     "link": "chapters/reliability.html#sim-ch"
   },
   {
@@ -686,25 +686,25 @@
   {
     "id": "devicebook/rf/sim-tp",
     "bookId": "devicebook",
-    "title": "2단자쌍 계산기: h 21 , U, 스미스 차트",
+    "title": "2단자쌍 계산기: h₂₁, U, 스미스 차트",
     "link": "chapters/rf.html#sim-tp"
   },
   {
     "id": "devicebook/rf/sim-pr",
     "bookId": "devicebook",
-    "title": "채널 길이를 절반으로 줄이면 f T 는?",
+    "title": "채널 길이를 절반으로 줄이면 fT는?",
     "link": "chapters/rf.html#sim-pr"
   },
   {
     "id": "devicebook/rf/sim-bias",
     "bookId": "devicebook",
-    "title": "f T ·f max 의 전류 밀도 의존성",
+    "title": "fT·fmax의 전류 밀도 의존성",
     "link": "chapters/rf.html#sim-bias"
   },
   {
     "id": "devicebook/rf/sim-fg",
     "bookId": "devicebook",
-    "title": "핑거를 몇 개로 나눌까: R g 와 f max",
+    "title": "핑거를 몇 개로 나눌까: Rg와 fmax",
     "link": "chapters/rf.html#sim-fg"
   },
   {
@@ -722,13 +722,13 @@
   {
     "id": "devicebook/rf/sim-map",
     "bookId": "devicebook",
-    "title": "f T –항복 전압 지도와 존슨 한계",
+    "title": "fT–항복 전압 지도와 존슨 한계",
     "link": "chapters/rf.html#sim-map"
   },
   {
     "id": "devicebook/rf/sim-ch",
     "bookId": "devicebook",
-    "title": "최소 전류로 f T 와 NF 목표 맞추기",
+    "title": "최소 전류로 fT와 NF 목표 맞추기",
     "link": "chapters/rf.html#sim-ch"
   },
   {
@@ -740,7 +740,7 @@
   {
     "id": "devicebook/scaling/sim-sce",
     "bookId": "devicebook",
-    "title": "장벽 저하와 V th 롤오프: 드레인을 끌어내려 보자",
+    "title": "장벽 저하와 Vth 롤오프: 드레인을 끌어내려 보자",
     "link": "chapters/scaling.html#sim-sce"
   },
   {
@@ -890,7 +890,7 @@
   {
     "id": "digitalbook/gates/sim-complex",
     "bookId": "digitalbook",
-    "title": "복합 게이트 생성기: \\(Y=\\overline{F}\\)의 PDN·PUN",
+    "title": "복합 게이트 생성기: Y=F̄의 PDN·PUN",
     "link": "chapters/gates.html#sim-complex"
   },
   {
@@ -1712,7 +1712,7 @@
   {
     "id": "analogbook/bandgap/sim-ct",
     "bookId": "analogbook",
-    "title": "V BE 는 온도가 오르면 내려간다",
+    "title": "VBE는 온도가 오르면 내려간다",
     "link": "chapters/bandgap.html#sim-ct"
   },
   {
@@ -1790,7 +1790,7 @@
   {
     "id": "analogbook/diffpair/sim-icmr",
     "bookId": "analogbook",
-    "title": "V CM 을 어디까지 움직일 수 있나",
+    "title": "VCM을 어디까지 움직일 수 있나",
     "link": "chapters/diffpair.html#sim-icmr"
   },
   {
@@ -1838,7 +1838,7 @@
   {
     "id": "analogbook/feedback/sim-topo",
     "bookId": "analogbook",
-    "title": "직렬은 키우고 병렬은 줄인다: 엔진으로 잰 R in ·R out",
+    "title": "직렬은 키우고 병렬은 줄인다: 엔진으로 잰 Rin·Rout",
     "link": "chapters/feedback.html#sim-topo"
   },
   {
@@ -1886,7 +1886,7 @@
   {
     "id": "analogbook/frequency/sim-cs",
     "bookId": "analogbook",
-    "title": "R D 를 키우면 이득은 오르고 대역은 줄고, 곱은 그대로",
+    "title": "RD를 키우면 이득은 오르고 대역은 줄고, 곱은 그대로",
     "link": "chapters/frequency.html#sim-cs"
   },
   {
@@ -1916,7 +1916,7 @@
   {
     "id": "analogbook/frequency/sim-ota",
     "bookId": "analogbook",
-    "title": "AB-1 OTA: 보상 없이 두면, 그리고 C c 를 걸면",
+    "title": "AB-1 OTA: 보상 없이 두면, 그리고 Cc를 걸면",
     "link": "chapters/frequency.html#sim-ota"
   },
   {
@@ -1970,7 +1970,7 @@
   {
     "id": "analogbook/lab/sim-c2",
     "bookId": "analogbook",
-    "title": "과제 2: C L 5 pF에서 PM ≥ 60°, GBW ≥ 20 MHz",
+    "title": "과제 2: CL 5 pF에서 PM ≥ 60°, GBW ≥ 20 MHz",
     "link": "chapters/lab.html#sim-c2"
   },
   {
@@ -2000,7 +2000,7 @@
   {
     "id": "analogbook/ldo/sim-size",
     "bookId": "analogbook",
-    "title": "V SD 200 mV에서 10 mA를 내려면 W가 얼마여야 하나",
+    "title": "VSD 200 mV에서 10 mA를 내려면 W가 얼마여야 하나",
     "link": "chapters/ldo.html#sim-size"
   },
   {
@@ -2372,7 +2372,7 @@
   {
     "id": "analogbook/pll/sim-vco",
     "bookId": "analogbook",
-    "title": "VCO 조정 곡선과 K VCO",
+    "title": "VCO 조정 곡선과 KVCO",
     "link": "chapters/pll.html#sim-vco"
   },
   {
@@ -2474,7 +2474,7 @@
   {
     "id": "analogbook/singlestage/sim-gain",
     "bookId": "analogbook",
-    "title": "R D 를 키우면 이득은 어디까지 오르나",
+    "title": "RD를 키우면 이득은 어디까지 오르나",
     "link": "chapters/singlestage.html#sim-gain"
   },
   {
@@ -2492,7 +2492,7 @@
   {
     "id": "analogbook/singlestage/sim-degen",
     "bookId": "analogbook",
-    "title": "R S 하나로 왜곡이 얼마나 줄어드나",
+    "title": "RS 하나로 왜곡이 얼마나 줄어드나",
     "link": "chapters/singlestage.html#sim-degen"
   },
   {
@@ -2594,25 +2594,25 @@
   {
     "id": "analogbook/stability/sim-split",
     "bookId": "analogbook",
-    "title": "C c 를 키우면 두 극점이 갈라진다",
+    "title": "Cc를 키우면 두 극점이 갈라진다",
     "link": "chapters/stability.html#sim-split"
   },
   {
     "id": "analogbook/stability/sim-rhp",
     "bookId": "analogbook",
-    "title": "R z 로 영점을 무한대 너머 좌반면으로 옮긴다",
+    "title": "Rz로 영점을 무한대 너머 좌반면으로 옮긴다",
     "link": "chapters/stability.html#sim-rhp"
   },
   {
     "id": "analogbook/stability/sim-cl",
     "bookId": "analogbook",
-    "title": "C L 을 2 pF에서 20 pF로 늘리면",
+    "title": "CL을 2 pF에서 20 pF로 늘리면",
     "link": "chapters/stability.html#sim-cl"
   },
   {
     "id": "analogbook/stability/sim-lab",
     "bookId": "analogbook",
-    "title": "AB-1 OTA 보상 실험실: C c · R z · C L",
+    "title": "AB-1 OTA 보상 실험실: Cc · Rz · CL",
     "link": "chapters/stability.html#sim-lab"
   },
   {
@@ -3122,7 +3122,7 @@
   {
     "id": "processbook/metrology/sim-spc",
     "bookId": "processbook",
-    "title": "관리도와 C pk",
+    "title": "관리도와 Cpk",
     "link": "chapters/metrology.html#sim-spc"
   },
   {
@@ -4952,7 +4952,7 @@
   {
     "id": "dopingbook/budget/sim-map",
     "bookId": "dopingbook",
-    "title": "어닐 방식별 x j –R s 궤적",
+    "title": "어닐 방식별 xj–Rs 궤적",
     "link": "chapters/budget.html#sim-map"
   },
   {
@@ -5036,7 +5036,7 @@
   {
     "id": "dopingbook/metrology/sim-rs",
     "bookId": "dopingbook",
-    "title": "면저항 계산기: 분포 → R s",
+    "title": "면저항 계산기: 분포 → Rs",
     "link": "chapters/metrology.html#sim-rs"
   },
   {
@@ -5864,7 +5864,7 @@
   {
     "id": "tcadbook/carriers/sim-ni",
     "bookId": "tcadbook",
-    "title": "n i (T) 아레니우스 그림과 밴드갭의 온도 의존",
+    "title": "ni(T) 아레니우스 그림과 밴드갭의 온도 의존",
     "link": "chapters/carriers.html#sim-ni"
   },
   {
@@ -5888,7 +5888,7 @@
   {
     "id": "tcadbook/carriers/sim-bgn",
     "bookId": "tcadbook",
-    "title": "도핑에 따른 ΔE g 와 n i,eff",
+    "title": "도핑에 따른 ΔEg와 ni,eff",
     "link": "chapters/carriers.html#sim-bgn"
   },
   {
@@ -6080,7 +6080,7 @@
   {
     "id": "tcadbook/highfield/sim-bell",
     "bookId": "tcadbook",
-    "title": "I sub -V g : 봉우리가 생기려면",
+    "title": "Isub-Vg: 봉우리가 생기려면",
     "link": "chapters/highfield.html#sim-bell"
   },
   {
@@ -6314,7 +6314,7 @@
   {
     "id": "tcadbook/moscap/sim-qs",
     "bookId": "tcadbook",
-    "title": "Q s (ψ s ): 해석식과 수치해",
+    "title": "Qs(ψs): 해석식과 수치해",
     "link": "chapters/moscap.html#sim-qs"
   },
   {
@@ -6332,7 +6332,7 @@
   {
     "id": "tcadbook/moscap/sim-dit",
     "bookId": "tcadbook",
-    "title": "D it 가 만드는 늘어짐(Stretch-out)",
+    "title": "Dit가 만드는 늘어짐(Stretch-out)",
     "link": "chapters/moscap.html#sim-dit"
   },
   {
@@ -6386,13 +6386,13 @@
   {
     "id": "tcadbook/mosfet/sim-vt",
     "bookId": "tcadbook",
-    "title": "V t 추출: 정전류 대 최대 g m",
+    "title": "Vt 추출: 정전류 대 최대 gm",
     "link": "chapters/mosfet.html#sim-vt"
   },
   {
     "id": "tcadbook/mosfet/sim-ss",
     "bookId": "tcadbook",
-    "title": "SS 대 C dep /C ox : 장채널 이론과 2D 해",
+    "title": "SS 대 Cdep/Cox: 장채널 이론과 2D 해",
     "link": "chapters/mosfet.html#sim-ss"
   },
   {
@@ -6410,7 +6410,7 @@
   {
     "id": "tcadbook/mosfet/sim-roll",
     "bookId": "tcadbook",
-    "title": "V t 롤오프와 할로",
+    "title": "Vt 롤오프와 할로",
     "link": "chapters/mosfet.html#sim-roll"
   },
   {
@@ -7790,7 +7790,7 @@
   {
     "id": "memorybook/device/sim-idvg",
     "bookId": "memorybook",
-    "title": "MOSFET I D –V G 곡선과 I on /I off",
+    "title": "MOSFET ID–VG 곡선과 Ion/Ioff",
     "link": "chapters/device.html#sim-idvg"
   },
   {
@@ -8906,7 +8906,7 @@
   {
     "id": "opticsbook/rcwa/sim-fdtd2d",
     "bookId": "opticsbook",
-    "title": "2D FDTD (TM z ): 마이크로렌즈 + 컬러 필터 + DTI 픽셀",
+    "title": "2D FDTD (TMz): 마이크로렌즈 + 컬러 필터 + DTI 픽셀",
     "link": "chapters/rcwa.html#sim-fdtd2d"
   },
   {
@@ -9126,6 +9126,12 @@
     "link": "chapters/advanced.html#sim-itf"
   },
   {
+    "id": "sensorbook/advanced/sim-dep",
+    "bookId": "sensorbook",
+    "title": "깊이 오차 대 거리: 네 가지 방식",
+    "link": "chapters/advanced.html#sim-dep"
+  },
+  {
     "id": "sensorbook/advanced/sim-qis",
     "bookId": "sensorbook",
     "title": "QIS 비트 평면: 합산, 최대우도 복원, 동적 범위",
@@ -9172,6 +9178,12 @@
     "bookId": "sensorbook",
     "title": "접합 온도와 야간 화질",
     "link": "chapters/automotive.html#sim-tp"
+  },
+  {
+    "id": "sensorbook/automotive/sim-rg",
+    "bookId": "sensorbook",
+    "title": "화각 · 해상도 · 속도로 보는 검출 거리",
+    "link": "chapters/automotive.html#sim-rg"
   },
   {
     "id": "sensorbook/automotive/sim-fs",
@@ -9280,6 +9292,12 @@
     "bookId": "sensorbook",
     "title": "필터 폭 스윕 — 최소자승 CCM, 노이즈 이득, 색 SNR 파레토",
     "link": "chapters/color.html#sim-ccmn"
+  },
+  {
+    "id": "sensorbook/color/sim-wb",
+    "bookId": "sensorbook",
+    "title": "조명 색온도와 WB · CCM — 24색 차트의 ΔE00",
+    "link": "chapters/color.html#sim-wb"
   },
   {
     "id": "sensorbook/color/sim-gamut",
@@ -9662,7 +9680,7 @@
   {
     "id": "sensorbook/light/sim-cct",
     "bookId": "sensorbook",
-    "title": "색도 도표에서 CCT·D uv 찾기와 센서의 메타메리즘",
+    "title": "색도 도표에서 CCT·Duv 찾기와 센서의 메타메리즘",
     "link": "chapters/light.html#sim-cct"
   },
   {
@@ -10064,7 +10082,7 @@
   {
     "id": "sensorbook/readout/sim-adc",
     "bookId": "sensorbook",
-    "title": "싱글 슬로프 ADC — 램프 · 비교기 · 카운터",
+    "title": "싱글 슬로프 ADC — 램프 · 비교기 · 업/다운 카운터",
     "link": "chapters/readout.html#sim-adc"
   },
   {
@@ -10078,6 +10096,12 @@
     "bookId": "sensorbook",
     "title": "컬럼 라인 정착 — 슬루잉 · 선형 정착 · 라인 시간",
     "link": "chapters/readout.html#sim-settle"
+  },
+  {
+    "id": "sensorbook/readout/sim-rowcol",
+    "bookId": "sensorbook",
+    "title": "다크 프레임의 줄무늬 — 행 노이즈 · 컬럼 FPN · OB 보정",
+    "link": "chapters/readout.html#sim-rowcol"
   },
   {
     "id": "sensorbook/readout/sim-fps",
@@ -10232,7 +10256,7 @@
   {
     "id": "displaybook/addressing/sim-sr",
     "bookId": "displaybook",
-    "title": "GOA 시프트 레지스터 스텝퍼 — 펄스 전달과 V th 열화",
+    "title": "GOA 시프트 레지스터 스텝퍼 — 펄스 전달과 Vth 열화",
     "link": "chapters/addressing.html#sim-sr"
   },
   {
@@ -10430,7 +10454,7 @@
   {
     "id": "displaybook/fabrication/sim-fmm",
     "bookId": "displaybook",
-    "title": "FMM 쉐도우 · 정렬 오차와 색 혼합",
+    "title": "FMM 섀도 · 정렬 오차와 색 혼합",
     "link": "chapters/fabrication.html#sim-fmm"
   },
   {
@@ -11126,13 +11150,13 @@
   {
     "id": "displaybook/tft/sim-rl",
     "bookId": "displaybook",
-    "title": "바이어스 스트레스 V th 이동 시뮬레이터",
+    "title": "바이어스 스트레스 Vth 이동 시뮬레이터",
     "link": "chapters/tft.html#sim-rl"
   },
   {
     "id": "displaybook/tft/sim-un",
     "bookId": "displaybook",
-    "title": "V th 산포 → 휘도 무라 지도",
+    "title": "Vth 산포 → 휘도 무라 지도",
     "link": "chapters/tft.html#sim-un"
   },
   {
@@ -11324,19 +11348,19 @@
   {
     "id": "powerbook/breakdown/sim-bvn",
     "bookId": "powerbook",
-    "title": "BV, W pp , E c 대 도핑: 수치 적분 vs 닫힌 식",
+    "title": "BV, Wpp, Ec 대 도핑: 수치 적분 vs 닫힌 식",
     "link": "chapters/breakdown.html#sim-bvn"
   },
   {
     "id": "powerbook/breakdown/sim-pt",
     "bookId": "powerbook",
-    "title": "드리프트층 최적화기: 목표 BV에서 W와 N D 고르기",
+    "title": "드리프트층 최적화기: 목표 BV에서 W와 ND 고르기",
     "link": "chapters/breakdown.html#sim-pt"
   },
   {
     "id": "powerbook/breakdown/sim-limit",
     "bookId": "powerbook",
-    "title": "R on,sp 대 BV: 단극 한계선 그리기",
+    "title": "Ron,sp 대 BV: 단극 한계선 그리기",
     "link": "chapters/breakdown.html#sim-limit"
   },
   {
@@ -11390,7 +11414,7 @@
   {
     "id": "powerbook/converters/sim-tp",
     "bookId": "powerbook",
-    "title": "토템폴 PFC 손실: 빠른 레그 소자 선택과 Q rr",
+    "title": "토템폴 PFC 손실: 빠른 레그 소자 선택과 Qrr",
     "link": "chapters/converters.html#sim-tp"
   },
   {
@@ -11402,7 +11426,7 @@
   {
     "id": "powerbook/diodes/sim-dvf",
     "bookId": "powerbook",
-    "title": "V F 분해: 수명 · 두께 · 온도",
+    "title": "VF 분해: 수명 · 두께 · 온도",
     "link": "chapters/diodes.html#sim-dvf"
   },
   {
@@ -11414,7 +11438,7 @@
   {
     "id": "powerbook/diodes/sim-life",
     "bookId": "powerbook",
-    "title": "수명 제어 트레이드오프: V F ↔ Q rr ↔ 누설",
+    "title": "수명 제어 트레이드오프: VF ↔ Qrr ↔ 누설",
     "link": "chapters/diodes.html#sim-life"
   },
   {
@@ -11492,19 +11516,19 @@
   {
     "id": "powerbook/gatedrive/sim-gl",
     "bookId": "powerbook",
-    "title": "게이트 루프 RLC: V GS 오버슈트와 링잉",
+    "title": "게이트 루프 RLC: VGS 오버슈트와 링잉",
     "link": "chapters/gatedrive.html#sim-gl"
   },
   {
     "id": "powerbook/gatedrive/sim-rv",
     "bookId": "powerbook",
-    "title": "구동 전압 → R DS(on) ·전도 손실·산화막 전계",
+    "title": "구동 전압 → RDS(on)·전도 손실·산화막 전계",
     "link": "chapters/gatedrive.html#sim-rv"
   },
   {
     "id": "powerbook/gatedrive/sim-gp",
     "bookId": "powerbook",
-    "title": "게이트 전력 예산: Q G ·ΔV·f와 바이어스 전원",
+    "title": "게이트 전력 예산: QG·ΔV·f와 바이어스 전원",
     "link": "chapters/gatedrive.html#sim-gp"
   },
   {
@@ -11534,7 +11558,7 @@
   {
     "id": "powerbook/gatedrive/sim-ag",
     "bookId": "powerbook",
-    "title": "턴오프 게이트 구동: 고정 R G vs 3단 능동 구동",
+    "title": "턴오프 게이트 구동: 고정 RG vs 3단 능동 구동",
     "link": "chapters/gatedrive.html#sim-ag"
   },
   {
@@ -11714,7 +11738,7 @@
   {
     "id": "powerbook/mosfet/sim-cv",
     "bookId": "powerbook",
-    "title": "C–V 곡선과 \\(Q_{oss}\\)·\\(E_{oss}\\) 적분: 슈퍼정션 vs 평면",
+    "title": "C–V 곡선과 Qoss·Eoss 적분: 슈퍼정션 vs 평면",
     "link": "chapters/mosfet.html#sim-cv"
   },
   {
@@ -11744,7 +11768,7 @@
   {
     "id": "powerbook/mosfet/sim-uis",
     "bookId": "powerbook",
-    "title": "UIS 애벌런치: \\(E_{AS}\\)와 접합 온도",
+    "title": "UIS 애벌런치: EAS와 접합 온도",
     "link": "chapters/mosfet.html#sim-uis"
   },
   {
@@ -11858,19 +11882,19 @@
   {
     "id": "powerbook/reliability/sim-pc",
     "bookId": "powerbook",
-    "title": "파워 사이클링 시험: T j 파형과 와이어 들뜸에 따른 온 전압 상승",
+    "title": "파워 사이클링 시험: Tj 파형과 와이어 들뜸에 따른 온 전압 상승",
     "link": "chapters/reliability.html#sim-pc"
   },
   {
     "id": "powerbook/reliability/sim-life",
     "bookId": "powerbook",
-    "title": "수명 곡선 N f (ΔT j ): LESIT 대 CIPS08",
+    "title": "수명 곡선 Nf(ΔTj): LESIT 대 CIPS08",
     "link": "chapters/reliability.html#sim-life"
   },
   {
     "id": "powerbook/reliability/sim-mp",
     "bookId": "powerbook",
-    "title": "주행 T j 이력의 레인플로 계수와 마이너 수명",
+    "title": "주행 Tj 이력의 레인플로 계수와 마이너 수명",
     "link": "chapters/reliability.html#sim-mp"
   },
   {
@@ -11912,7 +11936,7 @@
   {
     "id": "powerbook/sic/sim-ron",
     "bookId": "powerbook",
-    "title": "1200 V SiC 온저항 분해: 온도 × \\(D_{it}\\) × 게이트 전압",
+    "title": "1200 V SiC 온저항 분해: 온도 × Dit × 게이트 전압",
     "link": "chapters/sic.html#sim-ron"
   },
   {
@@ -11936,7 +11960,7 @@
   {
     "id": "powerbook/sic/sim-bd",
     "bookId": "powerbook",
-    "title": "바디 다이오드 \\(V_F\\)와 적층 결함 확장",
+    "title": "바디 다이오드 VF와 적층 결함 확장",
     "link": "chapters/sic.html#sim-bd"
   },
   {
@@ -11954,7 +11978,7 @@
   {
     "id": "powerbook/sic/sim-pw",
     "bookId": "powerbook",
-    "title": "전기-열 동작점: 손실 곡선과 \\(y = T\\)의 교점",
+    "title": "전기-열 동작점: 손실 곡선과 y = T의 교점",
     "link": "chapters/sic.html#sim-pw"
   },
   {
@@ -11984,31 +12008,31 @@
   {
     "id": "powerbook/switching/sim-rg",
     "bookId": "powerbook",
-    "title": "R G 스윕: 스위칭 손실 ↔ 오버슈트",
+    "title": "RG 스윕: 스위칭 손실 ↔ 오버슈트",
     "link": "chapters/switching.html#sim-rg"
   },
   {
     "id": "powerbook/switching/sim-coss",
     "bookId": "powerbook",
-    "title": "C oss 곡선 적분: Q oss , E oss 와 하드 스위칭 용량 손실",
+    "title": "Coss 곡선 적분: Qoss, Eoss와 하드 스위칭 용량 손실",
     "link": "chapters/switching.html#sim-coss"
   },
   {
     "id": "powerbook/switching/sim-psw",
     "bookId": "powerbook",
-    "title": "손실 대 칩 면적·주파수: R on ·Q 성능 지수의 의미",
+    "title": "손실 대 칩 면적·주파수: Ron·Q 성능 지수의 의미",
     "link": "chapters/switching.html#sim-psw"
   },
   {
     "id": "powerbook/switching/sim-zvs",
     "bookId": "powerbook",
-    "title": "데드 타임 ZVS 전이: 전류·데드 타임·Q oss",
+    "title": "데드 타임 ZVS 전이: 전류·데드 타임·Qoss",
     "link": "chapters/switching.html#sim-zvs"
   },
   {
     "id": "powerbook/switching/sim-skew",
     "bookId": "powerbook",
-    "title": "프로브 지연·대역폭이 만드는 E on 오차",
+    "title": "프로브 지연·대역폭이 만드는 Eon 오차",
     "link": "chapters/switching.html#sim-skew"
   },
   {
@@ -12062,19 +12086,19 @@
   {
     "id": "powerbook/thermal/sim-foster",
     "bookId": "powerbook",
-    "title": "카우어 사다리 → Z th (t) → 포스터 맞춤",
+    "title": "카우어 사다리 → Zth(t) → 포스터 맞춤",
     "link": "chapters/thermal.html#sim-foster"
   },
   {
     "id": "powerbook/thermal/sim-pulse",
     "bookId": "powerbook",
-    "title": "펄스 전력 → T j (t): 포스터 중첩과 Z th (t p , D)",
+    "title": "펄스 전력 → Tj(t): 포스터 중첩과 Zth(tp, D)",
     "link": "chapters/thermal.html#sim-pulse"
   },
   {
     "id": "powerbook/thermal/sim-ripple",
     "bookId": "powerbook",
-    "title": "기본파 주기의 T j 리플: 출력 주파수와 정지 토크",
+    "title": "기본파 주기의 Tj 리플: 출력 주파수와 정지 토크",
     "link": "chapters/thermal.html#sim-ripple"
   },
   {
@@ -12092,7 +12116,7 @@
   {
     "id": "powerbook/thermal/sim-tsep",
     "bookId": "powerbook",
-    "title": "TSEP 보정과 냉각 곡선: V SD 로 T j 재기",
+    "title": "TSEP 보정과 냉각 곡선: VSD로 Tj 재기",
     "link": "chapters/thermal.html#sim-tsep"
   },
   {
@@ -12326,7 +12350,7 @@
   {
     "id": "ledbook/droop/sim-well",
     "bookId": "ledbook",
-    "title": "두꺼운 우물·여러 우물: d eff 와 350 mA의 IQE",
+    "title": "두꺼운 우물·여러 우물: deff와 350 mA의 IQE",
     "link": "chapters/droop.html#sim-well"
   },
   {
@@ -12344,7 +12368,7 @@
   {
     "id": "ledbook/droop/sim-vf",
     "bookId": "ledbook",
-    "title": "V F 방법과 펄스 측정 파형",
+    "title": "VF 방법과 펄스 측정 파형",
     "link": "chapters/droop.html#sim-vf"
   },
   {
@@ -12494,7 +12518,7 @@
   {
     "id": "ledbook/junction/sim-fit",
     "bookId": "ledbook",
-    "title": "LX-1 I–V 맞춤: n, I s , R s 뽑기",
+    "title": "LX-1 I–V 맞춤: n, Is, Rs 뽑기",
     "link": "chapters/junction.html#sim-fit"
   },
   {
@@ -12518,13 +12542,13 @@
   {
     "id": "ledbook/junction/sim-veff",
     "bookId": "ledbook",
-    "title": "전압 효율과 열 펌핑: η V > 1인 영역",
+    "title": "전압 효율과 열 펌핑: ηV > 1인 영역",
     "link": "chapters/junction.html#sim-veff"
   },
   {
     "id": "ledbook/junction/sim-tj",
     "bookId": "ledbook",
-    "title": "V F 온도계: 자기 가열과 측정 지연",
+    "title": "VF 온도계: 자기 가열과 측정 지연",
     "link": "chapters/junction.html#sim-tj"
   },
   {
@@ -12812,7 +12836,7 @@
   {
     "id": "ledbook/quantum/sim-align",
     "bookId": "ledbook",
-    "title": "띠 정렬 계산기: 조성 → ΔE c , ΔE v , 탈출 인자",
+    "title": "띠 정렬 계산기: 조성 → ΔEc, ΔEv, 탈출 인자",
     "link": "chapters/quantum.html#sim-align"
   },
   {
@@ -12914,7 +12938,7 @@
   {
     "id": "ledbook/reliability/sim-lm",
     "bookId": "ledbook",
-    "title": "광속 유지 곡선: L p 와 B y",
+    "title": "광속 유지 곡선: Lp와 By",
     "link": "chapters/reliability.html#sim-lm"
   },
   {
@@ -12926,7 +12950,7 @@
   {
     "id": "ledbook/reliability/sim-arr",
     "bookId": "ledbook",
-    "title": "아레니우스 그림: E a 추출과 온도 보간",
+    "title": "아레니우스 그림: Ea 추출과 온도 보간",
     "link": "chapters/reliability.html#sim-arr"
   },
   {
@@ -14654,7 +14678,7 @@
   {
     "id": "gpubook/power/sim-pw",
     "bookId": "gpubook",
-    "title": "동적·누설 전력 계산기: GX-1 760 W 재현과 C eff 역산",
+    "title": "동적·누설 전력 계산기: GX-1 760 W 재현과 Ceff 역산",
     "link": "chapters/power.html#sim-pw"
   },
   {
@@ -22118,7 +22142,7 @@
   {
     "id": "shipbook/resistance/sim-hump",
     "bookId": "shipbook",
-    "title": "선수파·선미파 간섭과 C W –Fn 곡선",
+    "title": "선수파·선미파 간섭과 CW–Fn 곡선",
     "link": "chapters/resistance.html#sim-hump"
   },
   {
@@ -22472,7 +22496,7 @@
   {
     "id": "shipbook/waves/sim-group",
     "bookId": "shipbook",
-    "title": "두 파의 합성: 마루는 c로, 무리는 c g 로",
+    "title": "두 파의 합성: 마루는 c로, 무리는 cg로",
     "link": "chapters/waves.html#sim-group"
   },
   {
@@ -23708,7 +23732,7 @@
   {
     "id": "colorbook/hdr/sim-calc",
     "bookId": "colorbook",
-    "title": "PQ · HLG · SDR 신호 계산기와 ICtCp / ΔE ITP",
+    "title": "PQ · HLG · SDR 신호 계산기와 ICtCp / ΔEITP",
     "link": "chapters/hdr.html#sim-calc"
   },
   {
@@ -38498,7 +38522,7 @@
   {
     "id": "general-chemistry/aqueous-equilibria/sim-ksp",
     "bookId": "general-chemistry",
-    "title": "K sp 침전 탐색기",
+    "title": "Ksp 침전 탐색기",
     "link": "chapters/aqueous-equilibria.html#sim-ksp"
   },
   {
@@ -39002,7 +39026,7 @@
   {
     "id": "general-chemistry/thermochemistry/sim-pv",
     "bookId": "general-chemistry",
-    "title": "피스톤 일 w = −P ext ΔV: 경로에 따라 달라지는 일",
+    "title": "피스톤 일 w = −PextΔV: 경로에 따라 달라지는 일",
     "link": "chapters/thermochemistry.html#sim-pv"
   },
   {
@@ -40064,13 +40088,13 @@
   {
     "id": "modern-physics/constants-data/sim-fd",
     "bookId": "modern-physics",
-    "title": "f(E) = 1/(1 + e (E−E F )/kT )",
+    "title": "f(E) = 1/(1 + e^(E−EF)/kT)",
     "link": "chapters/constants-data.html#sim-fd"
   },
   {
     "id": "modern-physics/constants-data/sim-ni",
     "bookId": "modern-physics",
-    "title": "n i (T) 계산기",
+    "title": "ni(T) 계산기",
     "link": "chapters/constants-data.html#sim-ni"
   },
   {
@@ -40136,7 +40160,7 @@
   {
     "id": "modern-physics/harmonic-oscillator/sim-ladder",
     "bookId": "modern-physics",
-    "title": "에너지 사다리: 준위를 끌어 ψ n 과 고전 분포를 비교하라",
+    "title": "에너지 사다리: 준위를 끌어 ψn과 고전 분포를 비교하라",
     "link": "chapters/harmonic-oscillator.html#sim-ladder"
   },
   {
@@ -40160,7 +40184,7 @@
   {
     "id": "modern-physics/hydrogen-atom/sim-vec",
     "bookId": "modern-physics",
-    "title": "벡터 모형: \\(\\vec L\\)의 끝을 끌어 \\(m\\)을 골라라",
+    "title": "벡터 모형: L의 끝을 끌어 m을 골라라",
     "link": "chapters/hydrogen-atom.html#sim-vec"
   },
   {
@@ -40340,7 +40364,7 @@
   {
     "id": "modern-physics/quantum-statistics/sim-dop",
     "bookId": "modern-physics",
-    "title": "도핑 → 페르미 준위 계산기: 목표 E F 를 맞혀라",
+    "title": "도핑 → 페르미 준위 계산기: 목표 EF를 맞혀라",
     "link": "chapters/quantum-statistics.html#sim-dop"
   },
   {
@@ -40694,7 +40718,7 @@
   {
     "id": "solid-state/free-electron/sim-heat",
     "bookId": "solid-state",
-    "title": "전자 비열 대 포논 비열: 측정점에 직선을 맞춰 γ와 θ D 를 읽어라",
+    "title": "전자 비열 대 포논 비열: 측정점에 직선을 맞춰 γ와 θD를 읽어라",
     "link": "chapters/free-electron.html#sim-heat"
   },
   {
@@ -40730,13 +40754,13 @@
   {
     "id": "solid-state/junctions/sim-rc",
     "bookId": "solid-state",
-    "title": "접촉 비저항 지도: 도핑과 장벽으로 ρ c < 10⁻⁸ Ω·cm² 만들기",
+    "title": "접촉 비저항 지도: 도핑과 장벽으로 ρc < 10⁻⁸ Ω·cm² 만들기",
     "link": "chapters/junctions.html#sim-rc"
   },
   {
     "id": "solid-state/junctions/sim-het",
     "bookId": "solid-state",
-    "title": "이종 접합 띠 맞추기: χ와 E g 를 끌어 유형 만들기",
+    "title": "이종 접합 띠 맞추기: χ와 Eg를 끌어 유형 만들기",
     "link": "chapters/junctions.html#sim-het"
   },
   {
@@ -40802,7 +40826,7 @@
   {
     "id": "solid-state/materials-data/sim-met",
     "bookId": "solid-state",
-    "title": "배선 금속 고르기: ρ 0 –λ 지도와 얇은 막 비저항",
+    "title": "배선 금속 고르기: ρ₀–λ 지도와 얇은 막 비저항",
     "link": "chapters/materials-data.html#sim-met"
   },
   {
@@ -41006,7 +41030,7 @@
   {
     "id": "circuit-theory/ac-power/sim-match",
     "bookId": "circuit-theory",
-    "title": "켤레 정합 찾기: Z L 평면의 전력 등고선",
+    "title": "켤레 정합 찾기: ZL 평면의 전력 등고선",
     "link": "chapters/ac-power.html#sim-match"
   },
   {
@@ -41510,7 +41534,7 @@
   {
     "id": "circuit-theory/second-order/sim-gate",
     "bookId": "circuit-theory",
-    "title": "게이트 저항 과녁: 가장 빠르고 깔끔한 V GS",
+    "title": "게이트 저항 과녁: 가장 빠르고 깔끔한 VGS",
     "link": "chapters/second-order.html#sim-gate"
   },
   {
@@ -41522,7 +41546,7 @@
   {
     "id": "circuit-theory/second-order/sim-phase",
     "bookId": "circuit-theory",
-    "title": "위상 평면: (v C , i L )의 궤적",
+    "title": "위상 평면: (vC, iL)의 궤적",
     "link": "chapters/second-order.html#sim-phase"
   },
   {
@@ -41588,7 +41612,7 @@
   {
     "id": "circuit-theory/two-port/sim-vna",
     "bookId": "circuit-theory",
-    "title": "50 Ω VNA: S 11 ·S 21 측정과 감쇠기 설계",
+    "title": "50 Ω VNA: S₁₁·S₂₁ 측정과 감쇠기 설계",
     "link": "chapters/two-port.html#sim-vna"
   },
   {
@@ -42194,7 +42218,7 @@
   {
     "id": "electromagnetics/waveguides/sim-field",
     "bookId": "electromagnetics",
-    "title": "TE mn ·TM mn 장 무늬",
+    "title": "TEmn·TMmn 장 무늬",
     "link": "chapters/waveguides.html#sim-field"
   },
   {
@@ -42278,7 +42302,7 @@
   {
     "id": "thermal-physics/boltzmann/sim-cv",
     "bookId": "thermal-physics",
-    "title": "이원자 기체의 C V (T): 깨어나는 회전과 진동",
+    "title": "이원자 기체의 CV(T): 깨어나는 회전과 진동",
     "link": "chapters/boltzmann.html#sim-cv"
   },
   {
@@ -42518,7 +42542,7 @@
   {
     "id": "thermal-physics/first-law/sim-cp",
     "bookId": "thermal-physics",
-    "title": "같은 열, 두 용기: C V 와 C P",
+    "title": "같은 열, 두 용기: CV와 CP",
     "link": "chapters/first-law.html#sim-cp"
   },
   {
@@ -42566,7 +42590,7 @@
   {
     "id": "thermal-physics/free-energy/sim-cp",
     "bookId": "thermal-physics",
-    "title": "고정 벽 대 피스톤: C P − C V 의 분자 그림",
+    "title": "고정 벽 대 피스톤: CP − CV의 분자 그림",
     "link": "chapters/free-energy.html#sim-cp"
   },
   {
@@ -42680,7 +42704,7 @@
   {
     "id": "thermal-physics/kinetics/sim-arr",
     "bookId": "thermal-physics",
-    "title": "아레니우스 그림: 점을 끌어 E a 읽기",
+    "title": "아레니우스 그림: 점을 끌어 Ea 읽기",
     "link": "chapters/kinetics.html#sim-arr"
   },
   {
@@ -42722,7 +42746,7 @@
   {
     "id": "thermal-physics/microstates/sim-share",
     "bookId": "thermal-physics",
-    "title": "두 아인슈타인 고체의 에너지 나눔 · 가장 그럴듯한 q A 맞히기",
+    "title": "두 아인슈타인 고체의 에너지 나눔 · 가장 그럴듯한 qA 맞히기",
     "link": "chapters/microstates.html#sim-share"
   },
   {
@@ -42734,7 +42758,7 @@
   {
     "id": "thermal-physics/microstates/sim-temp",
     "bookId": "thermal-physics",
-    "title": "ln Ω A + ln Ω B 와 기울기 맞추기",
+    "title": "ln ΩA + ln ΩB와 기울기 맞추기",
     "link": "chapters/microstates.html#sim-temp"
   },
   {
@@ -43808,7 +43832,7 @@
   {
     "id": "materials-science/thermal-optical-properties/sim-stack",
     "bookId": "materials-science",
-    "title": "패키지 열 경로 실험대: 층 두께를 끌고 재료를 골라 T j 맞추기",
+    "title": "패키지 열 경로 실험대: 층 두께를 끌고 재료를 골라 Tj 맞추기",
     "link": "chapters/thermal-optical-properties.html#sim-stack"
   },
   {
@@ -43910,7 +43934,7 @@
   {
     "id": "quantum-mechanics/angular-momentum/sim-meas",
     "bookId": "quantum-mechanics",
-    "title": "측정 실험: 축 n을 끌어 기울이고 L n 을 잰다",
+    "title": "측정 실험: 축 n을 끌어 기울이고 Ln을 잰다",
     "link": "chapters/angular-momentum.html#sim-meas"
   },
   {
@@ -44486,7 +44510,7 @@
   {
     "id": "quantum-mechanics/symmetry/sim-translate",
     "bookId": "quantum-mechanics",
-    "title": "병진 연산자 T(a) = e −ip̂a/ħ : 파속을 생성자로 옮기기",
+    "title": "병진 연산자 T(a) = e^−ip̂a/ħ: 파속을 생성자로 옮기기",
     "link": "chapters/symmetry.html#sim-translate"
   },
   {
@@ -44498,7 +44522,7 @@
   {
     "id": "quantum-mechanics/symmetry/sim-ring",
     "bookId": "quantum-mechanics",
-    "title": "원자 고리의 해밀토니언 대각화: 고유 상태는 e ikn",
+    "title": "원자 고리의 해밀토니언 대각화: 고유 상태는 e^ikn",
     "link": "chapters/symmetry.html#sim-ring"
   },
   {
@@ -44876,13 +44900,13 @@
   {
     "id": "fluid-mechanics/external-flow/sim-cdre",
     "bookId": "fluid-mechanics",
-    "title": "C D –Re 곡선 탐험: 점을 끌어 레이놀즈 수를 바꿔라",
+    "title": "CD–Re 곡선 탐험: 점을 끌어 레이놀즈 수를 바꿔라",
     "link": "chapters/external-flow.html#sim-cdre"
   },
   {
     "id": "fluid-mechanics/external-flow/sim-sphere",
     "bookId": "fluid-mechanics",
-    "title": "떨어지는 구: 종단 속도와 C D –Re 위의 점",
+    "title": "떨어지는 구: 종단 속도와 CD–Re 위의 점",
     "link": "chapters/external-flow.html#sim-sphere"
   },
   {
@@ -45236,7 +45260,7 @@
   {
     "id": "organic-chemistry/aldehydes-ketones/sim-ladder",
     "bookId": "organic-chemistry",
-    "title": "카보닐 반응성 사다리: log K hyd 에 카드 놓기",
+    "title": "카보닐 반응성 사다리: log Khyd에 카드 놓기",
     "link": "chapters/aldehydes-ketones.html#sim-ladder"
   },
   {
@@ -46064,7 +46088,7 @@
   {
     "id": "organic-chemistry/substitution/sim-sn1",
     "bookId": "organic-chemistry",
-    "title": "S N 1 에너지 도표: 양이온 안정성·이탈기·용매와 반감기",
+    "title": "SN1 에너지 도표: 양이온 안정성·이탈기·용매와 반감기",
     "link": "chapters/substitution.html#sim-sn1"
   },
   {
@@ -46088,7 +46112,7 @@
   {
     "id": "mathbook/complex/sim-cx-euler",
     "bookId": "mathbook",
-    "title": "\\((1 + i\\theta/n)^n\\) → \\(e^{i\\theta}\\): 작은 회전을 n번",
+    "title": "(1 + iθ/n)ⁿ → e^iθ: 작은 회전을 n번",
     "link": "chapters/complex.html#sim-cx-euler"
   },
   {
@@ -47534,7 +47558,7 @@
   {
     "id": "calculusbook/fundamental/sim-ft-limits",
     "bookId": "calculusbook",
-    "title": "움직이는 한계: G(x) = ∫ h(x) g(x) f(t) dt의 기울기",
+    "title": "움직이는 한계: G(x) = ∫h(x)^g(x) f(t) dt의 기울기",
     "link": "chapters/fundamental.html#sim-ft-limits"
   },
   {
@@ -47864,7 +47888,7 @@
   {
     "id": "calculusbook/partial/sim-pd-heat",
     "bookId": "calculusbook",
-    "title": "막대 위의 열과 줄 위의 파동: u xx 가 움직임을 정한다",
+    "title": "막대 위의 열과 줄 위의 파동: uxx가 움직임을 정한다",
     "link": "chapters/partial.html#sim-pd-heat"
   },
   {
@@ -47876,7 +47900,7 @@
   {
     "id": "calculusbook/series/sim-sr-cobweb",
     "bookId": "calculusbook",
-    "title": "거미줄 그림: 점화식 a n+1 = g(a n ) 한 단계씩",
+    "title": "거미줄 그림: 점화식 an₊₁ = g(an) 한 단계씩",
     "link": "chapters/series.html#sim-sr-cobweb"
   },
   {
@@ -48062,7 +48086,7 @@
   {
     "id": "odebook/autonomous/sim-au-picard",
     "bookId": "odebook",
-    "title": "피카르 반복: y n 이 한 겹씩 해에 붙는다",
+    "title": "피카르 반복: yn이 한 겹씩 해에 붙는다",
     "link": "chapters/autonomous.html#sim-au-picard"
   },
   {
@@ -48254,7 +48278,7 @@
   {
     "id": "odebook/laplace/sim-lp-area",
     "bookId": "odebook",
-    "title": "e −st f(t) 아래 넓이로 F(s) 그리기",
+    "title": "e^−stf(t) 아래 넓이로 F(s) 그리기",
     "link": "chapters/laplace.html#sim-lp-area"
   },
   {
@@ -48266,7 +48290,7 @@
   {
     "id": "odebook/laplace/sim-lp-shift",
     "bookId": "odebook",
-    "title": "s-이동 = 감쇠 곱하기: e at 을 곱하면 극점이 a만큼",
+    "title": "s-이동 = 감쇠 곱하기: e^at을 곱하면 극점이 a만큼",
     "link": "chapters/laplace.html#sim-lp-shift"
   },
   {
@@ -48326,7 +48350,7 @@
   {
     "id": "odebook/linear-first/sim-lf-structure",
     "bookId": "odebook",
-    "title": "방향장 위에 해 놓기: 모든 해는 y p + Ce −∫p",
+    "title": "방향장 위에 해 놓기: 모든 해는 yp + Ce^−∫p",
     "link": "chapters/linear-first.html#sim-lf-structure"
   },
   {
@@ -48338,7 +48362,7 @@
   {
     "id": "odebook/linear-first/sim-lf-bernoulli",
     "bookId": "odebook",
-    "title": "베르누이 치환: 구부러진 y가 v = y 1−n 에서는 지수 곡선",
+    "title": "베르누이 치환: 구부러진 y가 v = y¹⁻ⁿ에서는 지수 곡선",
     "link": "chapters/linear-first.html#sim-lf-bernoulli"
   },
   {
@@ -48530,7 +48554,7 @@
   {
     "id": "odebook/pde/sim-pe-modes",
     "bookId": "odebook",
-    "title": "모드 계수의 경주: e −n²π²τ",
+    "title": "모드 계수의 경주: e^−n²π²τ",
     "link": "chapters/pde.html#sim-pe-modes"
   },
   {
@@ -48596,7 +48620,7 @@
   {
     "id": "odebook/second-order/sim-so-double",
     "bookId": "odebook",
-    "title": "두 근이 합쳐질 때: 차분 몫이 te rt 로",
+    "title": "두 근이 합쳐질 때: 차분 몫이 te^rt로",
     "link": "chapters/second-order.html#sim-so-double"
   },
   {
@@ -48698,7 +48722,7 @@
   {
     "id": "odebook/series-solutions/sim-ss-drum",
     "bookId": "odebook",
-    "title": "원형 북의 모드: J n 의 영점이 정하는 마디선과 진동수",
+    "title": "원형 북의 모드: Jn의 영점이 정하는 마디선과 진동수",
     "link": "chapters/series-solutions.html#sim-ss-drum"
   },
   {
@@ -48728,7 +48752,7 @@
   {
     "id": "odebook/systems/sim-sy-expm",
     "bookId": "odebook",
-    "title": "e At 급수: 몇 항이면 충분할까",
+    "title": "e^At 급수: 몇 항이면 충분할까",
     "link": "chapters/systems.html#sim-sy-expm"
   },
   {
@@ -49598,7 +49622,7 @@
   {
     "id": "probability-statistics/categorical/sim-null",
     "bookId": "probability-statistics",
-    "title": "귀무가설 아래 \\(\\chi^2\\) 쌓기: 근사는 언제 맞나",
+    "title": "귀무가설 아래 χ² 쌓기: 근사는 언제 맞나",
     "link": "chapters/categorical.html#sim-null"
   },
   {
@@ -50114,7 +50138,7 @@
   {
     "id": "probability-statistics/limit-theorems/sim-factors",
     "bookId": "probability-statistics",
-    "title": "작은 요인 여덟 개가 만드는 V t 산포",
+    "title": "작은 요인 여덟 개가 만드는 Vt 산포",
     "link": "chapters/limit-theorems.html#sim-factors"
   },
   {
@@ -51062,7 +51086,7 @@
   {
     "id": "mechanicsbook/slope-deflection/sim-sd-sway",
     "bookId": "mechanicsbook",
-    "title": "횡이동 골조: θ B , θ C , ψ 세 미지수 풀기",
+    "title": "횡이동 골조: θB, θC, ψ 세 미지수 풀기",
     "link": "chapters/slope-deflection.html#sim-sd-sway"
   },
   {
@@ -52016,7 +52040,7 @@
   {
     "id": "geotechbook/classification/sim-cl-sieve",
     "bookId": "geotechbook",
-    "title": "입도 곡선 만들기: 점을 끌어 D₁₀·D₆₀·C u ·C c",
+    "title": "입도 곡선 만들기: 점을 끌어 D₁₀·D₆₀·Cu·Cc",
     "link": "chapters/classification.html#sim-cl-sieve"
   },
   {
@@ -52076,7 +52100,7 @@
   {
     "id": "geotechbook/consolidation/sim-cn-casa",
     "bookId": "geotechbook",
-    "title": "캐사그란데 작도: 최대 곡률점을 끌어 σ′ p 찾기",
+    "title": "캐사그란데 작도: 최대 곡률점을 끌어 σ′p 찾기",
     "link": "chapters/consolidation.html#sim-cn-casa"
   },
   {
@@ -52094,13 +52118,13 @@
   {
     "id": "geotechbook/consolidation/sim-cn-time",
     "bookId": "geotechbook",
-    "title": "U–T v 곡선과 압밀 시간 계산",
+    "title": "U–Tv 곡선과 압밀 시간 계산",
     "link": "chapters/consolidation.html#sim-cn-time"
   },
   {
     "id": "geotechbook/consolidation/sim-cn-fit",
     "bookId": "geotechbook",
-    "title": "시간–침하 데이터에 직선을 끌어 c v 구하기",
+    "title": "시간–침하 데이터에 직선을 끌어 cv 구하기",
     "link": "chapters/consolidation.html#sim-cn-fit"
   },
   {
@@ -52118,7 +52142,7 @@
   {
     "id": "geotechbook/dynamics/sim-dy-ggmax",
     "bookId": "geotechbook",
-    "title": "이력 곡선, G/G max , 감쇠 곡선",
+    "title": "이력 곡선, G/Gmax, 감쇠 곡선",
     "link": "chapters/dynamics.html#sim-dy-ggmax"
   },
   {
@@ -52130,7 +52154,7 @@
   {
     "id": "geotechbook/dynamics/sim-dy-vs30",
     "bookId": "geotechbook",
-    "title": "V s30 과 지반 분류 계산기",
+    "title": "Vs₃₀과 지반 분류 계산기",
     "link": "chapters/dynamics.html#sim-dy-vs30"
   },
   {
@@ -52166,7 +52190,7 @@
   {
     "id": "geotechbook/earth-pressure/sim-ep-mohr",
     "bookId": "geotechbook",
-    "title": "랭킨의 모어 원: σ′ h 를 줄이고 늘리기",
+    "title": "랭킨의 모어 원: σ′h를 줄이고 늘리기",
     "link": "chapters/earth-pressure.html#sim-ep-mohr"
   },
   {
@@ -52190,13 +52214,13 @@
   {
     "id": "geotechbook/earth-pressure/sim-ep-coef",
     "bookId": "geotechbook",
-    "title": "K a ·K p 비교: 랭킨 vs 쿨롱",
+    "title": "Ka·Kp 비교: 랭킨 vs 쿨롱",
     "link": "chapters/earth-pressure.html#sim-ep-coef"
   },
   {
     "id": "geotechbook/earth-pressure/sim-ep-mo",
     "bookId": "geotechbook",
-    "title": "지진 계수 k h → K AE (모노노베–오카베)",
+    "title": "지진 계수 kh → KAE (모노노베–오카베)",
     "link": "chapters/earth-pressure.html#sim-ep-mo"
   },
   {
@@ -52262,7 +52286,7 @@
   {
     "id": "geotechbook/glossary/sim-gl-coef",
     "bookId": "geotechbook",
-    "title": "φ′ → K a , K p , K 0 , N c , N q , N γ",
+    "title": "φ′ → Ka, Kp, K₀, Nc, Nq, Nγ",
     "link": "chapters/glossary.html#sim-gl-coef"
   },
   {
@@ -52292,7 +52316,7 @@
   {
     "id": "geotechbook/ground-improvement/sim-gi-pvd",
     "bookId": "geotechbook",
-    "title": "PVD 간격 설계: 간격·배치·c h → 압밀도–시간",
+    "title": "PVD 간격 설계: 간격·배치·ch → 압밀도–시간",
     "link": "chapters/ground-improvement.html#sim-gi-pvd"
   },
   {
@@ -52334,7 +52358,7 @@
   {
     "id": "geotechbook/investigation/sim-iv-ncorr",
     "bookId": "geotechbook",
-    "title": "N값 → 상대 밀도·φ′·c u 상관과 흩어짐",
+    "title": "N값 → 상대 밀도·φ′·cu 상관과 흩어짐",
     "link": "chapters/investigation.html#sim-iv-ncorr"
   },
   {
@@ -52394,7 +52418,7 @@
   {
     "id": "geotechbook/phase/sim-ph-sandcone",
     "bookId": "geotechbook",
-    "title": "들밀도 시험 계산기: 모래 치환 → γ d → 합격 판정",
+    "title": "들밀도 시험 계산기: 모래 치환 → γd → 합격 판정",
     "link": "chapters/phase.html#sim-ph-sandcone"
   },
   {
@@ -52634,7 +52658,7 @@
   {
     "id": "geotechbook/shear-strength/sim-ss-cu",
     "bookId": "geotechbook",
-    "title": "G-10 c u 단면: 시험 결과와 맞추기",
+    "title": "G-10 cu 단면: 시험 결과와 맞추기",
     "link": "chapters/shear-strength.html#sim-ss-cu"
   },
   {
@@ -52790,7 +52814,7 @@
   {
     "id": "structurebook/composite/sim-cm-section",
     "bookId": "structurebook",
-    "title": "합성보 단면: 유효 폭 → 환산 단면 → 소성 중립축과 M n",
+    "title": "합성보 단면: 유효 폭 → 환산 단면 → 소성 중립축과 Mn",
     "link": "chapters/composite.html#sim-cm-section"
   },
   {
@@ -52976,13 +53000,13 @@
   {
     "id": "structurebook/glossary/sim-gl-lateral",
     "bookId": "structurebook",
-    "title": "설계 스펙트럼 → C s → 층 지진력, 그리고 층 풍하중",
+    "title": "설계 스펙트럼 → Cs → 층 지진력, 그리고 층 풍하중",
     "link": "chapters/glossary.html#sim-gl-lateral"
   },
   {
     "id": "structurebook/glossary/sim-gl-sdof",
     "bookId": "structurebook",
-    "title": "m, k, ζ → T, R d 곡선 · 층 수 → 1–3차 모드",
+    "title": "m, k, ζ → T, Rd 곡선 · 층 수 → 1–3차 모드",
     "link": "chapters/glossary.html#sim-gl-sdof"
   },
   {
@@ -53318,7 +53342,7 @@
   {
     "id": "structurebook/steel-structures/sim-sts-column",
     "bookId": "structurebook",
-    "title": "압축재 설계 강도 곡선: 세장비 → F cr",
+    "title": "압축재 설계 강도 곡선: 세장비 → Fcr",
     "link": "chapters/steel-structures.html#sim-sts-column"
   },
   {
@@ -53660,7 +53684,7 @@
   {
     "id": "concretebook/development/sim-dv-cutoff",
     "bookId": "concretebook",
-    "title": "G1 절단점 결정기: 포락선 · φM n 계단 · 정착 검토",
+    "title": "G1 절단점 결정기: 포락선 · φMn 계단 · 정착 검토",
     "link": "chapters/development.html#sim-dv-cutoff"
   },
   {
@@ -53708,7 +53732,7 @@
   {
     "id": "concretebook/flexure/sim-fx-design",
     "bookId": "concretebook",
-    "title": "소요 철근 설계기: A s 소요 → 철근 조합 후보",
+    "title": "소요 철근 설계기: As 소요 → 철근 조합 후보",
     "link": "chapters/flexure.html#sim-fx-design"
   },
   {
@@ -53780,7 +53804,7 @@
   {
     "id": "concretebook/glossary/sim-gl-beam",
     "bookId": "concretebook",
-    "title": "단면 → 변형률 적합 → a, c, ε t , φM n · 스터럽 → φV n",
+    "title": "단면 → 변형률 적합 → a, c, εt, φMn · 스터럽 → φVn",
     "link": "chapters/glossary.html#sim-gl-beam"
   },
   {
@@ -53894,7 +53918,7 @@
   {
     "id": "concretebook/serviceability/sim-sv-ie",
     "bookId": "concretebook",
-    "title": "I e 곡선: 균열이 강성을 얼마나 빼앗나",
+    "title": "Ie 곡선: 균열이 강성을 얼마나 빼앗나",
     "link": "chapters/serviceability.html#sim-sv-ie"
   },
   {
@@ -53948,7 +53972,7 @@
   {
     "id": "concretebook/shear/sim-sh-vc",
     "bookId": "concretebook",
-    "title": "V c 식 비교: 간단식 · 정밀식 · 크기 효과",
+    "title": "Vc 식 비교: 간단식 · 정밀식 · 크기 효과",
     "link": "chapters/shear.html#sim-sh-vc"
   },
   {
@@ -53966,7 +53990,7 @@
   {
     "id": "concretebook/shear/sim-sh-design",
     "bookId": "concretebook",
-    "title": "G1 전단 설계기: 전단력도 위의 φV n 계단",
+    "title": "G1 전단 설계기: 전단력도 위의 φVn 계단",
     "link": "chapters/shear.html#sim-sh-design"
   },
   {
@@ -54368,7 +54392,7 @@
   {
     "id": "civilbook/bridge-loads/sim-bl-il",
     "bookId": "civilbook",
-    "title": "영향선 그리기: 위치 c → R A · V · M 영향선과 트럭 배치",
+    "title": "영향선 그리기: 위치 c → RA · V · M 영향선과 트럭 배치",
     "link": "chapters/bridge-loads.html#sim-bl-il"
   },
   {
@@ -54602,13 +54626,13 @@
   {
     "id": "civilbook/glossary/sim-gl-tunnel",
     "bookId": "civilbook",
-    "title": "p 0 · E · c · φ · a → GRC(p cr , u, R p ) · 숏크리트 → 평형 지보압",
+    "title": "p₀ · E · c · φ · a → GRC(pcr, u, Rp) · 숏크리트 → 평형 지보압",
     "link": "chapters/glossary.html#sim-gl-tunnel"
   },
   {
     "id": "civilbook/glossary/sim-gl-road",
     "bookId": "civilbook",
-    "title": "V → 정지 시거 · R min · 볼록 곡선 길이 · ESAL → 소요 SN · 층 두께",
+    "title": "V → 정지 시거 · Rmin · 볼록 곡선 길이 · ESAL → 소요 SN · 층 두께",
     "link": "chapters/glossary.html#sim-gl-road"
   },
   {
@@ -54962,7 +54986,7 @@
   {
     "id": "civilbook/tunnel-support/sim-ts-timing",
     "bookId": "civilbook",
-    "title": "지보 설치 시기: u 0 를 끌어 평형점과 안전율 찾기",
+    "title": "지보 설치 시기: u₀를 끌어 평형점과 안전율 찾기",
     "link": "chapters/tunnel-support.html#sim-ts-timing"
   },
   {
@@ -54974,7 +54998,7 @@
   {
     "id": "civilbook/tunnel-support/sim-ts-plastic",
     "bookId": "civilbook",
-    "title": "소성 영역 단면: R p 원, 볼트 길이, 응력 재분배",
+    "title": "소성 영역 단면: Rp 원, 볼트 길이, 응력 재분배",
     "link": "chapters/tunnel-support.html#sim-ts-plastic"
   },
   {
@@ -54998,7 +55022,7 @@
   {
     "id": "civilbook/tunnels/sim-tn-cover",
     "bookId": "civilbook",
-    "title": "토피와 초기 응력: 층을 쌓아 p 0 와 Kp 0 계산하기",
+    "title": "토피와 초기 응력: 층을 쌓아 p₀와 Kp₀ 계산하기",
     "link": "chapters/tunnels.html#sim-tn-cover"
   },
   {
@@ -55016,7 +55040,7 @@
   {
     "id": "civilbook/tunnels/sim-tn-kirsch",
     "bookId": "civilbook",
-    "title": "커쉬 응력장: 터널 둘레의 σ θ ·σ r ·주응력 등고선",
+    "title": "커쉬 응력장: 터널 둘레의 σθ·σr·주응력 등고선",
     "link": "chapters/tunnels.html#sim-tn-kirsch"
   },
   {
@@ -55604,7 +55628,7 @@
   {
     "id": "sitebook/quality/sim-ql-cap",
     "bookId": "sitebook",
-    "title": "공정 능력: 평균·표준편차·규격 → C p ·C pk 와 규격 밖 비율",
+    "title": "공정 능력: 평균·표준편차·규격 → Cp·Cpk와 규격 밖 비율",
     "link": "chapters/quality.html#sim-ql-cap"
   },
   {
@@ -57842,7 +57866,7 @@
   {
     "id": "plasmabook/icp/sim-tx",
     "bookId": "plasmabook",
-    "title": "변압기 모델: 반사 저항 R s 와 전력 전달 효율 η",
+    "title": "변압기 모델: 반사 저항 Rs와 전력 전달 효율 η",
     "link": "chapters/icp.html#sim-tx"
   },
   {
@@ -59840,7 +59864,7 @@
   {
     "id": "infrabook/vibration/sim-tr",
     "bookId": "infrabook",
-    "title": "절연 전달률 T(f/f n , ζ)와 움직임",
+    "title": "절연 전달률 T(f/fn, ζ)와 움직임",
     "link": "chapters/vibration.html#sim-tr"
   },
   {

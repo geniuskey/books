@@ -12,6 +12,7 @@ hub catalog so they are written once:
   shelves joins their groups; books on no mapped shelf get groups from fields[].hubStages.
 - Hub-only values stay here: field, featured, en, legacyUrls, level, checkout, and anything a
   book lists in "keepLocal" (for example a code renamed to avoid a clash on this site).
+- A book that becomes "published" here gets today's date (KST) as publishedAt.
 
 Books are matched by "checkout" (<shelf>/<slug>). Run with --check to list differences
 without writing; it exits 1 when the catalog is out of date. --remote reads each shelf's
@@ -25,6 +26,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -128,6 +130,8 @@ def sync(catalog, load=local_shelf, hold_publish=False):
                 if book.get(key) != value:
                     change(book['id'], key, book.get(key), value)
                     book[key] = value
+                    if (key, value) == ('status', 'published'):
+                        book.setdefault('publishedAt', datetime.now(timezone(timedelta(hours=9))).date().isoformat())
         for book in hub_books.values():
             if book['id'] not in seen:
                 notes.append(f'{shelf}: {book["id"]} is in books.json but not on the shelf')

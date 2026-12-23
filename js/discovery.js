@@ -9,7 +9,7 @@ EB.start(document.body.dataset.page, async (d) => {
   "use strict";
   const { $, $$, esc } = EB;
   const books = Object.fromEntries(d.books.map((b) => [b.id, b]));
-  const normalize = (s) => s.normalize("NFKC").toLowerCase();
+  const normalize = (s) => s.normalize("NFKC").toLowerCase().replace(/[\p{Pd}−]/gu, "-");
   if (document.body.dataset.page === "paths") {
     EB.initKnowledgeMaps(d);
     let data;
@@ -116,9 +116,15 @@ EB.start(document.body.dataset.page, async (d) => {
   const names = Object.keys(options);
   const searchText = new Map(data.experiments.map((e) => {
     const book = books[e.bookId];
-    return [e.id, normalize([e.title, e.description, e.question, book.title, book.subtitle, book.fieldObj.name,
-      ...e.concepts.flatMap((id) => [concepts[id].label, ...concepts[id].aliases])].join(" "))];
+    const text = [e.title, e.description, e.question, book.title, book.subtitle, book.fieldObj.name,
+      ...e.concepts.flatMap((id) => [concepts[id].label, ...concepts[id].aliases])];
+    return [e.id, { plain: normalize(text.join(" ")), folded: text.map(EB.fold).join("|") }];
   }));
+  // 한글은 띄어쓰기가 달라도 찾는다(문턱전압 = 문턱 전압).
+  function mentions(e, word) {
+    const { plain, folded } = searchText.get(e.id);
+    return plain.includes(word) || (/[가-힣]/.test(word) && folded.includes(EB.fold(word)));
+  }
   function valueFor(name, e) {
     if (name === "field") return books[e.bookId].field;
     if (name === "book") return e.bookId;
@@ -167,7 +173,7 @@ EB.start(document.body.dataset.page, async (d) => {
   }
   function render() {
     const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
-    const matchingText = data.experiments.filter((e) => words.every((word) => searchText.get(e.id).includes(word)));
+    const matchingText = data.experiments.filter((e) => words.every((word) => mentions(e, word)));
     const matches = matchingText.filter((e) => names.every((name) => passes(e, name)));
     for (const name of names) {
       const counts = new Map();

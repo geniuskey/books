@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>로드맵 · 인터랙티브 교과서 집필 계획과 진행률 · Books</title>
-<meta name="description" content="Books가 앞으로 쓸 교과서 전체 계획 — 일하는 지식과 살아가는 지식, 분야별 진행률과 단계별 목록.">
+<title>로드맵 · 새로 나온 교과서와 집필 계획 · Books</title>
+<meta name="description" content="Books에 새로 나온 교과서를 날짜 순서로 확인하고, 집필 중인 책과 다음 계획을 살펴보세요. 읽고 싶은 책도 제안할 수 있습니다.">
 <link rel="canonical" href="https://books.euiyun.com/roadmap/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#201c1f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Books">
-<meta property="og:title" content="로드맵 · 인터랙티브 교과서 집필 계획과 진행률 · Books">
-<meta property="og:description" content="Books가 앞으로 쓸 교과서 전체 계획 — 일하는 지식과 살아가는 지식, 분야별 진행률과 단계별 목록.">
+<meta property="og:title" content="로드맵 · 새로 나온 교과서와 집필 계획 · Books">
+<meta property="og:description" content="Books에 새로 나온 교과서를 날짜 순서로 확인하고, 집필 중인 책과 다음 계획을 살펴보세요. 읽고 싶은 책도 제안할 수 있습니다.">
 <meta property="og:url" content="https://books.euiyun.com/roadmap/">
 <meta property="og:image" content="https://books.euiyun.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,10 +19,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="/css/style.css?v=20261115-wide-home">
-<link rel="stylesheet" href="/css/cover-animations.css?v=20261212-ledbook">
-<script src="/js/core.js?v=20261112-coffee" defer></script>
-<script src="/js/roadmap.js?v=20261018-reader" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=20261223-term-search">
+<script src="/js/core.js?v=20261223-term-search" defer></script>
+<script src="/js/roadmap.js?v=20261223-term-search" defer></script>
 <script>try { sessionStorage.removeItem("feedback-admin-session"); } catch (e) {}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LST8C5WL08"></script>
@@ -33,45 +32,31 @@
 
   gtag('config', 'G-LST8C5WL08');
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "로드맵 · 인터랙티브 교과서 집필 계획과 진행률 · Books", "url": "https://books.euiyun.com/roadmap/", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Books · 인터랙티브 교과서 시리즈", "url": "https://books.euiyun.com/"}}</script>
-<link rel="stylesheet" href="/css/roadmap.css?v=20261018-reader">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "로드맵 · 새로 나온 교과서와 집필 계획 · Books", "url": "https://books.euiyun.com/roadmap/", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Books · 인터랙티브 교과서 시리즈", "url": "https://books.euiyun.com/"}}</script>
+<link rel="stylesheet" href="/css/roadmap.css?v=20261223-term-search">
 </head>
 <body>
 
 <main>
-  <section class="page-head">
-    <div class="wrap rm-head">
-      <div>
-        <div class="eyebrow">Roadmap</div>
-        <h1>세상의 지식을<br><span class="grad">웨이퍼에 담는 계획</span></h1>
-        <p class="lead">집필 중인 책과 다음에 시작할 책에 집중합니다. 후속 후보는 범위와 순서를 다시 검토하며, 아이디어는 출간 계획과 진행률에 포함하지 않습니다. 읽고 싶은 책이 있다면 <a href="/feedback/?type=request">제안해 주세요</a>.</p>
-      </div>
+  <section class="page-head roadmap-head">
+    <div class="wrap">
+      <h1>로드맵</h1>
+      <p class="lead"><span id="rm-status"></span> 읽고 싶은 책이 있다면 <a href="/feedback/?type=request">제안해 주세요</a>.</p>
+    </div>
+  </section>
+  <div class="wrap roadmap-body">
+    <section id="rm-progress" aria-label="진행률" hidden>
       <div class="rm-total" id="rm-total"></div>
-    </div>
-  </section>
-  <section class="block">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow">Progress</div>
-          <h2>분야별 진행률</h2>
-          <p>막대는 출간 · 집필 중 · 집필 예정 순입니다. 누르면 분야 페이지로 갑니다.</p>
-        </div>
-      </div>
       <div class="rm-fields" id="rm-fields"></div>
-      <aside class="roadmap-science" aria-label="기초과학·공학 교과서">
-        <p><strong><a href="https://science.euiyun.com/">SciBook · 대학 과학·공학 교과서 ↗</a></strong> — 공통 기초 교재는 기초과학·공학 분야로 모아 ScienceBooks에서 관리합니다.</p>
-        <p id="rm-science"></p>
-      </aside>
-    </div>
-  </section>
-  <section class="block">
-    <div class="wrap">
-      <p class="feedback-note">독자 요청을 반영해 전공 기초·공정 심화·팹 인프라와 악기별 교과서 10권을 집필 예정에 추가했습니다. 일정은 미정입니다.</p>
+    </section>
+    <div id="rm-phases"></div>
+    <section aria-labelledby="rm-releases-title">
+      <div class="group-head"><h2 id="rm-releases-title">출간 기록 <small id="rm-count"></small></h2><a href="/library/">전체 책장 →</a></div>
+      <div id="rm-releases"></div>
+      <p class="roadmap-note">날짜는 이 사이트에 출간으로 올린 날입니다. 대학 과학·공학 기초 교재는 <a href="https://science.euiyun.com/">SciBook ↗</a>에 모아 두었습니다.</p>
       <details class="roadmap-process"><summary>반도체 8대 공정을 더 깊이 공부하려면</summary><p>전체 흐름은 <a href="https://semi.euiyun.com/process/">ProcessBook</a>, 개별 공정은 <a href="https://semi.euiyun.com/litho/">노광</a> · <a href="https://semi.euiyun.com/etch/">식각</a> · <a href="https://semi.euiyun.com/doping/">도핑</a> · <a href="https://semi.euiyun.com/test/">테스트</a> · <a href="https://semi.euiyun.com/thinfilm/">산화·박막 증착</a> · <a href="https://semi.euiyun.com/cmp/">CMP·세정</a> · <a href="https://semi.euiyun.com/packaging/">패키징</a> 교과서로 이어집니다. 식각·증착 장비의 플라즈마는 <a href="https://semi.euiyun.com/plasma/">PlasmaBook</a>에서 다룹니다.</p></details>
-      <div id="rm-phases"></div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 </body>
 </html>

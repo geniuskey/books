@@ -155,6 +155,8 @@ for name, data in builder.build().items():
     path = ROOT / 'data' / name
     check(path.is_file() and path.read_text(encoding='utf-8') == builder.dump(data),
           f'Generated {name} is stale; run tools/build-discovery.py')
+published = {b['id'] for b in books.values() if b['status'] == 'published'}
+check(set(read('search.json')['books']) == published, 'Search index must cover every published book; run tools/build-search.py')
 model_check = subprocess.run(['node', str(ROOT / 'tools/check-models.cjs')], capture_output=True, text=True)
 check(model_check.returncode == 0, 'Model reference checks failed: ' + (model_check.stderr or model_check.stdout).strip())
 if all((ROOT.parent / b.get('checkout', b['id']) / 'chapters').is_dir() for b in catalog['books'] if b['status'] == 'published'):
@@ -162,6 +164,11 @@ if all((ROOT.parent / b.get('checkout', b['id']) / 'chapters').is_dir() for b in
     collector = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(collector)
     check(collector.collect() == anchors, 'Experiment catalog is stale; run tools/collect-experiments.py')
+    spec = importlib.util.spec_from_file_location('indexer', ROOT / 'tools/build-search.py')
+    indexer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(indexer)
+    check((ROOT / 'data/search.json').read_text(encoding='utf-8') == indexer.dump(indexer.build()),
+          'Search index is stale; run tools/build-search.py')
 
 if errors:
     print('\n'.join(errors), file=sys.stderr)

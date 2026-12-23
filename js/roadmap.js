@@ -1,17 +1,16 @@
-/* 로드맵: 전체·분야별 진행률, 다음 차례와 후속 후보 */
+/* 로드맵: 남은 책이 있으면 진행률과 단계별 목록, 그 아래 월별 출간 기록 */
 EB.start("roadmap", (d) => {
   "use strict";
   const { $, esc } = EB;
   const c = EB.counts(d.books);
+  const upcoming = c.total - c.published;
+  const plans = [c.writing && `${c.writing}권을 쓰고 있습니다`, c.planned && `${c.planned}권을 준비하고 있습니다`].filter(Boolean);
+  $("#rm-status").textContent = `지금까지 ${c.published}권이 나왔습니다. ${upcoming ? `${plans.join(". ")}.` : "집필 중이거나 예정된 책은 아직 없습니다."}`;
+  $("#rm-progress").hidden = !upcoming;
 
   $("#rm-total").innerHTML = `<div class="rm-big"><b>${c.published}</b><span>/ ${c.total}권 출간</span></div>
     ${EB.progress(d.books)}
     <div class="rm-legend"><span><i class="pub"></i>출간 ${c.published}</span><span><i class="wri"></i>집필 중 ${c.writing}</span><span><i class="pla"></i>집필 예정 ${c.planned}</span></div>`;
-
-  const science = $("#rm-science");
-  science.innerHTML = d.books.filter(b => b.field === 'science' && b.url).map(b =>
-    `<a href="${esc(b.url)}">${esc(b.title)}</a> <span>${esc(EB.status(b))}</span>`).join(' · ') +
-    ` · <a href="${EB.fieldUrl('science')}">기초과학·공학 전체 보기</a>`;
 
   // 분야별 진행률
   const fb = $("#rm-fields");
@@ -48,7 +47,6 @@ EB.start("roadmap", (d) => {
       <a class="rm-field-tag" href="${EB.fieldUrl(b.field)}">${esc(b.fieldObj.name)}</a>`;
     return r;
   };
-  const done = d.books.filter(EB.isPublished);
   d.phases.forEach((p) => {
     const list = d.books.filter((b) => !EB.isPublished(b) && b.phase === p.id)
       .sort((a, b) => (a.status === "writing" ? -1 : 0) - (b.status === "writing" ? -1 : 0));
@@ -62,21 +60,19 @@ EB.start("roadmap", (d) => {
     sec.appendChild(body);
     pb.appendChild(sec);
   });
-  const ds = document.createElement("section");
-  ds.className = "rm-phase done";
-  ds.innerHTML = `<div class="rm-phase-head"><span class="ph">SHIPPED</span><h2>이미 나온 책 <small>${done.length}권</small></h2><p>지금 바로 읽을 수 있습니다.</p></div>`;
-  const dl = document.createElement("div");
-  dl.className = "rm-done";
-  done.forEach((b) => {
-    const a = document.createElement("a");
-    a.className = "chip published";
-    EB.tint(a, b);
-    a.href = b.url;
-    a.innerHTML = `<span class="sq">${esc(b.code)}</span><span>${esc(b.title)}<small>${esc(b.subtitle)}</small></span>`;
-    dl.appendChild(a);
+  // 월별 출간 기록. 날짜가 없는 책은 이 사이트를 열 때 이미 있던 책이다.
+  const done = d.books.filter(EB.isPublished);
+  $("#rm-count").textContent = `${done.length}권`;
+  const months = new Map();
+  done.filter((b) => b.publishedAt).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).forEach((b) => {
+    const [year, month] = b.publishedAt.split("-").map(Number);
+    const name = `${year}년 ${month}월`;
+    months.set(name, [...(months.get(name) || []), b]);
   });
-  ds.appendChild(dl);
-  pb.prepend(ds);
+  const early = done.filter((b) => !b.publishedAt);
+  if (early.length) months.set("사이트를 열 때 있던 책", early);
+  const release = (b) => `<li><a class="tint" href="${esc(b.url)}" style="--c-l:${esc(b.color)};--c-d:${esc(b.colorDark || b.color)}"><i aria-hidden="true"></i>${b.publishedAt ? `<time datetime="${esc(b.publishedAt)}">${Number(b.publishedAt.slice(8))}일</time>` : ""}<b>${esc(EB.coverTitle(b))}</b><span>${esc(b.title)}</span></a></li>`;
+  $("#rm-releases").innerHTML = [...months].map(([name, books], at) => `<details class="rm-month"${at < 2 ? " open" : ""}><summary><b>${esc(name)}</b> <small>${books.length}권</small></summary><ul>${books.map(release).join("")}</ul></details>`).join("");
 
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) { t.scrollIntoView(); t.classList.add("flash"); } }
 });
