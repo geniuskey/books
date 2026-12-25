@@ -38520,6 +38520,12 @@
     "link": "chapters/aqueous-equilibria.html#sim-tit"
   },
   {
+    "id": "general-chemistry/aqueous-equilibria/sim-sol",
+    "bookId": "general-chemistry",
+    "title": "용해도 조절실: pH·공통 이온·암모니아",
+    "link": "chapters/aqueous-equilibria.html#sim-sol"
+  },
+  {
     "id": "general-chemistry/aqueous-equilibria/sim-ksp",
     "bookId": "general-chemistry",
     "title": "Ksp 침전 탐색기",
@@ -38628,6 +38634,12 @@
     "link": "chapters/chemical-bonding.html#sim-be"
   },
   {
+    "id": "general-chemistry/coordination-chemistry/sim-name",
+    "bookId": "general-chemistry",
+    "title": "착물 조립대: 리간드를 끌어 붙이면 화학식과 이름이 나온다",
+    "link": "chapters/coordination-chemistry.html#sim-name"
+  },
+  {
     "id": "general-chemistry/coordination-chemistry/sim-geo",
     "bookId": "general-chemistry",
     "title": "착물의 3D 기하 구조와 이성질체",
@@ -38664,6 +38676,12 @@
     "link": "chapters/electrochemistry.html#sim-nernst"
   },
   {
+    "id": "general-chemistry/electrochemistry/sim-corr",
+    "bookId": "general-chemistry",
+    "title": "긁어 보는 부식 실험실",
+    "link": "chapters/electrochemistry.html#sim-corr"
+  },
+  {
     "id": "general-chemistry/electrochemistry/sim-elec",
     "bookId": "general-chemistry",
     "title": "전기분해 셀: 전류 × 시간 = 석출량",
@@ -38674,6 +38692,12 @@
     "bookId": "general-chemistry",
     "title": "평형에 접근하기: 농도와 속도",
     "link": "chapters/equilibrium.html#sim-app"
+  },
+  {
+    "id": "general-chemistry/equilibrium/sim-map",
+    "bookId": "general-chemistry",
+    "title": "평형 지도: 어디서 출발해도 같은 K",
+    "link": "chapters/equilibrium.html#sim-map"
   },
   {
     "id": "general-chemistry/equilibrium/sim-q",
@@ -38692,6 +38716,12 @@
     "bookId": "general-chemistry",
     "title": "르샤틀리에 교란 실험: N₂O₄ ⇌ 2NO₂",
     "link": "chapters/equilibrium.html#sim-lc"
+  },
+  {
+    "id": "general-chemistry/equilibrium/sim-hab",
+    "bookId": "general-chemistry",
+    "title": "하버 공정 설계: 수득률과 속도의 줄다리기",
+    "link": "chapters/equilibrium.html#sim-hab"
   },
   {
     "id": "general-chemistry/gases/sim-box",
@@ -38736,10 +38766,22 @@
     "link": "chapters/kinetics.html#sim-int"
   },
   {
+    "id": "general-chemistry/kinetics/sim-coll",
+    "bookId": "general-chemistry",
+    "title": "충돌 실험실: Cl + NOCl → Cl₂ + NO",
+    "link": "chapters/kinetics.html#sim-coll"
+  },
+  {
     "id": "general-chemistry/kinetics/sim-arr",
     "bookId": "general-chemistry",
     "title": "볼츠만 꼬리와 아레니우스 그래프",
     "link": "chapters/kinetics.html#sim-arr"
+  },
+  {
+    "id": "general-chemistry/kinetics/sim-rds",
+    "bookId": "general-chemistry",
+    "title": "병목 찾기: 두 단계 반응 A → I → P",
+    "link": "chapters/kinetics.html#sim-rds"
   },
   {
     "id": "general-chemistry/kinetics/sim-ed",
@@ -38872,6 +38914,12 @@
     "bookId": "general-chemistry",
     "title": "핵자당 결합 에너지 곡선",
     "link": "chapters/nuclear-chemistry.html#sim-be"
+  },
+  {
+    "id": "general-chemistry/nuclear-chemistry/sim-reactor",
+    "bookId": "general-chemistry",
+    "title": "원자로 운전원: 제어봉으로 출력 100%를 지켜라",
+    "link": "chapters/nuclear-chemistry.html#sim-reactor"
   },
   {
     "id": "general-chemistry/periodic-properties/sim-pt",
@@ -39058,6 +39106,18 @@
     "bookId": "general-chemistry",
     "title": "미시 상태 세기: 기체 팽창은 왜 일어나나",
     "link": "chapters/thermodynamics.html#sim-micro"
+  },
+  {
+    "id": "general-chemistry/thermodynamics/sim-univ",
+    "bookId": "general-chemistry",
+    "title": "우주의 엔트로피 저울: 계와 주위의 줄다리기",
+    "link": "chapters/thermodynamics.html#sim-univ"
+  },
+  {
+    "id": "general-chemistry/thermodynamics/sim-quad",
+    "bookId": "general-chemistry",
+    "title": "자발성 지도: 온도가 돌리는 경계선",
+    "link": "chapters/thermodynamics.html#sim-quad"
   },
   {
     "id": "general-chemistry/thermodynamics/sim-gt",
