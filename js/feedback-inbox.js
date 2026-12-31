@@ -159,6 +159,36 @@ globalThis.FeedbackInbox = (() => {
       return box;
     }
     const editedMark = () => { const mark = document.createElement('span'); mark.className = 'inbox-edited'; mark.textContent = '수정됨'; return mark; };
+    const googleBadge = () => { const mark = document.createElement('span'); mark.className = 'author-google'; mark.title = 'Google 로그인 작성자'; mark.textContent = 'G'; return mark; };
+    function actionContent(button, iconClass, label) {
+      const icon = document.createElement('span'); icon.className = `reaction-icon ${iconClass}`; icon.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span'); text.textContent = label;
+      const count = document.createElement('span'); count.className = 'reaction-count';
+      button.append(icon, text, count);
+      return { text, count };
+    }
+    // Shared by posts and comments; a comment shows only the heart, and its count once someone likes it.
+    function likeButton(path, item, notice, { compact = false } = {}) {
+      const like = document.createElement('button'); like.type = 'button'; like.className = 'reaction-action reaction-like';
+      const content = actionContent(like, 'reaction-heart', compact ? '' : '좋아요');
+      let liked = Boolean(item.liked);
+      function show(count) {
+        content.count.textContent = compact && !count ? '' : String(count);
+        like.setAttribute('aria-label', `${compact ? '댓글 ' : ''}좋아요 ${count}개`);
+        like.setAttribute('aria-pressed', String(liked));
+        like.title = liked ? '좋아요 취소' : '좋아요 남기기';
+      }
+      show(item.like_count || 0);
+      like.addEventListener('click', async () => {
+        like.disabled = true; notice.textContent = '';
+        try {
+          const result = await api(`${path}/likes`, { method: liked ? 'DELETE' : 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId }) }, '');
+          liked = result.liked; show(result.count);
+        } catch (error) { notice.textContent = error.message || '좋아요를 저장하지 못했습니다. 다시 시도해 주세요.'; }
+        finally { like.disabled = false; }
+      });
+      return like;
+    }
     function render(item, admin) {
       const card = document.createElement('article');
       card.className = 'inbox-item';
@@ -172,7 +202,6 @@ globalThis.FeedbackInbox = (() => {
       author.textContent = item.is_admin ? '관리자' : item.nickname || '익명';
       if (item.is_admin) author.className = 'author-admin';
       const date = feedbackTime(item.created_at);
-      const googleBadge = () => { const mark = document.createElement('span'); mark.className = 'author-google'; mark.title = 'Google 로그인 작성자'; mark.textContent = 'G'; return mark; };
       const identity = document.createElement('span');
       identity.className = 'inbox-identity';
       identity.append(author);
@@ -232,59 +261,45 @@ globalThis.FeedbackInbox = (() => {
     function renderReactions(item) {
       const area = document.createElement('div'); area.className = 'inbox-reactions';
       const notice = document.createElement('p'); notice.className = 'feedback-status'; notice.setAttribute('role', 'status');
-      function actionContent(button, iconClass, label) {
-        const icon = document.createElement('span'); icon.className = `reaction-icon ${iconClass}`; icon.setAttribute('aria-hidden', 'true');
-        const text = document.createElement('span'); text.textContent = label;
-        const count = document.createElement('span'); count.className = 'reaction-count';
-        button.append(icon, text, count);
-        return { text, count };
-      }
       // Private posts only get a thread between the author and the admin; it needs their credentials.
       const privateThread = item.visibility === 'private';
       const threadHeaders = (create = false) => ownerHeaders(create);
-      const like = document.createElement('button'); like.type = 'button'; like.className = 'reaction-action reaction-like';
-      const likeContent = actionContent(like, 'reaction-heart', '좋아요');
-      let liked = Boolean(item.liked);
-      function showLike(count) {
-        likeContent.count.textContent = String(count);
-        like.setAttribute('aria-label', `좋아요 ${count}개`);
-        like.setAttribute('aria-pressed', String(liked));
-        like.title = liked ? '좋아요 취소' : '좋아요 남기기';
-      }
-      showLike(item.like_count || 0);
       const path = `/api/feedback/${item.id}`;
-      like.addEventListener('click', async () => {
-        like.disabled = true; notice.textContent = '';
-        try {
-          const result = await api(`${path}/likes`, { method: liked ? 'DELETE' : 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId }) }, '');
-          liked = result.liked; showLike(result.count);
-        } catch (error) { notice.textContent = error.message || '좋아요를 저장하지 못했습니다. 다시 시도해 주세요.'; }
-        finally { like.disabled = false; }
-      });
+      const like = likeButton(path, item, notice);
       const thread = document.createElement('div'); thread.className = 'inbox-thread';
       const summary = document.createElement('p'); summary.className = 'inbox-comment-count';
-      let count = item.comment_count || 0, composeLabel, commentContent;
+      let count = item.comment_count || 0, composeLabel, commentContent, sort;
       const showCount = () => {
         summary.textContent = `댓글 ${count}`;
         if (commentContent) {
           commentContent.count.textContent = String(count);
           composeLabel.setAttribute('aria-label', `댓글 ${count}개 · ${form.hidden ? '댓글 쓰기' : '입력창 닫기'}`);
         }
+        if (sort) sort.hidden = count < 2;
       };
       showCount();
       const comments = document.createElement('div'); comments.className = 'inbox-comments';
-      const more = document.createElement('button'); more.type = 'button'; more.textContent = '이전 댓글 더 보기'; more.hidden = true;
+      const more = document.createElement('button'); more.type = 'button'; more.hidden = true;
       const commentStatus = document.createElement('p'); commentStatus.className = 'feedback-status'; commentStatus.setAttribute('role', 'status');
-      let nextPage = 0, loading = false, commentGeneration = 0;
-      async function loadComments(reset = false) {
+      let nextPage = 0, loading = false, commentGeneration = 0, order = 'desc';
+      function showOrder() {
+        const newest = order === 'desc';
+        more.textContent = newest ? '이전 댓글 더 보기' : '다음 댓글 더 보기';
+        sort.textContent = newest ? '최신순 ↓' : '오래된순 ↑';
+        sort.title = newest ? '오래된순으로 바꾸기' : '최신순으로 바꾸기';
+        sort.setAttribute('aria-label', `댓글 정렬: ${newest ? '최신순' : '오래된순'}. ${sort.title}`);
+      }
+      // A reset keeps the current rows and order until the new ones arrive, so a failure changes nothing.
+      async function loadComments(reset = false, nextOrder = order) {
         if (loading && !reset) return;
         const current = ++commentGeneration;
         loading = true; more.disabled = true;
-        if (reset) { nextPage = 0; comments.replaceChildren(); }
+        const page = reset ? 0 : nextPage;
         commentStatus.textContent = '댓글을 불러오는 중…';
         try {
-          const result = await api(`${path}/comments?page=${nextPage}`, { headers: threadHeaders() });
+          const result = await api(`${path}/comments?${new URLSearchParams({ page: String(page), order: nextOrder, visitorId })}`, { headers: threadHeaders() });
           if (current !== commentGeneration) return;
+          if (reset) { comments.replaceChildren(); order = nextOrder; showOrder(); }
           for (const comment of result.items) {
             const row = document.createElement('article'); row.className = 'inbox-comment';
             const meta = document.createElement('p'); meta.className = 'inbox-meta';
@@ -296,6 +311,7 @@ globalThis.FeedbackInbox = (() => {
             if (comment.google && !comment.is_admin) meta.append(googleBadge());
             const message = document.createElement('p'); message.className = 'inbox-message'; appendFeedbackLinks(message, comment.message);
             row.append(meta, message, date); comments.append(row);
+            if (!privateThread) row.append(likeButton(`${path}/comments/${comment.id}`, comment, commentStatus, { compact: true }));
             if (comment.edited_at) row.append(editedMark());
             if (comment.mine || (token && admin)) {
               let text = comment.message;
@@ -307,7 +323,7 @@ globalThis.FeedbackInbox = (() => {
               }));
             }
           }
-          nextPage++; more.hidden = !result.hasMore;
+          nextPage = page + 1; more.hidden = !result.hasMore;
           commentStatus.textContent = comments.children.length ? '' : '첫 댓글을 남겨 주세요.';
         } catch (error) { if (current === commentGeneration) commentStatus.textContent = error.message || '댓글을 불러오지 못했습니다. 새로고침해 주세요.'; }
         finally { if (current === commentGeneration) { loading = false; more.disabled = false; } }
@@ -339,7 +355,8 @@ globalThis.FeedbackInbox = (() => {
           await api(`${path}/comments`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...threadHeaders(true) }, body: JSON.stringify({ ...payload, id: pending.id }) });
           message.value = ''; pending = null; count++; showCount();
           formStatus.textContent = '댓글을 남겼습니다.';
-          await loadComments(true);
+          // Oldest-first would leave the new comment on a later page, so show the newest instead.
+          await loadComments(true, count > 20 ? 'desc' : order);
         } catch (error) { formStatus.textContent = error.message || '댓글을 보내지 못했습니다. 다시 시도해 주세요.'; }
         finally { submitting = false; submit.disabled = false; nickname.disabled = false; message.disabled = false; }
       });
@@ -356,8 +373,11 @@ globalThis.FeedbackInbox = (() => {
         showCount();
         if (!form.hidden) message.focus();
       });
+      sort = document.createElement('button'); sort.type = 'button'; sort.className = 'reaction-action reaction-sort';
+      sort.addEventListener('click', () => loadComments(true, order === 'desc' ? 'asc' : 'desc'));
+      showOrder();
       showCount();
-      compose.append(composeLabel, form);
+      compose.append(composeLabel, form, sort);
       thread.append(summary, comments, more, commentStatus, compose);
       if (privateThread) area.append(thread); else area.append(like, notice, thread);
       if (count) loadComments(true);

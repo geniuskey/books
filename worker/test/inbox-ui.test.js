@@ -139,6 +139,35 @@ test('comments load immediately as literal text and failed submissions preserve 
 });
 
 
+test('comments can be liked and re-sorted, and a failed re-sort keeps the current list', async () => {
+  const reads = [], likes = [];
+  let fail = false;
+  const { get } = await setup({ commentCount: 2, reactionFetch: async (url, options) => {
+    if (url.endsWith('/likes')) { likes.push([options.method, new URL(url).pathname]); return { ok: true, json: async () => ({ count: 1, liked: options.method === 'PUT' }) }; }
+    const order = new URL(url).searchParams.get('order'); reads.push(order);
+    if (fail) throw new TypeError('연결 실패');
+    const items = ['old', 'new'].map(id => ({ id, message: id, google: 1, created_at: '2026-10-17T00:00:00Z' }));
+    return { ok: true, json: async () => ({ items: order === 'asc' ? items : items.reverse(), hasMore: false }) };
+  } });
+  const thread = get('inbox-list').children[0].children[2].children[2];
+  const rows = () => thread.children[1].children.map(row => row.children[1].textContent);
+  const sort = thread.children[4].children[2];
+  assert.equal(sort.hidden, false); assert.equal(sort.textContent, '최신순 ↓');
+  assert.deepEqual(rows(), ['new', 'old']);
+  await sort.events.click();
+  assert.deepEqual(rows(), ['old', 'new']); assert.equal(sort.textContent, '오래된순 ↑');
+  fail = true; await sort.events.click();
+  assert.deepEqual(rows(), ['old', 'new']); assert.equal(sort.textContent, '오래된순 ↑');
+  fail = false; await sort.events.click();
+  assert.deepEqual(rows(), ['new', 'old']);
+  assert.deepEqual(reads, ['desc', 'asc', 'desc', 'desc']);
+  const like = thread.children[1].children[0].children[3];
+  assert.equal(like['aria-label'], '댓글 좋아요 0개'); assert.equal(like.children[2].textContent, '');
+  await like.events.click();
+  assert.deepEqual(likes, [['PUT', '/api/feedback/public/comments/new/likes']]);
+  assert.equal(like['aria-pressed'], 'true'); assert.equal(like.children[2].textContent, '1');
+});
+
 test('verified authors have a distinct badge and credentials clear on logout', async () => {
   const { get, api, signIn } = await setup({ isAdmin: 1 });
   const author = get('inbox-list').children[0].children[0].children[1].children[0];

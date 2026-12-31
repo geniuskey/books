@@ -39,8 +39,11 @@ export async function manage(request, env, headers, match, readBody) {
     const author = owns(row, who);
     if (request.method === 'DELETE') {
       if (!author && !who.admin) return missing();
-      if (commentId) await env.DB.prepare('DELETE FROM feedback_comments WHERE id = ? AND feedback_id = ?').bind(commentId, postId).run();
-      else {
+      if (commentId) {
+        await env.DB.prepare('DELETE FROM feedback_comment_likes WHERE comment_id = ?').bind(commentId).run();
+        await env.DB.prepare('DELETE FROM feedback_comments WHERE id = ? AND feedback_id = ?').bind(commentId, postId).run();
+      } else {
+        await env.DB.prepare('DELETE FROM feedback_comment_likes WHERE comment_id IN (SELECT id FROM feedback_comments WHERE feedback_id = ?)').bind(postId).run();
         await env.DB.prepare('DELETE FROM feedback_comments WHERE feedback_id = ?').bind(postId).run();
         await env.DB.prepare('DELETE FROM feedback_likes WHERE feedback_id = ?').bind(postId).run();
         await env.DB.prepare('DELETE FROM feedback WHERE id = ?').bind(postId).run();

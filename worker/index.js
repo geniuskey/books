@@ -63,7 +63,7 @@ export default {
     if (!origin || !allowed.includes(origin)) return reply(403, '이 사이트에서 접수할 수 없습니다.');
     headers['Access-Control-Allow-Origin'] = origin;
     const path = new URL(request.url).pathname;
-    const reaction = path.match(/^\/api\/feedback\/([0-9a-f-]{36})\/(comments|likes)$/i);
+    const reaction = path.match(/^\/api\/feedback\/([0-9a-f-]{36})\/(comments|likes|comments\/([0-9a-f-]{36})\/likes)$/i);
     const managed = path.match(/^\/api\/feedback\/([0-9a-f-]{36})(?:\/comments\/([0-9a-f-]{36}))?$/i);
     const isInbox = path === '/api/feedback/mine' || path === '/api/feedback/public' || path === '/api/admin/feedback' || /^\/api\/admin\/feedback\/[0-9a-f-]{36}$/i.test(path);
     if (path !== '/api/feedback' && !isInbox && !reaction && !managed) return reply(404, '요청한 주소를 찾을 수 없습니다.');

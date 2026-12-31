@@ -3,12 +3,17 @@ import { ownerHash } from './ownership.js';
 import { notifyAuthorOfReply } from './notify.js';
 import { mineColumn } from './manage.js';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const visible = "SELECT id FROM feedback WHERE id = ? AND visibility = 'public'";
+// Likes on a post or on one of its comments; both only while the post is public.
+const likeTargets = {
+  post: { table: 'feedback_likes', column: 'feedback_id', visible: "SELECT id FROM feedback WHERE id = ? AND visibility = 'public'" },
+  comment: { table: 'feedback_comment_likes', column: 'comment_id', visible: "SELECT id FROM feedback_comments WHERE id = ? AND feedback_id IN (SELECT id FROM feedback WHERE id = ? AND visibility = 'public')" },
+};
 // A thread keeps the visibility it was authorized under, so a concurrent change cannot widen access.
 const thread = 'SELECT id FROM feedback WHERE id = ? AND visibility = ?';
 
 export async function reactions(request, env, headers, match, readBody, ctx) {
-  const [, id, kind] = match;
+  const [, id, resource, commentLikeId] = match;
+  const kind = commentLikeId ? 'likes' : resource;
   const reply = (status, data) => new Response(JSON.stringify(data), { status, headers });
   const allowed = kind === 'comments' ? ['GET', 'POST'] : ['GET', 'PUT', 'DELETE'];
   if (!allowed.includes(request.method)) return reply(405, { error: '지원하지 않는 요청입니다.' });
@@ -38,8 +43,13 @@ export async function reactions(request, env, headers, match, readBody, ctx) {
     const url = new URL(request.url);
     if (kind === 'comments' && reading) {
       const page = url.searchParams.get('page') || '0';
-      if (!/^\d{1,5}$/.test(page)) return reply(400, { error: '검색 조건을 확인해 주세요.' });
-      const { results } = await env.DB.prepare(`SELECT id, nickname, message, created_at, edited_at, is_admin, author_sub IS NOT NULL AS google, ${mineColumn('feedback_comments')} FROM feedback_comments WHERE feedback_id IN (${thread}) ORDER BY created_at DESC, id DESC LIMIT 21 OFFSET ?`).bind(author?.sub ?? null, owner, id, parent.visibility, Number(page) * 20).all();
+      const order = url.searchParams.get('order') || 'desc';
+      const visitorId = url.searchParams.get('visitorId') || '';
+      if (!/^\d{1,5}$/.test(page) || !['asc', 'desc'].includes(order)) return reply(400, { error: '검색 조건을 확인해 주세요.' });
+      if (visitorId && !uuid.test(visitorId)) return reply(400, { error: '브라우저 식별 정보를 확인해 주세요.' });
+      const direction = order === 'asc' ? 'ASC' : 'DESC';
+      const likes = '(SELECT COUNT(*) FROM feedback_comment_likes WHERE comment_id = feedback_comments.id) AS like_count, EXISTS(SELECT 1 FROM feedback_comment_likes WHERE comment_id = feedback_comments.id AND visitor_id = ?) AS liked';
+      const { results } = await env.DB.prepare(`SELECT id, nickname, message, created_at, edited_at, is_admin, author_sub IS NOT NULL AS google, ${mineColumn('feedback_comments')}, ${likes} FROM feedback_comments WHERE feedback_id IN (${thread}) ORDER BY created_at ${direction}, id ${direction} LIMIT 21 OFFSET ?`).bind(author?.sub ?? null, owner, visitorId, id, parent.visibility, Number(page) * 20).all();
       return reply(200, { items: results.slice(0, 20), hasMore: results.length > 20 });
     }
     let data;
@@ -73,12 +83,16 @@ export async function reactions(request, env, headers, match, readBody, ctx) {
     }
     const visitorId = reading ? url.searchParams.get('visitorId') : data.visitorId;
     if (typeof visitorId !== 'string' || !uuid.test(visitorId)) return reply(400, { error: '브라우저 식별 정보를 확인해 주세요.' });
+    const { table, column, visible } = commentLikeId ? likeTargets.comment : likeTargets.post;
+    const target = commentLikeId ? [commentLikeId, id] : [id];
+    if (commentLikeId && !(await env.DB.prepare(visible).bind(...target).all()).results.length) return reply(404, { error: '댓글을 찾을 수 없습니다.' });
     if (request.method === 'PUT') {
-      await env.DB.prepare("INSERT INTO feedback_likes (feedback_id, visitor_id) SELECT id, ? FROM feedback WHERE id = ? AND visibility = 'public' ON CONFLICT(feedback_id, visitor_id) DO NOTHING").bind(visitorId, id).run();
+      // "WHERE true" keeps SQLite from reading ON CONFLICT as a join constraint.
+      await env.DB.prepare(`INSERT INTO ${table} (${column}, visitor_id) SELECT id, ? FROM (${visible}) WHERE true ON CONFLICT(${column}, visitor_id) DO NOTHING`).bind(visitorId, ...target).run();
     } else if (request.method === 'DELETE') {
-      await env.DB.prepare(`DELETE FROM feedback_likes WHERE visitor_id = ? AND feedback_id IN (${visible})`).bind(visitorId, id).run();
+      await env.DB.prepare(`DELETE FROM ${table} WHERE visitor_id = ? AND ${column} IN (${visible})`).bind(visitorId, ...target).run();
     }
-    const { results } = await env.DB.prepare(`SELECT COUNT(*) AS count, COALESCE(MAX(visitor_id = ?), 0) AS liked FROM feedback_likes WHERE feedback_id IN (${visible})`).bind(visitorId, id).all();
+    const { results } = await env.DB.prepare(`SELECT COUNT(*) AS count, COALESCE(MAX(visitor_id = ?), 0) AS liked FROM ${table} WHERE ${column} IN (${visible})`).bind(visitorId, ...target).all();
     return reply(200, { count: results[0].count, liked: Boolean(results[0].liked) });
   } catch { return reply(503, { error: '지금은 처리하기 어렵습니다. 잠시 후 다시 시도해 주세요.' }); }
 }

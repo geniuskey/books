@@ -33,6 +33,7 @@ function setup() {
   db.exec(readFileSync(new URL('../migrations/0006_feedback_email.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0007_google_authors.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0008_edit_delete.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../migrations/0009_comment_likes.sql', import.meta.url), 'utf8'));
   const publicId = crypto.randomUUID();
   const hiddenId = crypto.randomUUID();
   const insert = db.prepare('INSERT INTO feedback(id,type,message,visibility,is_hidden,page_url) VALUES (?, ?, ?, ?, ?, ?)');

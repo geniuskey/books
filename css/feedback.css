@@ -172,7 +172,7 @@
   .feedback-page .inbox-item { padding: 12px; }
   .feedback-page #inbox-status { padding: 8px 12px; }
   .feedback-page .inbox-comment { flex-wrap: wrap; }
-  .feedback-page .inbox-comment .inbox-meta { max-width: calc(100% - 70px); }
+  .feedback-page .inbox-comment .inbox-meta { max-width: calc(100% - 120px); }
   .feedback-page .inbox-comment .inbox-message { flex-basis: 100%; order: 3; }
   .feedback-page .inbox-comment time { margin-left: auto; }
   .comment-compose > summary { min-height: 44px; }
@@ -181,7 +181,7 @@
   .feedback-page .inbox-comment-form button { grid-column: 2; grid-row: 2; }
 }
 /* Stable action row; the editor spans the feed below both buttons. */
-.feedback-page .inbox-reactions { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 8px; }
+.feedback-page .inbox-reactions { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; gap: 6px 8px; }
 .feedback-page .inbox-reactions > button { grid-column: 1; grid-row: 1; }
 .feedback-page .inbox-thread, .feedback-page .comment-compose { display: contents; }
 .feedback-page .inbox-comment-count { display: none; }
@@ -192,6 +192,13 @@
 .feedback-page .inbox-reactions .reaction-action { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 30px; margin-left: -8px; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text-dim); font-size: 12.5px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .feedback-page .inbox-reactions .reaction-action::after { content: ""; position: absolute; inset: -7px -2px; }
 .feedback-page .inbox-reactions .reaction-comment { margin-left: 0; }
+.feedback-page .inbox-reactions .reaction-sort { grid-column: 3; grid-row: 1; justify-self: end; margin: 0 -8px 0 0; }
+.feedback-page .inbox-comment .reaction-like { flex-shrink: 0; align-self: flex-start; gap: 4px; min-height: 26px; margin: -2px -8px -2px -4px; padding: 2px 8px; }
+@media (max-width: 599px) {
+  .feedback-page .inbox-comment { align-items: center; gap: 2px 8px; }
+  .feedback-page .inbox-comment .reaction-like { align-self: center; }
+}
+.feedback-page .inbox-comment .reaction-like > span:empty:not(.reaction-icon) { display: none; }
 .feedback-page .inbox-reactions .reaction-action:hover:not(:disabled) { color: var(--accent); background: var(--accent-soft); }
 .feedback-page .reaction-action:is([aria-pressed="true"], [aria-expanded="true"]) { color: var(--accent); }
 .feedback-page .reaction-action:disabled { opacity: .6; cursor: wait; }
