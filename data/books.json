@@ -637,12 +637,12 @@
           "id": "computing",
           "name": "확률·계산",
           "en": "Probability & Computing",
-          "desc": "불확실성을 다루는 통계와 컴퓨터로 근사하는 계산"
+          "desc": "불확실성을 다루는 통계, 시간에 따라 변하는 랜덤 신호, 컴퓨터로 근사하는 계산"
         }
       ],
       "map": {
         "title": "공학 문제를 푸는 수학의 도구",
-        "desc": "MathBooks의 대학 수학 교재입니다. 공학 수학 입문에서 선형대수·미적분·미분방정식으로, 확률·통계와 수치해석으로 이어갑니다.",
+        "desc": "MathBooks의 대학 수학 교재입니다. 공학 수학 입문에서 선형대수·미적분·미분방정식으로, 확률·통계와 랜덤 프로세스, 수치해석으로 이어갑니다.",
         "links": [
           [
             "mathbook",
@@ -703,6 +703,26 @@
             "linearbook",
             "probability-statistics",
             "최소제곱·PCA와 회귀 분석"
+          ],
+          [
+            "probability-statistics",
+            "randombook",
+            "확률 변수와 분포에서 시간에 따라 변하는 확률 과정으로"
+          ],
+          [
+            "linearbook",
+            "randombook",
+            "공분산 행렬의 고유벡터로 상관 제거와 백색화"
+          ],
+          [
+            "odebook",
+            "randombook",
+            "전달 함수와 충격 응답을 랜덤 입력으로"
+          ],
+          [
+            "numericalbook",
+            "randombook",
+            "FFT로 전력스펙트럼밀도 추정하기"
           ]
         ]
       }
@@ -4353,6 +4373,39 @@
         "최적화·PDE"
       ],
       "motif": "numerical",
+      "stage": "computing"
+    },
+    {
+      "id": "randombook",
+      "code": "RND",
+      "title": "RandomBook",
+      "subtitle": "랜덤 프로세스 교과서",
+      "headline": "파형은 매번 달라도 통계는 매번 같다",
+      "description": "랜덤 벡터와 다변량 가우시안, 앙상블과 정상성·에르고딕성, 자기상관과 전력스펙트럼밀도, 랜덤 신호의 LTI 시스템 통과, 백색·협대역 잡음, 브라운 운동과 포아송·재생과정, 대기행렬, 마팅게일, 정합·위너·칼만 필터, 비가우시안·비정상 신호까지 — 표본 경로를 수백 개 뿌려 보며 익히는 전자·통신 공학의 확률 과정 교과서.",
+      "en": {
+        "title": "RandomBook",
+        "description": "Scatter hundreds of sample paths to learn random processes: PSD and LTI filtering, noise, Brownian motion, queues, martingales and Kalman filters."
+      },
+      "field": "math",
+      "status": "published",
+      "publishedAt": "2026-12-31",
+      "level": "공대 3–4학년",
+      "url": "https://math.euiyun.com/random/",
+      "repo": "https://github.com/geniuskey/math-books",
+      "checkout": "math-books/random",
+      "color": "#0b7285",
+      "colorDark": "#3bc9db",
+      "chapters": 19,
+      "simulators": 146,
+      "topics": [
+        "정상성·에르고딕성",
+        "자기상관·PSD",
+        "LTI 통과·잡음",
+        "브라운·포아송·재생과정",
+        "대기행렬·마팅게일",
+        "정합·위너·칼만 필터"
+      ],
+      "motif": "random",
       "stage": "computing"
     },
     {

@@ -1338,7 +1338,7 @@
   };
   Object.assign(M, SCI);
 
-  // MathBooks covers (math-books), MIT: linear, calculus, ode, numerical.
+  // MathBooks covers (math-books), MIT: linear, calculus, ode, numerical, random.
   const poly = (f, x0, x1, step = 2) => { const out = []; for (let x = x0; x <= x1 + 1e-9; x += step) out.push(`${+x.toFixed(1)},${+f(x).toFixed(1)}`); return out; };
   const MATH = {
     linear() {
@@ -1406,6 +1406,22 @@
       s += `<text x="${X(Math.SQRT2) - 10}" y="${Y(0) + 15}" fill="${W}" font-size="10" font-family="monospace">√2</text>`;
       s += `<text x="${X(xs[0]) - 8}" y="${Y(0) + 15}" fill="${W}" fill-opacity=".8" font-size="9" font-family="monospace">x₀</text>`;
       s += `<text x="${X(0.8) + 6}" y="20" fill="${W}" fill-opacity=".85" font-size="10" font-family="monospace">x−f/f′</text>`;
+      return svg(s);
+    },
+    random() {
+      // 브라운 운동의 부채꼴: 한 점에서 출발한 표본 경로들이 ±2√t 포물선 안에 퍼진다. 노란 경로 하나를 점이 따라간다.
+      const x0 = 22, y0 = 65, n = 84, dx = 2, k = 25;
+      const walk = (seed) => { let s = seed, b = 0; const u = () => (s = (s * 16807) % 2147483647) / 2147483647, out = [[x0, y0]]; for (let i = 1; i <= n; i++) { b += Math.sqrt(1 / n) * Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u()); out.push([x0 + i * dx, y0 - k * b]); } return out; };
+      const d = (p) => "M" + p.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join("L");
+      const env = (sg) => d(range(43).map((i) => [x0 + i * 4, y0 - sg * 2 * k * Math.sqrt(i / 42)]));
+      let s = `<path d="M${x0} 12V118M${x0} ${y0}H194" stroke="${W}" stroke-opacity=".4"/>`;
+      s += `<path d="${env(1)}M${x0} ${y0}${env(-1).slice(1).replace(/^[^L]*/, "")}" fill="none" stroke="${W}" stroke-opacity=".6" stroke-dasharray="4 3"/>`;
+      [5, 23, 71, 104, 222, 317].forEach((q) => { s += `<path d="${d(walk(q * 7919))}" fill="none" stroke="${W}" stroke-opacity=".38" stroke-width="1.2" stroke-linejoin="round"/>`; });
+      const main = d(walk(221732));
+      s += `<path d="${main}" fill="none" stroke="#ffd43b" stroke-opacity=".3" stroke-width="1.6"/>`;
+      s += `<path class="mt-trace" style="animation-delay:-4.6s" pathLength="1" stroke-dasharray="1" d="${main}" fill="none" stroke="#ffd43b" stroke-width="2.2" stroke-linejoin="round"/>`;
+      s += `<circle cx="${x0}" cy="${y0}" r="2.6" fill="${W}"/><circle class="mt-ride" style="offset-path:path('${main}');animation-delay:-4.6s" r="3.4" fill="#ffd43b"/>`;
+      s += `<text x="30" y="24" fill="${W}" font-size="10" font-family="monospace">±2√t</text>`;
       return svg(s);
     },
   };

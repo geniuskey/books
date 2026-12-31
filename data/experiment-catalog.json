@@ -49632,6 +49632,882 @@
     "link": "chapters/splines.html#sim-sl-bspline"
   },
   {
+    "id": "randombook/autocorrelation/sim-ac-slide",
+    "bookId": "randombook",
+    "title": "밀어서 곱하기: R(τ)가 한 점씩 그려진다",
+    "link": "chapters/autocorrelation.html#sim-ac-slide"
+  },
+  {
+    "id": "randombook/autocorrelation/sim-ac-valid",
+    "bookId": "randombook",
+    "title": "자기상관이 될 수 없는 것 고르기",
+    "link": "chapters/autocorrelation.html#sim-ac-valid"
+  },
+  {
+    "id": "randombook/autocorrelation/sim-ac-ctime",
+    "bookId": "randombook",
+    "title": "상관 시간과 거칠기",
+    "link": "chapters/autocorrelation.html#sim-ac-ctime"
+  },
+  {
+    "id": "randombook/autocorrelation/sim-ac-models",
+    "bookId": "randombook",
+    "title": "모형과 자기상관",
+    "link": "chapters/autocorrelation.html#sim-ac-models"
+  },
+  {
+    "id": "randombook/autocorrelation/sim-ac-band",
+    "bookId": "randombook",
+    "title": "표본 자기상관과 신뢰 띠",
+    "link": "chapters/autocorrelation.html#sim-ac-band"
+  },
+  {
+    "id": "randombook/autocorrelation/sim-ac-radar",
+    "bookId": "randombook",
+    "title": "레이더: 묻힌 메아리의 거리",
+    "link": "chapters/autocorrelation.html#sim-ac-radar"
+  },
+  {
+    "id": "randombook/autocorrelation/sim-ac-gps",
+    "bookId": "randombook",
+    "title": "GPS: 위성마다 다른 부호",
+    "link": "chapters/autocorrelation.html#sim-ac-gps"
+  },
+  {
+    "id": "randombook/autocorrelation/sim-ac-hidden",
+    "bookId": "randombook",
+    "title": "묻힌 사인파 찾기",
+    "link": "chapters/autocorrelation.html#sim-ac-hidden"
+  },
+  {
+    "id": "randombook/brownian/sim-bm-split",
+    "bookId": "randombook",
+    "title": "걸음 쪼개기: 세 가지 걸음 크기",
+    "link": "chapters/brownian.html#sim-bm-split"
+  },
+  {
+    "id": "randombook/brownian/sim-bm-fan",
+    "bookId": "randombook",
+    "title": "부채꼴과 세로 단면, 두 시각의 공분산",
+    "link": "chapters/brownian.html#sim-bm-fan"
+  },
+  {
+    "id": "randombook/brownian/sim-bm-zoom",
+    "bookId": "randombook",
+    "title": "브라운 확대경: 65,536배까지",
+    "link": "chapters/brownian.html#sim-bm-zoom"
+  },
+  {
+    "id": "randombook/brownian/sim-bm-qv",
+    "bookId": "randombook",
+    "title": "제곱합은 t로, 길이는 무한대로",
+    "link": "chapters/brownian.html#sim-bm-qv"
+  },
+  {
+    "id": "randombook/brownian/sim-bm-reflect",
+    "bookId": "randombook",
+    "title": "뒤집어 보기: 닿은 경로의 절반만 위에 남는다",
+    "link": "chapters/brownian.html#sim-bm-reflect"
+  },
+  {
+    "id": "randombook/brownian/sim-bm-hit",
+    "bookId": "randombook",
+    "title": "도달 시간의 두꺼운 꼬리와 자리 잡지 못하는 평균",
+    "link": "chapters/brownian.html#sim-bm-hit"
+  },
+  {
+    "id": "randombook/brownian/sim-bm-2d",
+    "bookId": "randombook",
+    "title": "현미경 속 입자: 제곱 변위로 볼츠만 상수 재기",
+    "link": "chapters/brownian.html#sim-bm-2d"
+  },
+  {
+    "id": "randombook/brownian/sim-bm-gbm",
+    "bookId": "randombook",
+    "title": "기하 브라운 운동: 평균은 자라는데 내 경로는?",
+    "link": "chapters/brownian.html#sim-bm-gbm"
+  },
+  {
+    "id": "randombook/ensemble/sim-en-box",
+    "bookId": "randombook",
+    "title": "상자에서 경로 뽑기와 세로 단면",
+    "link": "chapters/ensemble.html#sim-en-box"
+  },
+  {
+    "id": "randombook/ensemble/sim-en-gallery",
+    "bookId": "randombook",
+    "title": "과정 갤러리: 여덟 상자에서 네 장씩",
+    "link": "chapters/ensemble.html#sim-en-gallery"
+  },
+  {
+    "id": "randombook/ensemble/sim-en-pair",
+    "bookId": "randombook",
+    "title": "두 시각을 잡아 R(t₁, t₂) 재기",
+    "link": "chapters/ensemble.html#sim-en-pair"
+  },
+  {
+    "id": "randombook/ensemble/sim-en-heat",
+    "bookId": "randombook",
+    "title": "R(t₁, t₂) 지도: 띠 무늬와 ㄴ자 무늬",
+    "link": "chapters/ensemble.html#sim-en-heat"
+  },
+  {
+    "id": "randombook/ensemble/sim-en-phase",
+    "bookId": "randombook",
+    "title": "랜덤 위상 사인의 앙상블 평균",
+    "link": "chapters/ensemble.html#sim-en-phase"
+  },
+  {
+    "id": "randombook/ensemble/sim-en-tele",
+    "bookId": "randombook",
+    "title": "랜덤 전신 신호: 짝수 번이면 +1, 홀수 번이면 −1",
+    "link": "chapters/ensemble.html#sim-en-tele"
+  },
+  {
+    "id": "randombook/ensemble/sim-en-walk",
+    "bookId": "randombook",
+    "title": "랜덤 워크 부채꼴: 두 시각이 공유하는 걸음",
+    "link": "chapters/ensemble.html#sim-en-walk"
+  },
+  {
+    "id": "randombook/ensemble/sim-en-incr",
+    "bookId": "randombook",
+    "title": "증분끼리의 상관: 겹친 만큼만 닮는다",
+    "link": "chapters/ensemble.html#sim-en-incr"
+  },
+  {
+    "id": "randombook/filters/sim-ft-shape",
+    "bookId": "randombook",
+    "title": "필터 모양 바꾸기: 정합에서 벗어난 만큼 잃는다",
+    "link": "chapters/filters.html#sim-ft-shape"
+  },
+  {
+    "id": "randombook/filters/sim-ft-find",
+    "bookId": "randombook",
+    "title": "잡음에 묻힌 펄스 찾기",
+    "link": "chapters/filters.html#sim-ft-find"
+  },
+  {
+    "id": "randombook/filters/sim-ft-ber",
+    "bookId": "randombook",
+    "title": "오류율 곡선과 몬테카를로",
+    "link": "chapters/filters.html#sim-ft-ber"
+  },
+  {
+    "id": "randombook/filters/sim-ft-wiener",
+    "bookId": "randombook",
+    "title": "위너 이득 곡선과 파형 복원",
+    "link": "chapters/filters.html#sim-ft-wiener"
+  },
+  {
+    "id": "randombook/filters/sim-ft-hopf",
+    "bookId": "randombook",
+    "title": "탭 수와 위너–호프, 그리고 LMS의 학습",
+    "link": "chapters/filters.html#sim-ft-hopf"
+  },
+  {
+    "id": "randombook/filters/sim-ft-k1",
+    "bookId": "randombook",
+    "title": "1차원 칼만: Q와 R이 정하는 믿음",
+    "link": "chapters/filters.html#sim-ft-k1"
+  },
+  {
+    "id": "randombook/filters/sim-ft-track",
+    "bookId": "randombook",
+    "title": "2차원 표적 추적: 경로를 직접 그려 보기",
+    "link": "chapters/filters.html#sim-ft-track"
+  },
+  {
+    "id": "randombook/filters/sim-ft-compare",
+    "bookId": "randombook",
+    "title": "한 신호, 세 필터: 가중치와 오차",
+    "link": "chapters/filters.html#sim-ft-compare"
+  },
+  {
+    "id": "randombook/gaussian-process/sim-gp-cov",
+    "bookId": "randombook",
+    "title": "공분산 지도의 한 점 ↔ 두 시각의 산점도",
+    "link": "chapters/gaussian-process.html#sim-gp-cov"
+  },
+  {
+    "id": "randombook/gaussian-process/sim-gp-kernel",
+    "bookId": "randombook",
+    "title": "커널과 길이 척도가 경로를 빚는다",
+    "link": "chapters/gaussian-process.html#sim-gp-kernel"
+  },
+  {
+    "id": "randombook/gaussian-process/sim-gp-seq",
+    "bookId": "randombook",
+    "title": "한 점씩 이어 그리기",
+    "link": "chapters/gaussian-process.html#sim-gp-seq"
+  },
+  {
+    "id": "randombook/gaussian-process/sim-gp-deriv",
+    "bookId": "randombook",
+    "title": "차분의 간격을 줄이면: 멈추는가, 터지는가",
+    "link": "chapters/gaussian-process.html#sim-gp-deriv"
+  },
+  {
+    "id": "randombook/gaussian-process/sim-gp-rice",
+    "bookId": "randombook",
+    "title": "문턱을 몇 번 넘나: 세어 보기와 라이스 공식",
+    "link": "chapters/gaussian-process.html#sim-gp-rice"
+  },
+  {
+    "id": "randombook/gaussian-process/sim-gp-reg",
+    "bookId": "randombook",
+    "title": "구멍을 뚫어 지형 맞히기",
+    "link": "chapters/gaussian-process.html#sim-gp-reg"
+  },
+  {
+    "id": "randombook/gaussian-process/sim-gp-ou",
+    "bookId": "randombook",
+    "title": "평균으로 끌려오는 과정",
+    "link": "chapters/gaussian-process.html#sim-gp-ou"
+  },
+  {
+    "id": "randombook/gaussian-process/sim-gp-not",
+    "bookId": "randombook",
+    "title": "가짜 가려내기: 증분의 분포를 본다",
+    "link": "chapters/gaussian-process.html#sim-gp-not"
+  },
+  {
+    "id": "randombook/gaussian-vectors/sim-gv-density",
+    "bookId": "randombook",
+    "title": "밀도 지도와 주변 분포: σ와 ρ 돌려 보기",
+    "link": "chapters/gaussian-vectors.html#sim-gv-density"
+  },
+  {
+    "id": "randombook/gaussian-vectors/sim-gv-ellipse",
+    "bookId": "randombook",
+    "title": "확률 타원 안의 점 세기",
+    "link": "chapters/gaussian-vectors.html#sim-gv-ellipse"
+  },
+  {
+    "id": "randombook/gaussian-vectors/sim-gv-proj",
+    "bookId": "randombook",
+    "title": "어느 방향에서 보아도 종 모양인가",
+    "link": "chapters/gaussian-vectors.html#sim-gv-proj"
+  },
+  {
+    "id": "randombook/gaussian-vectors/sim-gv-pm",
+    "bookId": "randombook",
+    "title": "주변만 가우시안인 짝: X + Y가 들통낸다",
+    "link": "chapters/gaussian-vectors.html#sim-gv-pm"
+  },
+  {
+    "id": "randombook/gaussian-vectors/sim-gv-cond",
+    "bookId": "randombook",
+    "title": "단면 끌기: 관측이 분포를 옮기고 좁힌다",
+    "link": "chapters/gaussian-vectors.html#sim-gv-cond"
+  },
+  {
+    "id": "randombook/gaussian-vectors/sim-gv-fusion",
+    "bookId": "randombook",
+    "title": "두 센서의 타원 겹치기",
+    "link": "chapters/gaussian-vectors.html#sim-gv-fusion"
+  },
+  {
+    "id": "randombook/gaussian-vectors/sim-gv-moment",
+    "bookId": "randombook",
+    "title": "4차 적률: 공분산만으로 맞힐 수 있는가",
+    "link": "chapters/gaussian-vectors.html#sim-gv-moment"
+  },
+  {
+    "id": "randombook/gaussian-vectors/sim-gv-clt",
+    "bookId": "randombook",
+    "title": "합의 분포가 종 모양으로: 가운데와 꼬리",
+    "link": "chapters/gaussian-vectors.html#sim-gv-clt"
+  },
+  {
+    "id": "randombook/glossary/sim-gl-gallery",
+    "bookId": "randombook",
+    "title": "표본 경로 갤러리: 경로 40개와 분산",
+    "link": "chapters/glossary.html#sim-gl-gallery"
+  },
+  {
+    "id": "randombook/glossary/sim-gl-chooser",
+    "bookId": "randombook",
+    "title": "이 문제, 무엇으로 풀까?",
+    "link": "chapters/glossary.html#sim-gl-chooser"
+  },
+  {
+    "id": "randombook/glossary/sim-gl-queue",
+    "bookId": "randombook",
+    "title": "같은 손님, 다른 줄",
+    "link": "chapters/glossary.html#sim-gl-queue"
+  },
+  {
+    "id": "randombook/lti-response/sim-lr-draw",
+    "bookId": "randombook",
+    "title": "파형은 매번 다르고, 통계는 매번 같다",
+    "link": "chapters/lti-response.html#sim-lr-draw"
+  },
+  {
+    "id": "randombook/lti-response/sim-lr-twostep",
+    "bookId": "randombook",
+    "title": "두 걸음으로 만드는 출력 자기상관",
+    "link": "chapters/lti-response.html#sim-lr-twostep"
+  },
+  {
+    "id": "randombook/lti-response/sim-lr-master",
+    "bookId": "randombook",
+    "title": "필터를 끌면 파형·자기상관·PSD가 함께 바뀐다",
+    "link": "chapters/lti-response.html#sim-lr-master"
+  },
+  {
+    "id": "randombook/lti-response/sim-lr-enbw",
+    "bookId": "randombook",
+    "title": "넓이가 같은 직사각형 찾기",
+    "link": "chapters/lti-response.html#sim-lr-enbw"
+  },
+  {
+    "id": "randombook/lti-response/sim-lr-mse",
+    "bookId": "randombook",
+    "title": "너무 좁으면 신호가 뭉개지고, 너무 넓으면 잡음이 샌다",
+    "link": "chapters/lti-response.html#sim-lr-mse"
+  },
+  {
+    "id": "randombook/lti-response/sim-lr-sysid",
+    "bookId": "randombook",
+    "title": "잡음을 넣어 상자 속 필터 알아내기",
+    "link": "chapters/lti-response.html#sim-lr-sysid"
+  },
+  {
+    "id": "randombook/lti-response/sim-lr-shape",
+    "bookId": "randombook",
+    "title": "PSD를 손으로 그리면 그런 잡음이 나온다",
+    "link": "chapters/lti-response.html#sim-lr-shape"
+  },
+  {
+    "id": "randombook/lti-response/sim-lr-transient",
+    "bookId": "randombook",
+    "title": "스위치를 켠 직후: 아직 정상이 아니다",
+    "link": "chapters/lti-response.html#sim-lr-transient"
+  },
+  {
+    "id": "randombook/lti/sim-lt-judge",
+    "bookId": "randombook",
+    "title": "LTI 판정 상자: 두 길의 결과를 겹쳐 보기",
+    "link": "chapters/lti.html#sim-lt-judge"
+  },
+  {
+    "id": "randombook/lti/sim-lt-stack",
+    "bookId": "randombook",
+    "title": "임펄스 응답 겹쳐 쌓기",
+    "link": "chapters/lti.html#sim-lt-stack"
+  },
+  {
+    "id": "randombook/lti/sim-lt-conv",
+    "bookId": "randombook",
+    "title": "컨볼루션 슬라이딩: 뒤집고 밀고 곱하고 더하기",
+    "link": "chapters/lti.html#sim-lt-conv"
+  },
+  {
+    "id": "randombook/lti/sim-lt-sine",
+    "bookId": "randombook",
+    "title": "사인파를 넣어 H(f)를 한 점씩 재기",
+    "link": "chapters/lti.html#sim-lt-sine"
+  },
+  {
+    "id": "randombook/lti/sim-lt-rc",
+    "bookId": "randombook",
+    "title": "RC 필터에 네모파 넣기: 선마다 H(f)를 곱한다",
+    "link": "chapters/lti.html#sim-lt-rc"
+  },
+  {
+    "id": "randombook/lti/sim-lt-ma",
+    "bookId": "randombook",
+    "title": "이동 평균의 길이와 영점",
+    "link": "chapters/lti.html#sim-lt-ma"
+  },
+  {
+    "id": "randombook/lti/sim-lt-pole",
+    "bookId": "randombook",
+    "title": "극점 끌기: 임펄스 응답과 봉우리",
+    "link": "chapters/lti.html#sim-lt-pole"
+  },
+  {
+    "id": "randombook/lti/sim-lt-energy",
+    "bookId": "randombook",
+    "title": "에너지 스펙트럼: 펄스 길이와 필터 대역폭",
+    "link": "chapters/lti.html#sim-lt-energy"
+  },
+  {
+    "id": "randombook/martingale/sim-mg-tree",
+    "bookId": "randombook",
+    "title": "나무의 평균: 정보가 늘 때 예측이 움직이는 법",
+    "link": "chapters/martingale.html#sim-mg-tree"
+  },
+  {
+    "id": "randombook/martingale/sim-mg-strat",
+    "bookId": "randombook",
+    "title": "베팅 전략 실험실: 분포는 바뀌고 평균은 그대로",
+    "link": "chapters/martingale.html#sim-mg-strat"
+  },
+  {
+    "id": "randombook/martingale/sim-mg-stop",
+    "bookId": "randombook",
+    "title": "멈춤 규칙 고르기: 합법과 반칙",
+    "link": "chapters/martingale.html#sim-mg-stop"
+  },
+  {
+    "id": "randombook/martingale/sim-mg-ruin",
+    "bookId": "randombook",
+    "title": "파산 확률과 걸리는 시간",
+    "link": "chapters/martingale.html#sim-mg-ruin"
+  },
+  {
+    "id": "randombook/martingale/sim-mg-double",
+    "bookId": "randombook",
+    "title": "두 배 걸기: 매일 1원씩 벌다가",
+    "link": "chapters/martingale.html#sim-mg-double"
+  },
+  {
+    "id": "randombook/martingale/sim-mg-sprt",
+    "bookId": "randombook",
+    "title": "순차 확률비 검정: 두 경계 사이의 랜덤 워크",
+    "link": "chapters/martingale.html#sim-mg-sprt"
+  },
+  {
+    "id": "randombook/martingale/sim-mg-polya",
+    "bookId": "randombook",
+    "title": "폴리아 항아리: 반드시 수렴하지만 어디로 갈지는 모른다",
+    "link": "chapters/martingale.html#sim-mg-polya"
+  },
+  {
+    "id": "randombook/martingale/sim-mg-exp",
+    "bookId": "randombook",
+    "title": "지수 마팅게일: 평균은 1, 거의 모든 경로는 0으로",
+    "link": "chapters/martingale.html#sim-mg-exp"
+  },
+  {
+    "id": "randombook/noise/sim-ns-white",
+    "bookId": "randombook",
+    "title": "대역폭과 상관: 잡음을 얼마나 촘촘히 뽑을까",
+    "link": "chapters/noise.html#sim-ns-white"
+  },
+  {
+    "id": "randombook/noise/sim-ns-thermal",
+    "bookId": "randombook",
+    "title": "열잡음·산탄 잡음 계산기",
+    "link": "chapters/noise.html#sim-ns-thermal"
+  },
+  {
+    "id": "randombook/noise/sim-ns-color",
+    "bookId": "randombook",
+    "title": "잡음의 색: 보고, 재고, 듣기",
+    "link": "chapters/noise.html#sim-ns-color"
+  },
+  {
+    "id": "randombook/noise/sim-ns-iq",
+    "bookId": "randombook",
+    "title": "떠도는 화살표: I·Q 궤적과 포락선",
+    "link": "chapters/noise.html#sim-ns-iq"
+  },
+  {
+    "id": "randombook/noise/sim-ns-rice",
+    "bookId": "randombook",
+    "title": "레일리에서 라이스로: 신호를 키우기",
+    "link": "chapters/noise.html#sim-ns-rice"
+  },
+  {
+    "id": "randombook/noise/sim-ns-chain",
+    "bookId": "randombook",
+    "title": "수신기의 잡음 사슬",
+    "link": "chapters/noise.html#sim-ns-chain"
+  },
+  {
+    "id": "randombook/noise/sim-ns-quant",
+    "bookId": "randombook",
+    "title": "양자화 오차는 언제 잡음처럼 보이는가",
+    "link": "chapters/noise.html#sim-ns-quant"
+  },
+  {
+    "id": "randombook/noise/sim-ns-threshold",
+    "bookId": "randombook",
+    "title": "문턱 정하기: 오경보와 놓침",
+    "link": "chapters/noise.html#sim-ns-threshold"
+  },
+  {
+    "id": "randombook/non-gaussian/sim-ng-four",
+    "bookId": "randombook",
+    "title": "네 칸 상자: 같은 히스토그램, 다른 원인",
+    "link": "chapters/non-gaussian.html#sim-ng-four"
+  },
+  {
+    "id": "randombook/non-gaussian/sim-ng-dist",
+    "bookId": "randombook",
+    "title": "분포 고르기: 파형, 히스토그램, Q–Q 그림",
+    "link": "chapters/non-gaussian.html#sim-ng-dist"
+  },
+  {
+    "id": "randombook/non-gaussian/sim-ng-phase",
+    "bookId": "randombook",
+    "title": "같은 PSD, 다른 신호: 위상만 섞기",
+    "link": "chapters/non-gaussian.html#sim-ng-phase"
+  },
+  {
+    "id": "randombook/non-gaussian/sim-ng-run",
+    "bookId": "randombook",
+    "title": "추정이 자리를 잡는가: 기록을 늘려 가며",
+    "link": "chapters/non-gaussian.html#sim-ng-run"
+  },
+  {
+    "id": "randombook/non-gaussian/sim-ng-bispec",
+    "bookId": "randombook",
+    "title": "바이코히런스로 위상 결합 찾기",
+    "link": "chapters/non-gaussian.html#sim-ng-bispec"
+  },
+  {
+    "id": "randombook/non-gaussian/sim-ng-impulse",
+    "bookId": "randombook",
+    "title": "임펄스 잡음 속의 비트: 상관기 대 클리핑",
+    "link": "chapters/non-gaussian.html#sim-ng-impulse"
+  },
+  {
+    "id": "randombook/non-gaussian/sim-ng-median",
+    "bookId": "randombook",
+    "title": "중앙값 필터 대 이동 평균",
+    "link": "chapters/non-gaussian.html#sim-ng-median"
+  },
+  {
+    "id": "randombook/non-gaussian/sim-ng-ica",
+    "bookId": "randombook",
+    "title": "백색화한 구름을 돌려 원래 신호 찾기",
+    "link": "chapters/non-gaussian.html#sim-ng-ica"
+  },
+  {
+    "id": "randombook/nonstationary/sim-nt-gallery",
+    "bookId": "randombook",
+    "title": "종류 갤러리: 이동 창으로 재는 평균, 표준편차, 상관",
+    "link": "chapters/nonstationary.html#sim-nt-gallery"
+  },
+  {
+    "id": "randombook/nonstationary/sim-nt-spurious",
+    "bookId": "randombook",
+    "title": "독립인 두 신호의 가짜 상관",
+    "link": "chapters/nonstationary.html#sim-nt-spurious"
+  },
+  {
+    "id": "randombook/nonstationary/sim-nt-order",
+    "bookId": "randombook",
+    "title": "전체 PSD가 숨기는 것: 창을 밀어 순서 찾기",
+    "link": "chapters/nonstationary.html#sim-nt-order"
+  },
+  {
+    "id": "randombook/nonstationary/sim-nt-spec",
+    "bookId": "randombook",
+    "title": "스펙트로그램의 창 길이",
+    "link": "chapters/nonstationary.html#sim-nt-spec"
+  },
+  {
+    "id": "randombook/nonstationary/sim-nt-box",
+    "bookId": "randombook",
+    "title": "불확정성의 한계선에 다가가기",
+    "link": "chapters/nonstationary.html#sim-nt-box"
+  },
+  {
+    "id": "randombook/nonstationary/sim-nt-wavelet",
+    "bookId": "randombook",
+    "title": "같은 신호, 두 가지 타일",
+    "link": "chapters/nonstationary.html#sim-nt-wavelet"
+  },
+  {
+    "id": "randombook/nonstationary/sim-nt-cusum",
+    "bookId": "randombook",
+    "title": "CUSUM의 문턱: 오경보와 지연",
+    "link": "chapters/nonstationary.html#sim-nt-cusum"
+  },
+  {
+    "id": "randombook/nonstationary/sim-nt-track",
+    "bookId": "randombook",
+    "title": "망각 계수: 흔들림과 뒤처짐",
+    "link": "chapters/nonstationary.html#sim-nt-track"
+  },
+  {
+    "id": "randombook/poisson/sim-pp-count",
+    "bookId": "randombook",
+    "title": "계단 하나, 계단 수백 개, 세로 단면",
+    "link": "chapters/poisson.html#sim-pp-count"
+  },
+  {
+    "id": "randombook/poisson/sim-pp-memoryless",
+    "bookId": "randombook",
+    "title": "이미 기다린 시간은 도움이 되는가",
+    "link": "chapters/poisson.html#sim-pp-memoryless"
+  },
+  {
+    "id": "randombook/poisson/sim-pp-erlang",
+    "bookId": "randombook",
+    "title": "n번째 도착까지: 지수에서 종 모양으로",
+    "link": "chapters/poisson.html#sim-pp-erlang"
+  },
+  {
+    "id": "randombook/poisson/sim-pp-split",
+    "bookId": "randombook",
+    "title": "두 흐름을 합치고, 다시 나누기",
+    "link": "chapters/poisson.html#sim-pp-split"
+  },
+  {
+    "id": "randombook/poisson/sim-pp-uniform",
+    "bookId": "randombook",
+    "title": "딱 n개인 경로만 골라내기",
+    "link": "chapters/poisson.html#sim-pp-uniform"
+  },
+  {
+    "id": "randombook/poisson/sim-pp-nhpp",
+    "bookId": "randombook",
+    "title": "콜센터의 하루: 도착률 곡선을 끌어 보기",
+    "link": "chapters/poisson.html#sim-pp-nhpp"
+  },
+  {
+    "id": "randombook/poisson/sim-pp-shot",
+    "bookId": "randombook",
+    "title": "펄스가 드물 때와 겹칠 때",
+    "link": "chapters/poisson.html#sim-pp-shot"
+  },
+  {
+    "id": "randombook/poisson/sim-pp-fano",
+    "bookId": "randombook",
+    "title": "평균 도착률은 모두 1: 무엇이 다른가",
+    "link": "chapters/poisson.html#sim-pp-fano"
+  },
+  {
+    "id": "randombook/psd/sim-ps-cloud",
+    "bookId": "randombook",
+    "title": "XT(f)의 구름: 평균은 0, 크기의 제곱은 PSD",
+    "link": "chapters/psd.html#sim-ps-cloud"
+  },
+  {
+    "id": "randombook/psd/sim-ps-analyzer",
+    "bookId": "randombook",
+    "title": "필터 하나로 만든 스펙트럼 분석기",
+    "link": "chapters/psd.html#sim-ps-analyzer"
+  },
+  {
+    "id": "randombook/psd/sim-ps-pair",
+    "bookId": "randombook",
+    "title": "R(τ) ↔ S(f): 폭을 끌면 반대쪽이 움직인다",
+    "link": "chapters/psd.html#sim-ps-pair"
+  },
+  {
+    "id": "randombook/psd/sim-ps-band",
+    "bookId": "randombook",
+    "title": "대역 전력: 띠를 끌어 넓이 재기",
+    "link": "chapters/psd.html#sim-ps-band"
+  },
+  {
+    "id": "randombook/psd/sim-ps-alias",
+    "bookId": "randombook",
+    "title": "접힘: fs를 낮추면 꼬리가 되돌아온다",
+    "link": "chapters/psd.html#sim-ps-alias"
+  },
+  {
+    "id": "randombook/psd/sim-ps-period",
+    "bookId": "randombook",
+    "title": "주기도표: N을 128배 늘려도",
+    "link": "chapters/psd.html#sim-ps-period"
+  },
+  {
+    "id": "randombook/psd/sim-ps-welch",
+    "bookId": "randombook",
+    "title": "웰치 구간 길이: 분해능과 분산의 줄다리기",
+    "link": "chapters/psd.html#sim-ps-welch"
+  },
+  {
+    "id": "randombook/psd/sim-ps-leak",
+    "bookId": "randombook",
+    "title": "창과 누설: 센 음 옆의 약한 음 찾기",
+    "link": "chapters/psd.html#sim-ps-leak"
+  },
+  {
+    "id": "randombook/queueing/sim-qu-live",
+    "bookId": "randombook",
+    "title": "움직이는 줄: 창구 하나",
+    "link": "chapters/queueing.html#sim-qu-live"
+  },
+  {
+    "id": "randombook/queueing/sim-qu-balance",
+    "bookId": "randombook",
+    "title": "경계를 넘는 횟수 세기",
+    "link": "chapters/queueing.html#sim-qu-balance"
+  },
+  {
+    "id": "randombook/queueing/sim-qu-little",
+    "bookId": "randombook",
+    "title": "같은 넓이를 가로로, 세로로",
+    "link": "chapters/queueing.html#sim-qu-little"
+  },
+  {
+    "id": "randombook/queueing/sim-qu-util",
+    "bookId": "randombook",
+    "title": "이용률 ρ와 대기 시간의 폭발",
+    "link": "chapters/queueing.html#sim-qu-util"
+  },
+  {
+    "id": "randombook/queueing/sim-qu-pool",
+    "bookId": "randombook",
+    "title": "줄 따로 vs 줄 하나 vs 빠른 창구 하나",
+    "link": "chapters/queueing.html#sim-qu-pool"
+  },
+  {
+    "id": "randombook/queueing/sim-qu-erlang",
+    "bookId": "randombook",
+    "title": "얼랑 B·C 계산기",
+    "link": "chapters/queueing.html#sim-qu-erlang"
+  },
+  {
+    "id": "randombook/queueing/sim-qu-mg1",
+    "bookId": "randombook",
+    "title": "평균은 같고 산포만 다른 서비스",
+    "link": "chapters/queueing.html#sim-qu-mg1"
+  },
+  {
+    "id": "randombook/queueing/sim-qu-kingman",
+    "bookId": "randombook",
+    "title": "이용률 × 변동성 × 시간",
+    "link": "chapters/queueing.html#sim-qu-kingman"
+  },
+  {
+    "id": "randombook/random-vectors/sim-rv-box",
+    "bookId": "randombook",
+    "title": "상자에서 N번 뽑기: 히스토그램과 표본 평균",
+    "link": "chapters/random-vectors.html#sim-rv-box"
+  },
+  {
+    "id": "randombook/random-vectors/sim-rv-joint",
+    "bookId": "randombook",
+    "title": "점구름을 세로로 자르기: 주변과 조건부",
+    "link": "chapters/random-vectors.html#sim-rv-joint"
+  },
+  {
+    "id": "randombook/random-vectors/sim-rv-uncorr",
+    "bookId": "randombook",
+    "title": "무상관인가, 독립인가: 여섯 가지 점구름",
+    "link": "chapters/random-vectors.html#sim-rv-uncorr"
+  },
+  {
+    "id": "randombook/random-vectors/sim-rv-ellipse",
+    "bookId": "randombook",
+    "title": "공분산 타원 끌기: 방향마다 다른 분산",
+    "link": "chapters/random-vectors.html#sim-rv-ellipse"
+  },
+  {
+    "id": "randombook/random-vectors/sim-rv-linear",
+    "bookId": "randombook",
+    "title": "행렬 A 끌기 ↔ 출력 타원 AΣAᵀ",
+    "link": "chapters/random-vectors.html#sim-rv-linear"
+  },
+  {
+    "id": "randombook/random-vectors/sim-rv-whiten",
+    "bookId": "randombook",
+    "title": "백색화 단계별로: 돌리고, 줄이고, 다시 돌려 보기",
+    "link": "chapters/random-vectors.html#sim-rv-whiten"
+  },
+  {
+    "id": "randombook/random-vectors/sim-rv-chol",
+    "bookId": "randombook",
+    "title": "촐레스키로 색 입히기: 하얀 벡터 → 상관 있는 벡터",
+    "link": "chapters/random-vectors.html#sim-rv-chol"
+  },
+  {
+    "id": "randombook/random-vectors/sim-rv-lmmse",
+    "bookId": "randombook",
+    "title": "추정 직선을 끌어 평균제곱 오차 줄이기",
+    "link": "chapters/random-vectors.html#sim-rv-lmmse"
+  },
+  {
+    "id": "randombook/renewal/sim-rn-paths",
+    "bookId": "randombook",
+    "title": "간격의 분포를 바꾸면 계단은 어떻게 달라지나",
+    "link": "chapters/renewal.html#sim-rn-paths"
+  },
+  {
+    "id": "randombook/renewal/sim-rn-mean",
+    "bookId": "randombook",
+    "title": "재생 함수 쌓기: 첫 번째 + 두 번째 + …",
+    "link": "chapters/renewal.html#sim-rn-mean"
+  },
+  {
+    "id": "randombook/renewal/sim-rn-clt",
+    "bookId": "randombook",
+    "title": "N(t)의 분포와 분산/평균 비",
+    "link": "chapters/renewal.html#sim-rn-clt"
+  },
+  {
+    "id": "randombook/renewal/sim-rn-blackwell",
+    "bookId": "randombook",
+    "title": "같은 날 설치한 장비들의 고장은 언제 흐트러지나",
+    "link": "chapters/renewal.html#sim-rn-blackwell"
+  },
+  {
+    "id": "randombook/renewal/sim-rn-replace",
+    "bookId": "randombook",
+    "title": "예방 교체 주기와 장기 비용",
+    "link": "chapters/renewal.html#sim-rn-replace"
+  },
+  {
+    "id": "randombook/renewal/sim-rn-bus",
+    "bookId": "randombook",
+    "title": "버스 정류장: 승객이 떨어지는 간격",
+    "link": "chapters/renewal.html#sim-rn-bus"
+  },
+  {
+    "id": "randombook/renewal/sim-rn-avail",
+    "bookId": "randombook",
+    "title": "가동률: 한 대를 오래 보기와 여러 대를 한순간 보기",
+    "link": "chapters/renewal.html#sim-rn-avail"
+  },
+  {
+    "id": "randombook/stationarity/sim-st-window",
+    "bookId": "randombook",
+    "title": "자를 밀어 통계 비교하기",
+    "link": "chapters/stationarity.html#sim-st-window"
+  },
+  {
+    "id": "randombook/stationarity/sim-st-judge",
+    "bookId": "randombook",
+    "title": "WSS 판정 놀이: 경로와 통계만 보고 맞히기",
+    "link": "chapters/stationarity.html#sim-st-judge"
+  },
+  {
+    "id": "randombook/stationarity/sim-st-moment",
+    "bookId": "randombook",
+    "title": "분산은 그대로인데 분포는 변한다: X = A cos θ + B sin θ",
+    "link": "chapters/stationarity.html#sim-st-moment"
+  },
+  {
+    "id": "randombook/stationarity/sim-st-cyclo",
+    "bookId": "randombook",
+    "title": "주기 정상 신호의 분산 물결",
+    "link": "chapters/stationarity.html#sim-st-cyclo"
+  },
+  {
+    "id": "randombook/stationarity/sim-st-conv",
+    "bookId": "randombook",
+    "title": "시간 평균은 어디로 가는가: 경로 여섯 개의 누적 평균",
+    "link": "chapters/stationarity.html#sim-st-conv"
+  },
+  {
+    "id": "randombook/stationarity/sim-st-neff",
+    "bookId": "randombook",
+    "title": "상관 시간과 유효 표본 수",
+    "link": "chapters/stationarity.html#sim-st-neff"
+  },
+  {
+    "id": "randombook/stationarity/sim-st-dc",
+    "bookId": "randombook",
+    "title": "오래 재기와 여러 개 재기: 센서 40개",
+    "link": "chapters/stationarity.html#sim-st-dc"
+  },
+  {
+    "id": "randombook/stationarity/sim-st-seg",
+    "bookId": "randombook",
+    "title": "토막 내어 정상성 의심하기",
+    "link": "chapters/stationarity.html#sim-st-seg"
+  },
+  {
     "id": "probability-statistics/anova-doe/sim-flab",
     "bookId": "probability-statistics",
     "title": "F 검정 실험실",
