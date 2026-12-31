@@ -19,7 +19,7 @@ EB.start("home", (d) => {
   const arrow = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 
   function cover(b, placement, tag) {
-    return `<a class="shelf-cover" href="${esc(b.url)}" target="_blank" rel="noopener" data-book-id="${esc(b.id)}" data-placement="${placement}" style="--book-color:${esc(b.color)}" aria-label="${esc(b.title)} · ${esc(b.subtitle)} 읽기 (새 탭)"><small>${esc(tag ? tag(b) : b.fieldObj.name)}</small><strong>${esc(EB.coverTitle(b))}</strong><span class="shelf-art" aria-hidden="true">${window.coverArt ? window.coverArt(b.motif) : ""}</span><span class="shelf-cover-title">${esc(b.title)}</span></a>`;
+    return `<a class="shelf-cover" href="${esc(b.url)}" target="_blank" rel="noopener" data-book-id="${esc(b.id)}" data-placement="${placement}" style="--book-color:${esc(b.color)}" aria-label="${esc(b.title)} · ${esc(b.subtitle)} 읽기 (새 탭)">${tag ? `<small>${esc(tag(b))}</small>` : ""}<strong>${esc(EB.coverTitle(b))}</strong><span class="shelf-art" aria-hidden="true">${window.coverArt ? window.coverArt(b.motif) : ""}</span><span class="shelf-cover-title">${esc(b.title)}</span></a>`;
   }
 
   function shelf({ id, title, note, link, linkLabel, books, placement, half, tag }) {
@@ -39,10 +39,6 @@ EB.start("home", (d) => {
       nav.hidden = max <= 1;
       prev.disabled = track.scrollLeft <= 1;
       next.disabled = track.scrollLeft >= max - 1;
-      const fade = Math.min(40, track.clientWidth * .08);
-      const left = Math.max(0, Math.min(max, track.scrollLeft));
-      track.style.setProperty("--fade-left", `${Math.min(fade, left)}px`);
-      track.style.setProperty("--fade-right", `${Math.max(0, Math.min(fade, max - left))}px`);
     };
     nav.addEventListener("click", (event) => {
       const button = event.target.closest("button");

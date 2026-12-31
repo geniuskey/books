@@ -318,7 +318,7 @@
     const title = EB.coverTitle(b);
     const link = EB.readUrl(b) || (b.status === "writing" ? b.url : "");
     const action = EB.isPublished(b) ? "읽기" : "미리 읽기";
-    const cover = `<small class="catalog-cover-field">${esc(b.fieldObj.name)}</small><strong class="catalog-cover-title">${esc(title)}</strong><span class="catalog-cover-art" aria-hidden="true">${window.coverArt ? window.coverArt(b.motif) : ""}</span><span class="catalog-cover-footer"><span>${esc(b.title)}</span><span>${esc(b.code)}</span></span>`;
+    const cover = `<strong class="catalog-cover-title">${esc(title)}</strong><span class="catalog-cover-art" aria-hidden="true">${window.coverArt ? window.coverArt(b.motif) : ""}</span>`;
     card.innerHTML = `${link ? `<a class="catalog-cover" href="${esc(link)}" aria-label="${esc(title)} ${action} (새 탭)">${cover}</a>` : `<div class="catalog-cover">${cover}</div>`}
       <div class="catalog-content"><h3>${link ? `<a href="${esc(link)}">${esc(b.title)}</a>` : esc(b.title)}<span class="catalog-star" aria-label="즐겨찾기" hidden>★</span></h3>${!EB.isPublished(b) ? `<span class="catalog-status">${esc(EB.status(b))}</span>` : ""}
       <p class="catalog-summary">${esc(b.headline || b.subtitle)}</p>

@@ -30,6 +30,7 @@
   --ok: #1f9d55;
   --warn: #d98a00;
   --shadow: 0 1px 2px rgba(20, 26, 38, 0.05), 0 8px 24px rgba(20, 26, 38, 0.07);
+  --cover-shadow: 0 1px 2px light-dark(#141a2624, #0008), 0 6px 14px -6px light-dark(#141a2647, #0009);
   --radius: 14px;
   --radius-sm: 8px;
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
@@ -1099,7 +1100,7 @@ body[data-page="simulators"] .lib-filters .search { flex: 0 1 420px; width: auto
   .home-page { --maxw: 1720px; }
   .home-library .home-shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
   /* 분야 서가 아홉 개가 세 줄을 채우므로 새로 나온 책은 위에 한 줄로 펼친다. */
-  #shelf-recent { grid-column: 1 / -1; }
+  #shelf-recent { --shelf-count: 12; grid-column: 1 / -1; }
   .library-welcome-side { max-width: 460px; }
   /* 대표 실험 여섯 장을 겹치지 않고 한 줄에 나란히 둔다. */
   .home-experiments { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
@@ -1122,42 +1123,55 @@ body[data-page="simulators"] .lib-filters .search { flex: 0 1 420px; width: auto
 .library-fields button[aria-pressed="true"], #library-favorites[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .library-fields button:hover, #library-favorites:hover { border-color: var(--accent); }
 #shelf-groups .group { margin-top: 26px; }
-.catalog-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 28px; padding: 12px 4px 20px; align-items: start; }
-.catalog-book { min-width: 0; }
+/* 표지: 홈 서가와 전체 책장이 함께 쓴다. 책 색 한 가지에 책등만 더 어둡게 두고 그림은 가운데에 크게 놓는다.
+   바탕도 8% 어둡게 해 밝은 책 색에서도 흰 글자가 읽히게 한다. */
+.shelf-cover, .catalog-cover {
+  position: relative; display: flex; flex-direction: column; aspect-ratio: var(--book-cover-ratio); overflow: hidden;
+  color: #fff; border-radius: 3px 7px 7px 3px; box-shadow: var(--cover-shadow);
+  background: linear-gradient(90deg, #0004 4px, #00000014 4px), var(--book-color);
+  transition: transform .18s ease; -webkit-touch-callout: none;
+}
+.shelf-cover:hover, .catalog-cover:hover { text-decoration: none; transform: translateY(-4px); }
+.shelf-cover:focus-visible, .catalog-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .shelf-cover, .catalog-cover { transition: none; }
+  .shelf-cover:hover, .catalog-cover:hover { transform: none; }
+}
+.shelf-art, .catalog-cover-art { display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; }
+.shelf-art .cover-art, .catalog-cover-art .cover-art { position: static; width: 100%; height: 100%; min-height: 0; opacity: 1; mask-image: none; -webkit-mask-image: none; }
+
+/* 전체 책장: 넓은 화면에는 한 줄에 열 권을 둔다. 검색 중에는 분야 구분 없이 같은 칸에 모은다. */
+.catalog-list, #shelf-groups.searching {
+  --catalog-columns: 10;
+  display: grid; grid-template-columns: repeat(var(--catalog-columns), minmax(0, 1fr)); gap: 18px 14px; padding: 8px 0 12px; align-items: start;
+}
+@media (max-width: 1160px) { .catalog-list, #shelf-groups.searching { --catalog-columns: 8; } }
+@media (max-width: 1000px) { .catalog-list, #shelf-groups.searching { --catalog-columns: 6; } }
+@media (max-width: 800px) { .catalog-list, #shelf-groups.searching { --catalog-columns: 5; } }
+@media (max-width: 680px) { .catalog-list, #shelf-groups.searching { --catalog-columns: 4; } }
+@media (max-width: 540px) { .catalog-list, #shelf-groups.searching { --catalog-columns: 3; gap: 16px 12px; } }
+.searching .group:not([hidden]), .searching .catalog-list { display: contents; }
+.searching .group-head { display: none; }
+.catalog-book { min-width: 0; container-type: inline-size; scroll-margin-top: 48px; }
 .catalog-book[hidden] { display: none; }
-.catalog-cover {
-  position: relative; display: flex; flex-direction: column; height: 310px; margin: 0 7px 0 0; padding: 22px 20px 18px 25px;
-  color: #fff; border-radius: 3px 8px 8px 3px; border: 1px solid #ffffff24;
-  background: linear-gradient(90deg, #0005, #ffffff26 3%, #0002 5%, transparent 9%, #0001 94%, #ffffff18), repeating-linear-gradient(0deg, #ffffff04 0 1px, transparent 1px 3px), var(--c);
-  --pages: 2px 0 0 light-dark(#bcc5d5, #78839a), 5px 3px 0 light-dark(#e9edf4, #c3cad8), 7px 4px 0 light-dark(#aab4c6, #68738a);
-  box-shadow: var(--pages), 9px 12px 20px -6px light-dark(#141a2640, #0008);
-  transition: transform .2s ease, box-shadow .2s ease; -webkit-touch-callout: none;
-}
+.catalog-book.flash { animation: flash 1.4s; }
 /* 표지는 다크 테마에서도 흰 글자와 대비되는 짙은 책 색을 쓴다(홈 서가와 같은 색). */
-.catalog-cover { --c: var(--c-l); }
-.catalog-book.planned .catalog-cover {
-  --c: #9b9e9f;
-  color: #292c2d;
-  filter: grayscale(1);
-}
-.catalog-book.planned .catalog-content h3,
-.catalog-book.planned .catalog-status { color: var(--plan); }
-.catalog-cover:hover { text-decoration: none; transform: translateY(-5px) rotate(-.5deg); box-shadow: var(--pages), 10px 18px 24px -8px light-dark(#141a2659, #0009); }
-.catalog-cover:focus-visible { outline: 3px solid var(--accent); outline-offset: 7px; }
-.catalog-cover-field { font-size: 10px; letter-spacing: .06em; opacity: .8; }
-.catalog-cover-title { margin-top: 16px; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; letter-spacing: -.045em; overflow-wrap: anywhere; }
-.catalog-cover-art { display: flex; align-items: center; flex: 1; min-height: 35px; margin-block: 12px; }
-.catalog-cover-art .cover-art { position: static; width: 100%; height: 100%; max-height: 120px; mask-image: none; -webkit-mask-image: none; }
-.catalog-cover-footer { display: flex; justify-content: space-between; align-items: end; gap: 8px; padding-top: 10px; border-top: 1px solid #ffffff50; font-size: 9px; letter-spacing: .03em; overflow-wrap: anywhere; }
-.catalog-cover-footer > span:last-child { font-family: var(--mono); opacity: .7; }
-.catalog-content { min-width: 0; padding: 19px 5px 0; }
-.catalog-content h3 { margin: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.catalog-cover { --book-color: var(--c-l); padding: 9cqw 8cqw 8cqw 12cqw; }
+.catalog-cover-title { font-size: clamp(14px, 12.5cqw, 19px); line-height: 1.3; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.catalog-cover-art { margin-top: 3cqw; }
+.catalog-content { min-width: 0; padding: 9px 2px 0; }
+.catalog-content h3 { margin: 0; font-size: 13px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .catalog-content h3 a { color: var(--text); }
 .catalog-status { font-size: 11px; color: var(--text-faint); }
 .catalog-star { margin-left: 6px; color: var(--accent); font-size: 13px; }
-.catalog-summary { margin: 6px 0 0; font-size: 13px; color: var(--text-dim); line-height: 1.6; }
-.catalog-book { scroll-margin-top: 48px; }
-.catalog-book.flash { animation: flash 1.4s; }
+.catalog-summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 3px 0 0; font-size: 12.5px; color: var(--text-dim); line-height: 1.5; }
+@media (max-width: 760px) {
+  .catalog-content { padding-top: 7px; }
+  .catalog-summary { display: none; }
+}
+.catalog-book.planned .catalog-cover { --book-color: #9b9e9f; color: #292c2d; filter: grayscale(1); }
+.catalog-book.planned .catalog-content h3,
+.catalog-book.planned .catalog-status { color: var(--plan); }
 .catalog-details { margin-top: 10px; font-size: 13px; color: var(--text-dim); line-height: 1.65; overflow-wrap: anywhere; }
 .catalog-details summary { width: fit-content; padding-block: 4px; color: var(--accent); cursor: pointer; font-weight: 600; }
 .catalog-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
@@ -1178,53 +1192,9 @@ body[data-page="simulators"] .lib-filters .search { flex: 0 1 420px; width: auto
 .catalog-tooltip p { margin: 12px 0 0; }
 .catalog-tooltip ul { margin: 12px 0 0; padding-left: 18px; }
 .catalog-tooltip .catalog-topics { margin-top: 14px; }
-@media (min-width: 761px) and (max-width: 1000px) {
-  .catalog-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 24px; }
-}
 @media (max-width: 760px) {
-  .catalog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
-  .catalog-cover { height: 280px; padding: 18px 14px 14px 18px; }
-  .catalog-cover-title { font-size: 21px; }
   .library-fields { gap: 6px; }
   .library-fields button { font-size: 12px; padding: 6px 10px; }
-}
-@media (max-width: 440px) {
-  .catalog-list { gap: 26px 16px; padding-inline: 0; }
-  .catalog-cover { height: 250px; padding: 14px 10px 12px 14px; }
-  .catalog-cover-title { font-size: 17px; margin-top: 12px; }
-  .catalog-cover-field { font-size: 9px; }
-  .catalog-cover-footer { font-size: 8px; gap: 3px; }
-  .catalog-cover-footer > span:last-child { display: none; }
-  .catalog-content { padding: 16px 2px 0; }
-  .catalog-content h3 { font-size: 13px; }
-  .catalog-summary { font-size: 12px; }
-}
-@media (prefers-reduced-motion: reduce) { .catalog-cover { transition: none; } .catalog-cover:hover { transform: none; } }
-
-/* 홈 서가와 같은 표지 비율을 쓰고, 넓은 화면에는 한 줄에 여덟 권을 둔다. */
-.catalog-book { container-type: inline-size; }
-.catalog-cover { width: calc(100% - 7px); height: auto; aspect-ratio: var(--book-cover-ratio); min-height: 0; margin: 0; padding: 9cqw 8cqw 7cqw 11cqw; border: 0; overflow: hidden; }
-.catalog-cover-field { font-size: clamp(8px, 5.5cqw, 10px); letter-spacing: .04em; opacity: .85; }
-.catalog-cover-title { margin-top: 7cqw; font-size: clamp(12px, 10cqw, 18px); line-height: 1.3; letter-spacing: -.035em; }
-.catalog-cover-art { min-height: 0; margin-block: 4cqw; opacity: .8; }
-.catalog-cover-art .cover-art { max-height: none; min-height: 0; }
-.catalog-cover-footer { display: block; flex-shrink: 0; padding-top: 4cqw; font-size: clamp(8px, 6cqw, 11px); letter-spacing: normal; }
-.catalog-cover-footer > span:last-child { display: none; }
-.catalog-content { padding: 12px 2px 0; }
-.catalog-content h3 { font-size: 14px; }
-.catalog-summary { margin-top: 3px; font-size: 12.5px; line-height: 1.5; }
-.catalog-list, #shelf-groups.searching { --catalog-columns: 8; }
-.catalog-list, #shelf-groups.searching { display: grid; grid-template-columns: repeat(var(--catalog-columns), minmax(0, 1fr)); gap: 22px 18px; padding: 8px 6px 12px; align-items: start; }
-.searching .group:not([hidden]), .searching .catalog-list { display: contents; }
-.searching .group-head { display: none; }
-@media (max-width: 1100px) { .catalog-list, #shelf-groups.searching { --catalog-columns: 6; } }
-@media (max-width: 900px) { .catalog-list, #shelf-groups.searching { --catalog-columns: 5; } }
-@media (max-width: 760px) { .catalog-list, #shelf-groups.searching { --catalog-columns: 4; gap: 18px 12px; padding-inline: 0; } }
-@media (max-width: 540px) {
-  .catalog-list, #shelf-groups.searching { --catalog-columns: 3; }
-  .catalog-content { padding-top: 9px; }
-  .catalog-content h3 { font-size: 13px; }
-  .catalog-summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 12px; }
 }
 
 /* 전체 책장 검색: 장과 용어를 여러 단으로 촘촘하게 보여 준다. */
@@ -1250,7 +1220,7 @@ body[data-page="simulators"] .lib-filters .search { flex: 0 1 420px; width: auto
 /* 홈: 온라인 서점처럼 아래로 내리며 분야별 서가를 훑고, 각 서가는 옆으로 넘긴다. */
 .home-library .browse-fields { margin: 14px 0 6px; gap: 6px; }
 .home-library .browse-fields a { padding: 6px 12px; font-size: 12.5px; }
-.home-shelves { --cover-w: 116px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; margin-top: 8px; }
+.home-shelves { --shelf-count: 4; --shelf-gap: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 36px; margin-top: 8px; }
 .shelf-row { grid-column: 1 / -1; min-width: 0; }
 .shelf-row.half { grid-column: auto; }
 .shelf-head { display: flex; align-items: center; gap: 12px; min-height: 36px; }
@@ -1266,36 +1236,25 @@ body[data-page="simulators"] .lib-filters .search { flex: 0 1 420px; width: auto
 .shelf-nav button:disabled { opacity: .3; cursor: default; }
 .shelf-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: none) { .shelf-nav { display: none; } }
+/* 한 번에 넘기는 만큼(--shelf-count)이 줄을 꼭 맞게 채운다. 양옆 6px은 초점 테두리가 잘리지 않을 자리다. */
 .shelf-track {
-  --fade-left: 0px; --fade-right: 0px;
-  display: grid; grid-auto-flow: column; grid-auto-columns: var(--cover-w); gap: 18px;
-  padding: 8px 6px 18px; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity; scroll-padding-inline: 6px;
-  scrollbar-width: none;
-  background: linear-gradient(light-dark(#e6ebf4, #47556f) 0 2px, light-dark(#ccd4e2, #313d54) 3px, light-dark(#b7c1d3, #222c3f) 8px, light-dark(#a3aec2, #161d2b) 9px, light-dark(#141a2626, #0006) 10px, transparent 16px) left bottom 2px / 100% 16px no-repeat;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  display: grid; grid-auto-flow: column; gap: var(--shelf-gap);
+  grid-auto-columns: calc((100% - (var(--shelf-count) - 1) * var(--shelf-gap)) / var(--shelf-count));
+  margin-inline: -6px; padding: 5px 6px 12px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding-inline: 6px; scrollbar-width: none;
 }
 .shelf-track::-webkit-scrollbar { display: none; }
-.shelf-cover {
-  position: relative; display: flex; flex-direction: column; width: var(--cover-w); aspect-ratio: var(--book-cover-ratio);
-  padding: 10px 9px 8px 13px; overflow: hidden; color: #fff; border-radius: 2px 6px 6px 2px; scroll-snap-align: start;
-  background: linear-gradient(90deg, #0006, #ffffff20 5%, transparent 9%, #0002 95%, #fff3), var(--book-color);
-  box-shadow: 3px 3px 0 light-dark(#d5dce8, #8f9ab0), 5px 7px 12px light-dark(#141a2633, #0006); transition: transform .18s ease; -webkit-touch-callout: none;
-}
-.shelf-cover:hover { transform: translateY(-5px); text-decoration: none; }
-.shelf-cover small { font-size: 9px; opacity: .85; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.shelf-cover strong { margin-top: 6px; font-size: 14px; line-height: 1.28; letter-spacing: -.035em; overflow-wrap: anywhere; }
-.shelf-art { display: flex; flex: 1; min-height: 18px; align-items: center; justify-content: center; margin: 4px 0; opacity: .8; }
-.shelf-art svg, .shelf-art .cover-art { position: static; width: 100%; height: 100%; min-height: 0; mask-image: none; -webkit-mask-image: none; }
-.shelf-cover-title { flex-shrink: 0; padding-top: 5px; border-top: 1px solid #ffffff55; font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.shelf-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .shelf-cover { transition: none; } }
+.shelf-cover { padding: 12px 10px 10px 14px; scroll-snap-align: start; }
+.shelf-cover small { margin-bottom: 2px; font-size: 11px; line-height: 1.3; white-space: nowrap; }
+.shelf-cover strong { font-size: 15px; line-height: 1.28; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.shelf-art { margin: 6px 0 4px; }
+.shelf-cover-title { flex-shrink: 0; font-size: 11px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1100px) { .shelf-cover strong { font-size: 14px; } }
+@media (max-width: 1000px) { .home-shelves { --shelf-count: 3; } }
 @media (max-width: 760px) {
-  .home-shelves { --cover-w: 104px; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .shelf-track { gap: 14px; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .home-shelves { grid-template-columns: minmax(0, 1fr); }
+  .shelf-track { grid-auto-columns: 104px; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
   .shelf-head h2 { font-size: 16px; }
-  .shelf-cover strong { font-size: 13px; }
 }
 @media (max-width: 760px) {
   .home-library .browse-fields { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }

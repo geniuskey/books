@@ -30,14 +30,11 @@
 .atlas-lines { z-index: 1; }
 .atlas-lines path { stroke: color-mix(in srgb, var(--c) 44%, var(--border)); stroke-width: 1.5; }
 .map-book { z-index: 2; gap: 10px; padding: 12px; border-color: var(--border); border-radius: 6px; box-shadow: 0 2px 3px #141a2605, 0 4px 9px #141a2606; }
-.map-book-code { position: relative; isolation: isolate; overflow: hidden; flex-basis: 38px; height: 50px; border: 0; border-left: 3px solid color-mix(in srgb, var(--c) 65%, #000); border-radius: 2px 4px 4px 2px; background: color-mix(in srgb, var(--c-l, var(--c)) 84%, #000); color: #fff; font-size: 10px; text-shadow: 0 1px 3px #0008; box-shadow: inset -2px 0 0 #ffffff35, 2px 2px 0 color-mix(in srgb, var(--c) 14%, var(--bg-elev)); }
-.map-book-code::before { position: absolute; z-index: -1; content: ""; width: 42px; height: 42px; right: -19px; top: -16px; border: 1px solid #ffffff60; border-radius: 50%; box-shadow: 0 0 0 7px #ffffff10, 0 0 0 14px #ffffff10; }
-.map-book-code::after { position: absolute; content: ""; left: 6px; bottom: 8px; width: 12px; height: 1px; background: #ffffff80; box-shadow: 0 3px 0 #ffffff50; }
+.map-book-code { flex-basis: 38px; height: 50px; border: 0; border-left: 3px solid color-mix(in srgb, var(--c-l, var(--c)) 67%, #000); border-radius: 2px 4px 4px 2px; background: color-mix(in srgb, var(--c-l, var(--c)) 84%, #000); color: #fff; font-size: 10px; }
 .map-book-name b { font-weight: 650; font-size: 13px; }
 .map-book-name small { font-size: 9px; margin-top: 7px; }
 .map-book:not(.published) { background: color-mix(in srgb, var(--bg-elev) 65%, var(--bg)); box-shadow: none; }
-.map-book:not(.published) .map-book-code { border-left: 2px solid var(--border); background: var(--surface); color: var(--text-faint); text-shadow: none; box-shadow: inset -2px 0 0 var(--border); }
-.map-book:not(.published) .map-book-code::after { background: var(--border); box-shadow: 0 3px 0 var(--border); }
+.map-book:not(.published) .map-book-code { border-left: 2px solid var(--border); background: var(--surface); color: var(--text-faint); }
 .map-book:hover, .map-book:has(:focus-visible), .map-book:has([aria-pressed="true"]) { z-index: 3; outline-width: 1px; outline-offset: 2px; box-shadow: 0 5px 18px color-mix(in srgb, var(--c) 20%, transparent); }
 .atlas-map-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 39px; padding: 9px 22px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 10px; }
 .atlas-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
