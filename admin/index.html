@@ -19,11 +19,11 @@
 <meta property="og:image" content="https://books.euiyun.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="/css/style.css?v=20270101-flat-covers">
-<link rel="stylesheet" href="/css/feedback.css?v=20270101-oldest-first">
-<script src="/js/core.js?v=20270101-flat-covers" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=20270101-shared-controls">
+<link rel="stylesheet" href="/css/feedback.css?v=20270101-shared-controls">
+<script src="/js/core.js?v=20270101-shared-controls" defer></script>
 <script src="/js/feedback-owner.js?v=20261018-email-badges" defer></script>
-<script src="/js/feedback-inbox.js?v=20270101-oldest-first" defer></script>
+<script src="/js/feedback-inbox.js?v=20270101-shared-controls" defer></script>
 <script src="/js/feedback.js?v=20261231-board-redesign" defer></script>
 <script src="/js/feedback-ui.js?v=20261231-board-redesign" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "게시판 관리 · Books", "url": "https://books.euiyun.com/admin/", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Books · 인터랙티브 교과서 시리즈", "url": "https://books.euiyun.com/"}}</script>
@@ -57,17 +57,17 @@
           <label><input type="radio" name="type" value="error"><span>오류 제보</span></label>
           <label><input type="radio" name="type" value="cheer"><span>응원</span></label>
         </fieldset>
-        <textarea name="message" required maxlength="3000" rows="4" aria-label="내용" placeholder="어떤 점이 좋았나요? 어려웠던 설명이나 개선 아이디어도 편하게 남겨 주세요." aria-describedby="feedback-count feedback-privacy"></textarea>
+        <textarea class="field" name="message" required maxlength="3000" rows="4" aria-label="내용" placeholder="어떤 점이 좋았나요? 어려웠던 설명이나 개선 아이디어도 편하게 남겨 주세요." aria-describedby="feedback-count feedback-privacy"></textarea>
         <details id="compose-options" class="compose-options">
           <summary><span id="compose-options-current">작성자 익명</span><span class="compose-options-hint">닉네임·책·답글 알림</span></summary>
           <div class="feedback-form-row">
-            <label>닉네임<input name="nickname" maxlength="40" autocomplete="nickname" placeholder="비워 두면 익명"></label>
-            <label>관련 책<select name="bookId" id="feedback-book"><option value="">시리즈 전체</option></select></label>
+            <label>닉네임<input class="field" name="nickname" maxlength="40" autocomplete="nickname" placeholder="비워 두면 익명"></label>
+            <label>관련 책<select class="field" name="bookId" id="feedback-book"><option value="">시리즈 전체</option></select></label>
           </div>
-          <label>답글 알림 이메일<input type="email" name="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="feedback-email-guide"></label>
+          <label>답글 알림 이메일<input class="field" type="email" name="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="feedback-email-guide"></label>
           <p class="feedback-note" id="feedback-email-guide">관리자가 답글을 달면 알려 드립니다. 주소는 관리자만 볼 수 있습니다.</p>
         </details>
-        <div class="feedback-form-foot"><select name="visibility" required aria-label="공개 범위"><option value="public" selected>전체 공개</option><option value="private">비공개 · 나와 저자</option></select><span id="feedback-count">0 / 3,000자</span><button id="feedback-submit" type="submit" disabled>보내기</button></div>
+        <div class="feedback-form-foot"><select class="field" name="visibility" required aria-label="공개 범위"><option value="public" selected>전체 공개</option><option value="private">비공개 · 나와 저자</option></select><span id="feedback-count">0 / 3,000자</span><button class="btn primary" id="feedback-submit" type="submit" disabled>보내기</button></div>
         <p class="feedback-note" id="feedback-privacy">게시판에 공개됩니다. 개인 정보는 적지 마세요.</p>
         <div class="feedback-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <p id="feedback-status" class="feedback-status" role="status" aria-live="polite">접수 창구를 연결하는 중…</p>
@@ -78,9 +78,9 @@
       <section class="feedback-inbox" aria-labelledby="inbox-title">
         <h2 id="inbox-title" class="sr-only">독자 게시판</h2>
         <div class="inbox-toolbar">
-          <div class="inbox-tabs" role="group" aria-label="글 보기"><button type="button" data-type="" aria-pressed="true">전체</button><button type="button" data-type="error" aria-pressed="false">오류</button><button type="button" data-type="request" aria-pressed="false">건의</button><button type="button" data-type="cheer" aria-pressed="false">응원</button><button type="button" data-view="mine" aria-pressed="false">내 글</button></div>
-          <label id="inbox-scope-label" hidden><span class="sr-only">공개 범위</span><select id="inbox-scope"><option value="all">공개+비공개</option><option value="private">비공개만</option><option value="public">공개만</option></select></label>
-          <button id="inbox-refresh" type="button" aria-label="새로고침" title="새로고침"></button>
+          <div class="tabs inbox-tabs" role="group" aria-label="글 보기"><button type="button" data-type="" aria-pressed="true">전체</button><button type="button" data-type="error" aria-pressed="false">오류</button><button type="button" data-type="request" aria-pressed="false">건의</button><button type="button" data-type="cheer" aria-pressed="false">응원</button><button type="button" data-view="mine" aria-pressed="false">내 글</button></div>
+          <label id="inbox-scope-label" hidden><span class="sr-only">공개 범위</span><select class="field" id="inbox-scope"><option value="all">공개+비공개</option><option value="private">비공개만</option><option value="public">공개만</option></select></label>
+          <button class="icon-btn" id="inbox-refresh" type="button" aria-label="새로고침" title="새로고침"></button>
         </div>
         <!-- State behind the tabs above; js/feedback-ui.js keeps them in step. -->
         <select id="inbox-view" hidden><option value="public">게시판</option><option value="mine">내 글</option></select>

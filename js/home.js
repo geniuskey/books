@@ -27,8 +27,8 @@ EB.start("home", (d) => {
     row.className = "shelf-row" + (half ? " half" : "");
     row.id = id;
     row.setAttribute("aria-labelledby", `${id}-title`);
-    row.innerHTML = `<div class="shelf-head"><h2 id="${id}-title">${esc(title)}${note ? ` <small>${esc(note)}</small>` : ""}</h2>${link ? `<a href="${esc(link)}">${esc(linkLabel)} →</a>` : ""}
-      <div class="shelf-nav" hidden><button type="button" data-dir="-1" aria-label="${esc(title)} 이전 책">${arrow("m14 6-6 6 6 6")}</button><button type="button" data-dir="1" aria-label="${esc(title)} 다음 책">${arrow("m10 6 6 6-6 6")}</button></div></div>
+    row.innerHTML = `<div class="group-head"><h2 id="${id}-title">${esc(title)}${note ? ` <small>${esc(note)}</small>` : ""}</h2>${link ? `<a href="${esc(link)}">${esc(linkLabel)} →</a>` : ""}
+      <div class="shelf-nav" hidden><button type="button" class="icon-btn" data-dir="-1" aria-label="${esc(title)} 이전 책">${arrow("m14 6-6 6 6 6")}</button><button type="button" class="icon-btn" data-dir="1" aria-label="${esc(title)} 다음 책">${arrow("m10 6 6 6-6 6")}</button></div></div>
       <div class="shelf-track" tabindex="0" role="region" aria-label="${esc(title)} 책 목록">${books.map((b) => cover(b, placement, tag)).join("")}</div>`;
     shelves.appendChild(row);
     const track = $(".shelf-track", row);

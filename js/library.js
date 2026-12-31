@@ -14,10 +14,10 @@ EB.start("library", (d) => {
   const state = { field: "all" };
   const fields = [{ id: "all", name: "모든 분야" }, ...d.fields.filter((f) => f.books.length)];
   const fieldButtons = new Map();
-  fields.forEach((field, index) => {
+  fields.forEach((field) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.innerHTML = `<span class="map-field-number" aria-hidden="true">${EB.pad2(index)}</span>${esc(field.name)}`;
+    button.textContent = field.name;
     button.addEventListener("click", () => { state.field = field.id; sync(); });
     fieldButtons.set(field.id, button);
     $("#library-fields").appendChild(button);
@@ -128,7 +128,7 @@ EB.start("library", (d) => {
     const section = document.createElement("section");
     section.className = "group";
     EB.tint(section, field);
-    section.innerHTML = `<div class="group-head"><h2><i></i>${esc(field.name)} <small class="field-result-count"></small></h2><a href="${EB.mapUrl(field.id)}">지식 지도 →</a></div><div class="catalog-list"></div>`;
+    section.innerHTML = `<div class="group-head"><h2>${esc(field.name)} <small class="field-result-count"></small></h2><a href="${EB.mapUrl(field.id)}">지식 지도 →</a></div><div class="catalog-list"></div>`;
     const entries = [];
     field.books.forEach((book) => {
       const row = EB.card(book);
@@ -248,6 +248,7 @@ EB.start("library", (d) => {
       const button = fieldButtons.get(field.id);
       button.setAttribute("aria-pressed", String(state.field === field.id));
     });
+    EB.centerTab(fieldButtons.get(state.field));
     const q = search.value.trim();
     const { words, whole } = EB.parseQuery(q);
     let shown = 0;

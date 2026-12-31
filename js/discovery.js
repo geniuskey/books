@@ -212,7 +212,7 @@ EB.start(document.body.dataset.page, async (d) => {
         <td>${esc(e.level)}</td></tr>`;
     }).join("");
     const pages = $("#experiment-pages");
-    pages.innerHTML = pageCount > 1 ? `<button type="button" data-page="${page - 1}" ${page === 1 ? "disabled" : ""}>이전</button><span>${page} / ${pageCount}</span><button type="button" data-page="${page + 1}" ${page === pageCount ? "disabled" : ""}>다음</button>` : "";
+    pages.innerHTML = pageCount > 1 ? `<button type="button" class="btn" data-page="${page - 1}" ${page === 1 ? "disabled" : ""}>이전</button><span>${page} / ${pageCount}</span><button type="button" class="btn" data-page="${page + 1}" ${page === pageCount ? "disabled" : ""}>다음</button>` : "";
     const next = new URLSearchParams();
     if (search.value.trim()) next.set("q", search.value.trim());
     for (const name of Object.keys(options)) for (const value of selected[name]) next.append(name, value);

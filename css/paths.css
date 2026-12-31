@@ -1,6 +1,7 @@
 /* Knowledge atlas: a quiet header over a dotted map. */
-.atlas-page { padding: 18px 0 48px; }
+.atlas-page { padding: 12px 0 48px; }
 .atlas-page > .wrap { max-width: 1384px; }
+.atlas-page .atlas-navigation { margin-bottom: 10px; }
 .atlas-shell { border-radius: 12px; box-shadow: 0 8px 30px #141a2608, 0 1px 2px #141a2608; }
 .atlas-field-header { position: relative; isolation: isolate; display: flex; justify-content: space-between; align-items: center; gap: 40px; overflow: hidden; padding: 25px 30px 27px; border-bottom: 1px solid var(--border); background: var(--bg-elev); color: var(--text); }
 .atlas-field-copy { position: relative; z-index: 1; max-width: 760px; }
@@ -43,7 +44,6 @@
 .atlas-legend .legend-planned { border-style: dashed; }
 .atlas-legend .legend-link { width: 17px; height: 0; border: 0; border-top: 1px solid var(--c); border-radius: 0; }
 .atlas-detail { background: color-mix(in srgb, var(--c) 3%, var(--bg-elev)); }
-.atlas-detail-main .btn { background: var(--text); border-color: var(--text); color: var(--bg); }
 .atlas-detail-kicker { color: var(--text-dim); font-size: 11px; }
 .atlas-bottom { margin: 12px 3px 0; font-size: 11px; }
 .atlas-bottom > a { color: var(--accent); font-weight: 600; }
@@ -64,7 +64,6 @@
   .atlas-stats dd { font-size: 26px; }
 }
 @media (max-width: 760px) {
-  .atlas-page { padding-top: 14px; }
   .atlas-field-header { gap: 18px; padding: 22px; }
   .atlas-stats { gap: 12px; }
   .atlas-stats > div { min-width: 38px; }
@@ -73,8 +72,6 @@
   .atlas-pan-hint { display: none; }
   .atlas-header-art { right: -50px; }
   .atlas-detail p { font-size: 14px; }
-  .atlas-detail-main .btn { min-height: 44px; justify-content: center; }
-  .atlas-related button { min-height: 48px; padding: 10px 0; }
   .atlas-related b { font-size: 14px; }
   .atlas-related small { font-size: 12px; }
   .atlas-bottom > a, .atlas-guide summary { display: inline-flex; align-items: center; min-height: 44px; }
@@ -82,7 +79,6 @@
   .atlas-guide summary { display: flex; justify-content: flex-end; }
 }
 @media (max-width: 540px) {
-  .atlas-page > .wrap { padding-inline: 10px; }
   .atlas-field-header { flex-direction: column; align-items: stretch; gap: 10px; padding: 15px 16px; }
   .atlas-field-header h2 { font-size: 20px; }
   .atlas-field-index { margin-bottom: 5px; font-size: 9px; }
@@ -108,7 +104,6 @@
   .reading-suggestions > summary .reading-action { width: 100%; padding-left: 52px; font-size: 11px; }
   .reading-suggestions > summary .reading-toggle { margin-left: auto; }
   .reading-suggestions #learning-paths { padding: 0 14px 10px; }
-  .atlas-detail-main .btn { width: 100%; font-size: 14px; }
   .atlas-related > div { grid-template-columns: 1fr; }
   .reading-suggestions .book-path summary { padding: 15px; }
   .reading-suggestions .book-path-body { padding: 0 15px 15px; }
@@ -121,8 +116,7 @@
 /* On phones, the atlas follows the page: readable cards, no nested panning. */
 .atlas-mobile-guide { display: none; }
 @media (max-width: 760px) {
-  .atlas-page { padding-top: 8px; }
-  .atlas-page > .wrap { padding-inline: 10px; }
+  .atlas-page > .wrap { --gutter: 10px; }
   .atlas-field-header { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; }
   .atlas-field-copy { min-width: 0; }
   .atlas-field-index, .atlas-field-copy > p:last-child, .atlas-header-art { display: none; }
@@ -167,17 +161,17 @@
 .atlas-related-more > summary:focus-visible, .atlas-detail-close:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 @media (max-width: 760px) {
   .atlas-detail { grid-column: 1 / -1; padding: 10px; margin-block: 2px 4px; border-color: color-mix(in srgb, var(--c) 40%, var(--border)); }
-  .atlas-detail-close { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 6px; background: transparent; color: var(--text-dim); font: 24px/1 var(--font); cursor: pointer; }
+  .atlas-detail-close { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-dim); font: 24px/1 var(--font); }
   .atlas-detail-main { gap: 8px; }
   .atlas-detail-main > div { padding-right: 30px; }
   .atlas-detail h3 { margin-block: 3px 5px; font-size: 16px; }
   .atlas-detail h3 small, .atlas-detail .atlas-single-note { display: none; }
   .atlas-detail p { font-size: 13px; line-height: 1.5; }
-  .atlas-detail-main .btn { width: 100%; min-height: 44px; padding: 8px 12px; }
+  .atlas-detail-main .btn { width: 100%; }
   .atlas-related { margin-top: 10px; padding-top: 8px; }
   .atlas-related > span { margin-bottom: 4px; }
   .atlas-related > div, .atlas-related-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .atlas-related button { min-width: 0; min-height: 44px; padding: 7px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg-elev); overflow-wrap: anywhere; }
+  .atlas-related :is(button, a) { min-width: 0; min-height: 44px; padding: 7px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elev); overflow-wrap: anywhere; }
   .atlas-related b { font-size: 12px; }
   .atlas-related small { font-size: 11px; line-height: 1.4; }
   .atlas-related-more > summary { min-height: 44px; align-content: center; padding-block: 10px; color: var(--text-dim); font-size: 12px; cursor: pointer; }
@@ -188,12 +182,12 @@
 .map-book:has(.map-book-read) .map-book-name small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; }
 .map-book:has([aria-pressed="true"]) { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--bg-elev)); }
 .map-book-select:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-.map-book-read { position: absolute; right: 6px; bottom: 4px; display: inline-flex; align-items: center; justify-content: center; min-height: 24px; padding: 2px 8px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--border)); border-radius: 4px; background: var(--bg-elev); color: color-mix(in srgb, var(--c) 58%, var(--text)); font-size: 10px; font-weight: 650; line-height: 1.2; text-decoration: none; }
-.map-book-read:hover { background: color-mix(in srgb, var(--c) 12%, var(--bg-elev)); }
+.map-book-read { position: absolute; right: 6px; bottom: 4px; display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--radius-sm); color: var(--text-dim); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.map-book-read:hover { background: var(--surface); color: var(--text); text-decoration: none; }
 .map-book-read:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 .map-book:not(:has(.map-book-read)) .map-book-select { padding-bottom: 8px; }
 @media (max-width: 760px) {
   .map-book:has(.map-book-read) { min-height: 96px; }
   .map-book-select { padding: 8px 8px 44px; }
-  .map-book-read { bottom: 2px; right: 4px; min-height: 40px; padding-inline: 8px; font-size: 11px; }
+  .map-book-read { bottom: 2px; right: 4px; min-height: 40px; }
 }

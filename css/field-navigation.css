@@ -1,76 +1,12 @@
-/* Shared field navigation for the knowledge atlas and library. */
-.atlas-navigation { display: flex; align-items: center; gap: 22px; padding: 0 0 16px; }
-.atlas-nav-label { display: flex; gap: 20px; flex-shrink: 0; margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.04em; }
-.atlas-nav-label > span { color: var(--border); font-weight: 400; }
-.atlas-navigation .map-fields { flex-wrap: nowrap; min-width: 0; gap: 5px; padding: 4px; overflow-x: auto; scrollbar-width: thin; }
-.atlas-navigation .map-fields button { display: flex; align-items: center; gap: 7px; flex-shrink: 0; padding: 9px 12px; border: 1px solid transparent; border-radius: 7px; background: transparent; font-size: 13px; transition: background .18s, color .18s; }
-.map-field-number { color: var(--text-faint); font: 9px var(--mono); }
-.atlas-navigation .map-fields button:hover { background: var(--surface); color: var(--text); }
-.atlas-navigation .map-fields [aria-pressed="true"] { background: var(--sel); color: var(--text); font-weight: 650; }
-.atlas-navigation .map-fields [aria-pressed="true"] .map-field-number { color: var(--text-dim); }
-@media (max-width: 1100px) {
-  .atlas-navigation { gap: 12px; }
-}
-@media (max-width: 1100px) {
-  .atlas-nav-label { gap: 12px; }
-}
-@media (max-width: 1100px) {
-  .atlas-navigation .map-fields button { padding: 9px 10px; font-size: 12px; }
-}
-@media (max-width: 760px) {
-  .atlas-navigation { align-items: flex-start; flex-direction: column; gap: 5px; padding-bottom: 12px; }
-}
-@media (max-width: 760px) {
-  .atlas-nav-label { font-size: 18px; }
-}
-@media (max-width: 760px) {
-  .atlas-nav-label > span { display: none; }
-}
-@media (max-width: 760px) {
-  .atlas-navigation .map-fields { width: 100%; }
-}
-@media (max-width: 760px) {
-  .atlas-navigation .map-fields button { min-height: 44px; }
-}
-@media (max-width: 760px) {
-  .atlas-navigation .map-fields { scroll-padding-inline: 4px; }
-}
-@media (max-width: 540px) {
-  .atlas-navigation { gap: 2px; padding-bottom: 8px; }
-}
-@media (max-width: 540px) {
-  .atlas-navigation .map-fields { scrollbar-width: none; }
-}
-@media (max-width: 540px) {
-  .atlas-navigation .map-fields::-webkit-scrollbar { display: none; }
-}
-@media (max-width: 760px) {
-  .atlas-navigation .map-fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; overflow: visible; padding: 0; }
-}
-@media (max-width: 760px) {
-  .atlas-navigation .map-fields button { justify-content: center; padding: 6px 2px; font-size: 11px; }
-}
-@media (max-width: 760px) {
-  .map-field-number { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .atlas-navigation .map-fields button { transition: none; }
-}
+/* 전체 책장과 지식 지도: 제목과 분야 탭을 한 줄에 둔다. 폭이 모자라면 탭이 다음 줄로 내려간다. */
+.atlas-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
 .library-head { padding: 12px 0 0; }
-.library-head .atlas-navigation { padding-bottom: 0; }
-.library-head .atlas-nav-label { margin: 0; font-size: 18px; letter-spacing: -.04em; }
 body[data-page="library"] main > .wrap,
 .library-head > .wrap { max-width: 1384px; }
 @media (max-width: 760px) {
-  .library-head { padding-top: 8px; }
   body[data-page="library"] main > .wrap,
-  .library-head > .wrap { padding-inline: 10px; }
+  .library-head > .wrap { --gutter: 10px; }
 }
-
-/* Keep field headings and covers close to the navigation. */
-body[data-page="library"] #shelf-groups > .group { margin-top: 0; padding-top: 12px; }
-body[data-page="library"] #shelf-groups .group-head { margin-bottom: 4px; padding-bottom: 6px; }
-body[data-page="library"] #shelf-groups .catalog-list { padding-top: 8px; }
 
 /* 검색 엔진용 정적 책 목록: JS가 실제 책장을 그리면 숨기고 지운다 */
 .js .static-catalog { display: none; }

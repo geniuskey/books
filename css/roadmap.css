@@ -1,16 +1,14 @@
-.roadmap-head { padding: 22px 0 0; }
-.roadmap-head h1 { margin: 0 0 6px; font-size: 26px; }
-.roadmap-head .lead { max-width: none; font-size: 15px; }
+.roadmap-head { padding-bottom: 0; }
+.roadmap-head .lead { margin-top: 4px; }
 .roadmap-head .lead a, .roadmap-note a { text-decoration: underline; text-underline-offset: 3px; }
 .roadmap-body { padding-top: 18px; padding-bottom: 36px; }
-.roadmap-body .group-head { margin-bottom: 6px; }
 #rm-progress { display: grid; gap: 14px; margin-bottom: 22px; }
 #rm-progress[hidden] { display: none; }
 @media (min-width: 900px) { #rm-progress { grid-template-columns: 1fr 1.6fr; align-items: start; } }
 
 .rm-month { border-bottom: 1px solid var(--border); }
 .rm-month summary { padding: 9px 2px; font-size: 15px; cursor: pointer; }
-.rm-month summary small { margin-left: 4px; color: var(--text-dim); font: 12px var(--mono); }
+.rm-month summary small { margin-left: 4px; color: var(--text-faint); font: 500 12.5px var(--font); }
 .rm-month ul { columns: 4 230px; column-gap: 24px; margin: 0; padding: 0 0 10px; list-style: none; }
 .rm-month li { break-inside: avoid; }
 .rm-month a { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 3px 4px; border-radius: 6px; color: var(--text); font-size: 14px; line-height: 1.35; }

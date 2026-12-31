@@ -34,10 +34,10 @@ EB.initKnowledgeMaps = (d) => {
     } else viewport.after(detail);
   }
 
-  fields.forEach((field, index) => {
+  fields.forEach((field) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.innerHTML = `<span class="map-field-number" aria-hidden="true">${EB.pad2(index + 1)}</span>${esc(field.name)}`;
+    button.textContent = field.name;
     button.dataset.field = field.id;
     button.addEventListener("click", () => navigate(field.id));
     picker.appendChild(button);
@@ -47,8 +47,7 @@ EB.initKnowledgeMaps = (d) => {
     const f = d.fieldById[id];
     currentField = id;
     $$("button", picker).forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.field === id)));
-    const activeField = $(`[data-field="${id}"]`, picker);
-    picker.scrollLeft = Math.max(0, activeField.offsetLeft - picker.offsetLeft - (picker.clientWidth - activeField.offsetWidth) / 2);
+    EB.centerTab($(`[data-field="${id}"]`, picker));
     EB.tint(fieldMap, f);
     const libraryUrl = EB.fieldUrl(id);
     $("#field-library-link").href = libraryUrl;
@@ -238,7 +237,7 @@ EB.initKnowledgeMaps = (d) => {
     const previewCount = mobileLayout.matches ? 2 : 6;
     const preview = related.slice(0, previewCount);
     const remaining = related.slice(previewCount);
-    detail.innerHTML = `<button type="button" class="atlas-detail-close" aria-label="책 소개 닫기">×</button><div class="atlas-detail-main"><div><span class="atlas-detail-kicker">${esc(group.name)} · ${esc(EB.status(book))}</span><h3>${esc(EB.coverTitle(book))} <small>${esc(book.title)}</small></h3><p>${esc(book.headline || book.description || book.subtitle)}</p></div><a class="btn" href="${esc(url)}">${EB.isPublished(book) ? "책 읽기 ↗" : book.status === "writing" && book.url ? "집필 중인 책 보기 ↗" : "책장에서 자세히 보기 →"}</a></div>
+    detail.innerHTML = `<button type="button" class="atlas-detail-close" aria-label="책 소개 닫기">×</button><div class="atlas-detail-main"><div><span class="atlas-detail-kicker">${esc(group.name)} · ${esc(EB.status(book))}</span><h3>${esc(EB.coverTitle(book))} <small>${esc(book.title)}</small></h3><p>${esc(book.headline || book.description || book.subtitle)}</p></div><a class="btn primary" href="${esc(url)}">${EB.isPublished(book) ? "책 읽기 ↗" : book.status === "writing" && book.url ? "집필 중인 책 보기 ↗" : "책장에서 자세히 보기 →"}</a></div>
       ${related.length ? `<div class="atlas-related"><span>함께 살펴볼 책 · ${related.length}권</span><div>${preview.map(relatedButton).join("")}</div>${remaining.length ? `<details class="atlas-related-more"><summary>연결된 책 ${remaining.length}권 더 보기</summary><div class="atlas-related-list">${remaining.map(relatedButton).join("")}</div></details>` : ""}</div>` : `<p class="atlas-single-note">${esc(group.desc)}${atlas.nodes.size === 1 ? " · 이 분야의 첫 책입니다." : ""}</p>`}`;
     const closeDetail = () => {
       const selected = atlas.nodes.get(selectedBook)?.control;

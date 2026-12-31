@@ -21,6 +21,11 @@
   EB.resolveField = (id) => EB.data?.fieldAliases?.[id] || id;
   EB.fieldUrl = (id) => `/library/?field=${encodeURIComponent(EB.resolveField(id))}&status=all`;
   EB.mapUrl = (id) => `/paths/?field=${encodeURIComponent(EB.resolveField(id))}`;
+  // 휴대전화에서 옆으로 넘기는 탭 줄: 고른 탭을 가운데로 옮긴다.
+  EB.centerTab = (tab) => {
+    const row = tab.parentElement;
+    row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+  };
 
   /* books.json을 읽고 서로 참조하기 쉽게 정리한다 */
   EB.load = async () => {

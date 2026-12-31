@@ -120,9 +120,9 @@ globalThis.FeedbackInbox = (() => {
           editing = true;
           const original = getText();
           const editor = document.createElement('div'); editor.className = 'inbox-editor';
-          const area = document.createElement('textarea'); area.maxLength = limit; area.rows = 3; area.value = original; area.setAttribute('aria-label', '내용 수정');
-          const save = document.createElement('button'); save.type = 'button'; save.textContent = '저장';
-          const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = '취소';
+          const area = document.createElement('textarea'); area.className = 'field'; area.maxLength = limit; area.rows = 3; area.value = original; area.setAttribute('aria-label', '내용 수정');
+          const save = document.createElement('button'); save.type = 'button'; save.className = 'btn primary'; save.textContent = '저장';
+          const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'btn'; cancel.textContent = '취소';
           const done = () => { editing = false; setText(getText()); };
           cancel.addEventListener('click', done);
           save.addEventListener('click', async () => {
@@ -296,7 +296,7 @@ globalThis.FeedbackInbox = (() => {
       const comments = document.createElement('div');
       // Comments read top to bottom, oldest first. Folded, only the latest shows, cut to two lines.
       const unfold = document.createElement('button'); unfold.type = 'button'; 
-      const more = document.createElement('button'); more.type = 'button'; more.className = 'inbox-more-comments'; more.textContent = '이전 댓글 더 보기';
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'btn inbox-more-comments'; more.textContent = '이전 댓글 더 보기';
       let folded = true, previewCut = false, hasMore = false;
       function showFold() {
         comments.className = folded ? 'inbox-comments is-folded' : 'inbox-comments';
@@ -368,15 +368,15 @@ globalThis.FeedbackInbox = (() => {
       const form = document.createElement('form'); form.className = 'inbox-comment-form';
       form.id = `comment-form-${item.id}`; form.hidden = true;
       const nicknameLabel = document.createElement('label'); nicknameLabel.textContent = '닉네임 (선택)';
-      const nickname = document.createElement('input'); nickname.name = 'nickname'; nickname.maxLength = 40; nickname.autocomplete = 'nickname'; nickname.placeholder = '익명'; nicknameLabel.append(nickname);
+      const nickname = document.createElement('input'); nickname.className = 'field'; nickname.name = 'nickname'; nickname.maxLength = 40; nickname.autocomplete = 'nickname'; nickname.placeholder = '익명'; nicknameLabel.append(nickname);
       if (token && admin) { nickname.value = '관리자'; nickname.readOnly = true; }
       else if (token) nickname.value = String(claims(token).name || '').slice(0, 40);
       const messageLabel = document.createElement('label'); messageLabel.textContent = '댓글';
-      const message = document.createElement('textarea'); message.name = 'message'; message.required = true; message.maxLength = 1000; message.rows = 1; message.placeholder = '함께 나누고 싶은 이야기를 남겨 주세요. (최대 1,000자)'; messageLabel.append(message);
+      const message = document.createElement('textarea'); message.className = 'field'; message.name = 'message'; message.required = true; message.maxLength = 1000; message.rows = 1; message.placeholder = '함께 나누고 싶은 이야기를 남겨 주세요. (최대 1,000자)'; messageLabel.append(message);
       const trap = document.createElement('input'); trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off';
       const trapLabel = document.createElement('label'); trapLabel.className = 'feedback-honeypot'; trapLabel.setAttribute('aria-hidden', 'true'); trapLabel.append('Website', trap);
       const note = document.createElement('p'); note.className = 'feedback-note'; note.textContent = privateThread ? '비공개 글의 댓글은 작성자와 관리자만 볼 수 있습니다.' : '댓글은 누구나 볼 수 있습니다. 개인 정보는 적지 마세요.';
-      const submit = document.createElement('button'); submit.type = 'submit'; submit.textContent = '등록';
+      const submit = document.createElement('button'); submit.type = 'submit'; submit.className = 'btn primary'; submit.textContent = '등록';
       const formStatus = document.createElement('p'); formStatus.className = 'feedback-status'; formStatus.setAttribute('role', 'status');
       let pending, submitting = false;
       form.addEventListener('submit', async (event) => {

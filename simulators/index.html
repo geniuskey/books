@@ -20,10 +20,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="/css/style.css?v=20270101-flat-covers">
-<script src="/js/core.js?v=20270101-flat-covers" defer>
+<link rel="stylesheet" href="/css/style.css?v=20270101-shared-controls">
+<script src="/js/core.js?v=20270101-shared-controls" defer>
 </script>
-<script src="/js/discovery.js?v=20261223-term-search" defer>
+<script src="/js/discovery.js?v=20270101-shared-controls" defer>
 </script>
 <script>try { sessionStorage.removeItem("feedback-admin-session"); } catch (e) {}</script>
 <!-- Google tag (gtag.js) -->
@@ -44,11 +44,11 @@
 <h1>실험 찾기</h1>
 <p class="experiment-caveat">실험의 계산 모델은 별도 검증이 필요합니다. “기준 사례 확인”은 표시된 범위의 계산만 확인했다는 뜻입니다.</p>
 <div class="lib-filters">
-<input class="search" id="search" type="search" aria-label="실험 검색" placeholder="실험 제목이나 책 이름 검색">
+<input class="field" id="search" type="search" aria-label="실험 검색" placeholder="실험 제목이나 책 이름 검색">
 <button class="btn" id="reset-filters" type="button">필터 초기화</button>
 <div class="experiment-results-bar">
 <p id="shown" aria-live="polite"></p>
-<label for="page-size">한 페이지 <select id="page-size"><option value="25">25행</option><option value="50">50행</option><option value="100">100행</option></select></label>
+<label for="page-size">한 페이지 <select class="field" id="page-size"><option value="25">25행</option><option value="50">50행</option><option value="100">100행</option></select></label>
 </div>
 </div>
 </div>
