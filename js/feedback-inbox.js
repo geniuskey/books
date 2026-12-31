@@ -44,7 +44,7 @@ globalThis.FeedbackInbox = (() => {
     const $ = (id) => document.getElementById(id);
     const base = new URL(config.endpoint).origin;
     const books = new Map([...catalog.books, ...(catalog.sisterBooks || [])].map((book) => [book.id, book]));
-    const types = { error: '오류 제보', request: '의견·건의', cheer: '저자 응원' };
+    const types = { error: '오류 제보', request: '의견·건의', cheer: '응원' };
     let visitorId;
     try { visitorId = localStorage.getItem('feedback-visitor'); } catch {}
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId || '')) {
@@ -57,8 +57,6 @@ globalThis.FeedbackInbox = (() => {
     const status = $('inbox-status');
     const login = $('admin-login');
     const scope = $('inbox-scope');
-    // Reply notification emails link straight to the reader's own posts.
-    try { if (new URLSearchParams(globalThis.location?.search || '').get('view') === 'mine') $('inbox-view').value = 'mine'; } catch {}
     const sessionKey = admin ? 'feedback-admin-session' : 'feedback-reader-session';
     const authStatus = () => $(admin ? 'admin-status' : 'reader-status');
     const verifyPath = admin ? '/api/admin/feedback?page=0' : '/api/feedback/mine?page=0';
@@ -189,14 +187,28 @@ globalThis.FeedbackInbox = (() => {
       });
       return like;
     }
+    // Long posts start folded; the button shows only while text is actually cut off.
+    function foldButton(message) {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'inbox-fold'; button.hidden = true;
+      const show = (open) => { button.textContent = open ? '접기' : '더 보기'; button.setAttribute('aria-expanded', String(open)); };
+      show(false);
+      button.addEventListener('click', () => show(message.classList.toggle('is-open')));
+      if (globalThis.ResizeObserver) new ResizeObserver(() => {
+        if (!message.classList.contains('is-open')) button.hidden = message.scrollHeight <= message.clientHeight + 1;
+      }).observe(message);
+      return button;
+    }
     function render(item, admin) {
       const card = document.createElement('article');
       card.className = 'inbox-item';
+      if (Object.hasOwn(types, item.type)) card.className += ` inbox-tone-${item.type}`;
+      // The avatar is drawn in CSS: an initial for named readers, a figure for anonymous ones.
+      const initial = item.is_admin ? '' : Array.from((item.nickname || '').trim())[0];
+      if (initial) card.setAttribute('data-initial', initial.toUpperCase());
       const meta = document.createElement('p');
       meta.className = 'inbox-meta';
       const badge = document.createElement('span');
       badge.className = 'inbox-type';
-      if (Object.hasOwn(types, item.type)) badge.className += ` inbox-type-${item.type}`;
       badge.textContent = types[item.type] || '의견';
       const author = document.createElement('span');
       author.textContent = item.is_admin ? '관리자' : item.nickname || '익명';
@@ -219,6 +231,7 @@ globalThis.FeedbackInbox = (() => {
       message.className = 'inbox-message';
       appendFeedbackLinks(message, item.message);
       card.append(meta, message);
+      message.after?.(foldButton(message));
       let text = item.message;
       if (item.mine || admin) {
         meta.append(manageControls({
@@ -240,9 +253,12 @@ globalThis.FeedbackInbox = (() => {
       const book = books.get(item.book_id);
       if (book) {
         const link = document.createElement('a');
+        link.className = 'inbox-book tint';
+        link.style.setProperty('--c-l', book.color);
+        link.style.setProperty('--c-d', book.colorDark || book.color);
         link.href = book.url;
         link.textContent = book.title;
-        card.append(link);
+        meta.append(link);
         if (admin && item.page_url) {
           try {
             const url = new URL(item.page_url);
@@ -250,7 +266,7 @@ globalThis.FeedbackInbox = (() => {
             if (url.protocol === 'https:' && url.origin === base.origin && url.pathname.startsWith(base.pathname) && !url.username && !url.password) {
               const pageLink = document.createElement('a');
               pageLink.href = url.href; pageLink.textContent = '제보 페이지';
-              pageLink.target = '_blank'; pageLink.rel = 'noopener'; card.append(' · ', pageLink);
+              pageLink.target = '_blank'; pageLink.rel = 'noopener'; pageLink.className = 'inbox-page'; meta.append(pageLink);
             }
           } catch {}
         }
@@ -272,14 +288,30 @@ globalThis.FeedbackInbox = (() => {
       const showCount = () => {
         summary.textContent = `댓글 ${count}`;
         if (commentContent) {
-          commentContent.count.textContent = String(count);
+          commentContent.count.textContent = count ? String(count) : '';
           composeLabel.setAttribute('aria-label', `댓글 ${count}개 · ${form.hidden ? '댓글 쓰기' : '입력창 닫기'}`);
         }
         if (sort) sort.hidden = count < 2;
+        showFold();
       };
+      const comments = document.createElement('div');
+      // Folded, the thread previews only its first comment, cut to two lines.
+      const unfold = document.createElement('button'); unfold.type = 'button'; unfold.className = 'inbox-fold inbox-thread-fold';
+      let folded = true, previewCut = false;
+      function showFold() {
+        comments.className = folded ? 'inbox-comments is-folded' : 'inbox-comments';
+        unfold.textContent = !folded ? '댓글 접기' : count > 1 ? `댓글 ${count - 1}개 더 보기` : '댓글 전체 보기';
+        unfold.setAttribute('aria-expanded', String(!folded));
+        unfold.hidden = count < 2 && !previewCut;
+      }
+      unfold.addEventListener('click', () => { folded = !folded; showFold(); });
+      const previewObserver = globalThis.ResizeObserver && new ResizeObserver(([{ target }]) => {
+        if (!folded || !target.isConnected) return;
+        previewCut = target.scrollHeight > target.clientHeight + 1;
+        showFold();
+      });
       showCount();
-      const comments = document.createElement('div'); comments.className = 'inbox-comments';
-      const more = document.createElement('button'); more.type = 'button'; more.hidden = true;
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'inbox-more-comments'; more.hidden = true;
       const commentStatus = document.createElement('p'); commentStatus.className = 'feedback-status'; commentStatus.setAttribute('role', 'status');
       let nextPage = 0, loading = false, commentGeneration = 0, order = 'desc';
       function showOrder() {
@@ -323,6 +355,11 @@ globalThis.FeedbackInbox = (() => {
               }));
             }
           }
+          if (reset && previewObserver) {
+            previewObserver.disconnect();
+            const preview = comments.querySelector('.inbox-message');
+            if (preview) previewObserver.observe(preview);
+          }
           nextPage = page + 1; more.hidden = !result.hasMore;
           commentStatus.textContent = comments.children.length ? '' : '첫 댓글을 남겨 주세요.';
         } catch (error) { if (current === commentGeneration) commentStatus.textContent = error.message || '댓글을 불러오지 못했습니다. 새로고침해 주세요.'; }
@@ -353,7 +390,7 @@ globalThis.FeedbackInbox = (() => {
         formStatus.textContent = '댓글을 보내는 중…';
         try {
           await api(`${path}/comments`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...threadHeaders(true) }, body: JSON.stringify({ ...payload, id: pending.id }) });
-          message.value = ''; pending = null; count++; showCount();
+          message.value = ''; pending = null; count++; folded = false; showCount();
           formStatus.textContent = '댓글을 남겼습니다.';
           // Oldest-first would leave the new comment on a later page, so show the newest instead.
           await loadComments(true, count > 20 ? 'desc' : order);
@@ -363,13 +400,12 @@ globalThis.FeedbackInbox = (() => {
       form.append(nicknameLabel, messageLabel, trapLabel, note, submit, formStatus);
       const compose = document.createElement('div'); compose.className = 'comment-compose';
       composeLabel = document.createElement('button'); composeLabel.type = 'button'; composeLabel.className = 'reaction-action reaction-comment';
-      commentContent = actionContent(composeLabel, 'reaction-bubble', '댓글 쓰기');
+      commentContent = actionContent(composeLabel, 'reaction-bubble', '댓글');
       composeLabel.setAttribute('aria-controls', form.id);
       composeLabel.setAttribute('aria-expanded', 'false');
       composeLabel.addEventListener('click', () => {
         form.hidden = !form.hidden;
         composeLabel.setAttribute('aria-expanded', String(!form.hidden));
-        commentContent.text.textContent = form.hidden ? '댓글 쓰기' : '입력창 닫기';
         showCount();
         if (!form.hidden) message.focus();
       });
@@ -378,7 +414,7 @@ globalThis.FeedbackInbox = (() => {
       showOrder();
       showCount();
       compose.append(composeLabel, form, sort);
-      thread.append(summary, comments, more, commentStatus, compose);
+      thread.append(summary, comments, more, commentStatus, compose, unfold);
       if (privateThread) area.append(thread); else area.append(like, notice, thread);
       if (count) loadComments(true);
       return area;
@@ -401,7 +437,6 @@ globalThis.FeedbackInbox = (() => {
       const mine = $('inbox-view').value === 'mine';
       // Admin tokens list everything; reader tokens only find the reader's own posts.
       const credential = mine === admin ? '' : token;
-      $('inbox-order').textContent = mine ? '내가 쓴 이야기 · 최신순' : credential ? '관리자 조회 · 최신순' : '공개된 이야기 · 최신순';
       $('inbox-more').hidden = true;
       status.textContent = '글을 불러오는 중…';
       const query = new URLSearchParams({ page: String(page), type: $('inbox-type').value, visitorId });
@@ -471,8 +506,7 @@ globalThis.FeedbackInbox = (() => {
             finally { signingIn = false; }
           },
         });
-        const compact = !admin && globalThis.matchMedia?.('(max-width: 640px)').matches;
-        google.accounts.id.renderButton($(admin ? 'google-signin' : 'reader-signin'), { theme: 'outline', size: compact ? 'medium' : 'large', text: 'signin_with', locale: 'ko' });
+        google.accounts.id.renderButton($(admin ? 'google-signin' : 'reader-signin'), { theme: 'outline', size: admin ? 'large' : 'medium', text: 'signin_with', locale: 'ko' });
       };
       document.head.append(script);
     }

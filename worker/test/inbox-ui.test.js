@@ -337,3 +337,21 @@ test('own posts offer edit and a two-step delete; others only see controls as ad
   const other = await setup({ admin: false });
   assert.ok(!other.get('inbox-list').children[0].children[0].children.some(child => child.className === 'inbox-manage'));
 });
+
+test('a thread starts folded to its first comment and one button opens and closes the rest', async () => {
+  const comment = id => ({ id, message: id, created_at: '2026-10-17T00:00:00Z' });
+  const open = async (count) => {
+    const { get } = await setup({ commentCount: count, reactionFetch: async () => ({ ok: true, json: async () => ({ items: Array.from({ length: count }, (_, i) => comment(`c${i}`)), hasMore: false }) }) });
+    const thread = get('inbox-list').children[0].children[2].children[2];
+    return { comments: thread.children[1], unfold: thread.children[5] };
+  };
+  const { comments, unfold } = await open(3);
+  assert.equal(comments.className, 'inbox-comments is-folded');
+  assert.equal(unfold.textContent, '댓글 2개 더 보기'); assert.equal(unfold.hidden, false);
+  unfold.events.click();
+  assert.equal(comments.className, 'inbox-comments');
+  assert.equal(unfold.textContent, '댓글 접기'); assert.equal(unfold['aria-expanded'], 'true');
+  unfold.events.click();
+  assert.equal(comments.className, 'inbox-comments is-folded');
+  assert.equal((await open(1)).unfold.hidden, true);
+});

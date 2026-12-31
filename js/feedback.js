@@ -60,6 +60,8 @@ EB.start("feedback", (data) => {
   let unavailable = false;
   let readerNickname = '';
   let prefilled = {};
+  // Values set from code fire no input event; the folded options line still has to name the author.
+  const syncOptions = () => form.dispatchEvent?.(new Event("change"));
   const onSession = (active, profile = {}) => {
     if (profile.reader) {
       // Prefill only empty fields from the Google profile; readers may still edit or clear them.
@@ -72,12 +74,14 @@ EB.start("feedback", (data) => {
         for (const [name, value] of Object.entries(prefilled)) if (fields[name].value === value) fields[name].value = "";
         prefilled = {};
       }
+      syncOptions();
       return;
     }
     if (adminPanel) adminPanel.hidden = !adminPage || active;
     if (active && !fields.nickname.readOnly) readerNickname = fields.nickname.value;
     fields.nickname.value = active ? '관리자' : readerNickname;
     fields.nickname.readOnly = active;
+    syncOptions();
   };
   const showGitHubOnly = () => {
     unavailable = true;
@@ -97,6 +101,7 @@ EB.start("feedback", (data) => {
   });
   if (book) fields.bookId.value = book.id;
   if (["error", "request", "cheer"].includes(type)) fields.type.value = type;
+  syncOptions();
   const showStatus = (text, state = "") => {
     status.textContent = text;
     status.dataset.state = state;
@@ -118,7 +123,7 @@ EB.start("feedback", (data) => {
         if (location.hash === "#feedback-admin") adminPanel?.scrollIntoView();
       }
       submit.disabled = false;
-      showStatus("로그인 없이도, Google 로그인으로도 보낼 수 있습니다.");
+      showStatus("");
     })
     .catch(() => {
       showGitHubOnly();
@@ -163,6 +168,7 @@ EB.start("feedback", (data) => {
       fields.email.value = "";
       pending = null;
       updateCount();
+      syncOptions();
       globalThis.FeedbackInbox?.refresh();
       showStatus((payload.type === "cheer" ? "응원 감사합니다! 저자에게 잘 전달되었습니다." : "의견이 접수되었습니다. 남겨 주셔서 감사합니다.") + ownNote);
     } catch (error) {
