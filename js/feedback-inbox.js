@@ -284,25 +284,28 @@ globalThis.FeedbackInbox = (() => {
       const like = likeButton(path, item, notice);
       const thread = document.createElement('div'); thread.className = 'inbox-thread';
       const summary = document.createElement('p'); summary.className = 'inbox-comment-count';
-      let count = item.comment_count || 0, composeLabel, commentContent, sort;
+      let count = item.comment_count || 0, composeLabel, commentContent;
       const showCount = () => {
         summary.textContent = `댓글 ${count}`;
         if (commentContent) {
           commentContent.count.textContent = count ? String(count) : '';
           composeLabel.setAttribute('aria-label', `댓글 ${count}개 · ${form.hidden ? '댓글 쓰기' : '입력창 닫기'}`);
         }
-        if (sort) sort.hidden = count < 2;
         showFold();
       };
       const comments = document.createElement('div');
-      // Folded, the thread previews only its first comment, cut to two lines.
-      const unfold = document.createElement('button'); unfold.type = 'button'; unfold.className = 'inbox-fold inbox-thread-fold';
-      let folded = true, previewCut = false;
+      // Comments read top to bottom, oldest first. Folded, only the latest shows, cut to two lines.
+      const unfold = document.createElement('button'); unfold.type = 'button'; 
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'inbox-more-comments'; more.textContent = '이전 댓글 더 보기';
+      let folded = true, previewCut = false, hasMore = false;
       function showFold() {
         comments.className = folded ? 'inbox-comments is-folded' : 'inbox-comments';
-        unfold.textContent = !folded ? '댓글 접기' : count > 1 ? `댓글 ${count - 1}개 더 보기` : '댓글 전체 보기';
+        unfold.textContent = !folded ? '댓글 접기' : count > 1 ? `이전 댓글 ${count - 1}개 보기` : '댓글 전체 보기';
+        // Earlier comments open above the latest one; a single long comment opens downwards.
+        unfold.className = count > 1 ? 'inbox-fold inbox-thread-fold' : 'inbox-fold inbox-thread-fold is-below';
         unfold.setAttribute('aria-expanded', String(!folded));
         unfold.hidden = count < 2 && !previewCut;
+        more.hidden = folded || !hasMore;
       }
       unfold.addEventListener('click', () => { folded = !folded; showFold(); });
       const previewObserver = globalThis.ResizeObserver && new ResizeObserver(([{ target }]) => {
@@ -310,28 +313,27 @@ globalThis.FeedbackInbox = (() => {
         previewCut = target.scrollHeight > target.clientHeight + 1;
         showFold();
       });
-      showCount();
-      const more = document.createElement('button'); more.type = 'button'; more.className = 'inbox-more-comments'; more.hidden = true;
-      const commentStatus = document.createElement('p'); commentStatus.className = 'feedback-status'; commentStatus.setAttribute('role', 'status');
-      let nextPage = 0, loading = false, commentGeneration = 0, order = 'desc';
-      function showOrder() {
-        const newest = order === 'desc';
-        more.textContent = newest ? '이전 댓글 더 보기' : '다음 댓글 더 보기';
-        sort.textContent = newest ? '최신순 ↓' : '오래된순 ↑';
-        sort.title = newest ? '오래된순으로 바꾸기' : '최신순으로 바꾸기';
-        sort.setAttribute('aria-label', `댓글 정렬: ${newest ? '최신순' : '오래된순'}. ${sort.title}`);
+      function watchPreview() {
+        if (!previewObserver) return;
+        previewObserver.disconnect();
+        const preview = comments.lastElementChild?.querySelector('.inbox-message');
+        if (preview) previewObserver.observe(preview);
       }
-      // A reset keeps the current rows and order until the new ones arrive, so a failure changes nothing.
-      async function loadComments(reset = false, nextOrder = order) {
+      showCount();
+      const commentStatus = document.createElement('p'); commentStatus.className = 'feedback-status'; commentStatus.setAttribute('role', 'status');
+      let nextPage = 0, loading = false, commentGeneration = 0;
+      // Pages arrive newest first and stack upwards. A reset keeps the current rows until the new ones arrive.
+      async function loadComments(reset = false) {
         if (loading && !reset) return;
         const current = ++commentGeneration;
         loading = true; more.disabled = true;
         const page = reset ? 0 : nextPage;
         commentStatus.textContent = '댓글을 불러오는 중…';
         try {
-          const result = await api(`${path}/comments?${new URLSearchParams({ page: String(page), order: nextOrder, visitorId })}`, { headers: threadHeaders() });
+          const result = await api(`${path}/comments?${new URLSearchParams({ page: String(page), order: 'desc', visitorId })}`, { headers: threadHeaders() });
           if (current !== commentGeneration) return;
-          if (reset) { comments.replaceChildren(); order = nextOrder; showOrder(); }
+          if (reset) comments.replaceChildren();
+          const rows = [];
           for (const comment of result.items) {
             const row = document.createElement('article'); row.className = 'inbox-comment';
             const meta = document.createElement('p'); meta.className = 'inbox-meta';
@@ -342,7 +344,7 @@ globalThis.FeedbackInbox = (() => {
             meta.append(author);
             if (comment.google && !comment.is_admin) meta.append(googleBadge());
             const message = document.createElement('p'); message.className = 'inbox-message'; appendFeedbackLinks(message, comment.message);
-            row.append(meta, message, date); comments.append(row);
+            row.append(meta, message, date); rows.unshift(row);
             if (!privateThread) row.append(likeButton(`${path}/comments/${comment.id}`, comment, commentStatus, { compact: true }));
             if (comment.edited_at) row.append(editedMark());
             if (comment.mine || (token && admin)) {
@@ -351,16 +353,13 @@ globalThis.FeedbackInbox = (() => {
                 path: `${path}/comments/${comment.id}`, canEdit: Boolean(comment.mine), canDelete: true, limit: 1000, messageEl: message,
                 getText: () => text, setText: (value) => { message.replaceChildren(); appendFeedbackLinks(message, value); },
                 onEdited: (value) => { text = value; message.replaceChildren(); appendFeedbackLinks(message, value); },
-                onDeleted: () => { row.remove?.(); count = Math.max(0, count - 1); showCount(); },
+                onDeleted: () => { row.remove?.(); count = Math.max(0, count - 1); showCount(); watchPreview(); },
               }));
             }
           }
-          if (reset && previewObserver) {
-            previewObserver.disconnect();
-            const preview = comments.querySelector('.inbox-message');
-            if (preview) previewObserver.observe(preview);
-          }
-          nextPage = page + 1; more.hidden = !result.hasMore;
+          comments.prepend(...rows);
+          if (reset) watchPreview();
+          nextPage = page + 1; hasMore = Boolean(result.hasMore); showFold();
           commentStatus.textContent = comments.children.length ? '' : '첫 댓글을 남겨 주세요.';
         } catch (error) { if (current === commentGeneration) commentStatus.textContent = error.message || '댓글을 불러오지 못했습니다. 새로고침해 주세요.'; }
         finally { if (current === commentGeneration) { loading = false; more.disabled = false; } }
@@ -392,8 +391,7 @@ globalThis.FeedbackInbox = (() => {
           await api(`${path}/comments`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...threadHeaders(true) }, body: JSON.stringify({ ...payload, id: pending.id }) });
           message.value = ''; pending = null; count++; folded = false; showCount();
           formStatus.textContent = '댓글을 남겼습니다.';
-          // Oldest-first would leave the new comment on a later page, so show the newest instead.
-          await loadComments(true, count > 20 ? 'desc' : order);
+          await loadComments(true);
         } catch (error) { formStatus.textContent = error.message || '댓글을 보내지 못했습니다. 다시 시도해 주세요.'; }
         finally { submitting = false; submit.disabled = false; nickname.disabled = false; message.disabled = false; }
       });
@@ -409,12 +407,9 @@ globalThis.FeedbackInbox = (() => {
         showCount();
         if (!form.hidden) message.focus();
       });
-      sort = document.createElement('button'); sort.type = 'button'; sort.className = 'reaction-action reaction-sort';
-      sort.addEventListener('click', () => loadComments(true, order === 'desc' ? 'asc' : 'desc'));
-      showOrder();
       showCount();
-      compose.append(composeLabel, form, sort);
-      thread.append(summary, comments, more, commentStatus, compose, unfold);
+      compose.append(composeLabel, form);
+      thread.append(summary, unfold, more, comments, commentStatus, compose);
       if (privateThread) area.append(thread); else area.append(like, notice, thread);
       if (count) loadComments(true);
       return area;

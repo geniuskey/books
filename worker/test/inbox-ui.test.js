@@ -9,6 +9,7 @@ class Element {
   setAttribute(name, value) { this[name] = value; }
   addEventListener(name, fn) { this.events[name] = fn; }
   append(...children) { this.children.push(...children); }
+  prepend(...children) { this.children.unshift(...children); }
   replaceChildren(...children) { this.children = children; }
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
@@ -114,9 +115,9 @@ test('comments load immediately as literal text and failed submissions preserve 
   const thread = get('inbox-list').children[0].children[2].children[2];
   assert.equal(thread.events.toggle, undefined);
   assert.equal(reads, 1);
-  assert.equal(thread.children[1].children[0].children[1].textContent, '<script>unsafe()</script>');
-  assert.equal(thread.children[1].children[0].children[1].children.length, 0);
-  const compose = thread.children[4];
+  assert.equal(thread.children[3].children[0].children[1].textContent, '<script>unsafe()</script>');
+  assert.equal(thread.children[3].children[0].children[1].children.length, 0);
+  const compose = thread.children[5];
   assert.equal(compose.className, 'comment-compose');
   assert.equal(compose.children[0]['aria-label'], '댓글 1개 · 댓글 쓰기');
   const form = compose.children[1], message = form.children[1].children[0];
@@ -139,32 +140,28 @@ test('comments load immediately as literal text and failed submissions preserve 
 });
 
 
-test('comments can be liked and re-sorted, and a failed re-sort keeps the current list', async () => {
+test('comments read oldest first, earlier pages stack above, and each can be liked', async () => {
   const reads = [], likes = [];
-  let fail = false;
-  const { get } = await setup({ commentCount: 2, reactionFetch: async (url, options) => {
+  const { get } = await setup({ commentCount: 4, reactionFetch: async (url, options) => {
     if (url.endsWith('/likes')) { likes.push([options.method, new URL(url).pathname]); return { ok: true, json: async () => ({ count: 1, liked: options.method === 'PUT' }) }; }
-    const order = new URL(url).searchParams.get('order'); reads.push(order);
-    if (fail) throw new TypeError('연결 실패');
-    const items = ['old', 'new'].map(id => ({ id, message: id, google: 1, created_at: '2026-10-17T00:00:00Z' }));
-    return { ok: true, json: async () => ({ items: order === 'asc' ? items : items.reverse(), hasMore: false }) };
+    const query = new URL(url).searchParams; reads.push([query.get('page'), query.get('order')]);
+    const ids = query.get('page') === '0' ? ['c4', 'c3'] : ['c2', 'c1'];
+    return { ok: true, json: async () => ({ items: ids.map(id => ({ id, message: id, created_at: '2026-10-17T00:00:00Z' })), hasMore: query.get('page') === '0' }) };
   } });
-  const thread = get('inbox-list').children[0].children[2].children[2];
-  const rows = () => thread.children[1].children.map(row => row.children[1].textContent);
-  const sort = thread.children[4].children[2];
-  assert.equal(sort.hidden, false); assert.equal(sort.textContent, '최신순 ↓');
-  assert.deepEqual(rows(), ['new', 'old']);
-  await sort.events.click();
-  assert.deepEqual(rows(), ['old', 'new']); assert.equal(sort.textContent, '오래된순 ↑');
-  fail = true; await sort.events.click();
-  assert.deepEqual(rows(), ['old', 'new']); assert.equal(sort.textContent, '오래된순 ↑');
-  fail = false; await sort.events.click();
-  assert.deepEqual(rows(), ['new', 'old']);
-  assert.deepEqual(reads, ['desc', 'asc', 'desc', 'desc']);
-  const like = thread.children[1].children[0].children[3];
+  const [, unfold, more, comments] = get('inbox-list').children[0].children[2].children[2].children;
+  const rows = () => comments.children.map(row => row.children[1].textContent);
+  assert.deepEqual(rows(), ['c3', 'c4']);
+  assert.equal(more.hidden, true, 'a folded thread offers only the unfold button');
+  unfold.events.click();
+  assert.equal(more.hidden, false);
+  await more.events.click();
+  assert.deepEqual(rows(), ['c1', 'c2', 'c3', 'c4']);
+  assert.equal(more.hidden, true);
+  assert.deepEqual(reads, [['0', 'desc'], ['1', 'desc']]);
+  const like = comments.children[3].children[3];
   assert.equal(like['aria-label'], '댓글 좋아요 0개'); assert.equal(like.children[2].textContent, '');
   await like.events.click();
-  assert.deepEqual(likes, [['PUT', '/api/feedback/public/comments/new/likes']]);
+  assert.deepEqual(likes, [['PUT', '/api/feedback/public/comments/c4/likes']]);
   assert.equal(like['aria-pressed'], 'true'); assert.equal(like.children[2].textContent, '1');
 });
 
@@ -338,16 +335,16 @@ test('own posts offer edit and a two-step delete; others only see controls as ad
   assert.ok(!other.get('inbox-list').children[0].children[0].children.some(child => child.className === 'inbox-manage'));
 });
 
-test('a thread starts folded to its first comment and one button opens and closes the rest', async () => {
+test('a thread starts folded to its latest comment and one button opens and closes the rest', async () => {
   const comment = id => ({ id, message: id, created_at: '2026-10-17T00:00:00Z' });
   const open = async (count) => {
     const { get } = await setup({ commentCount: count, reactionFetch: async () => ({ ok: true, json: async () => ({ items: Array.from({ length: count }, (_, i) => comment(`c${i}`)), hasMore: false }) }) });
     const thread = get('inbox-list').children[0].children[2].children[2];
-    return { comments: thread.children[1], unfold: thread.children[5] };
+    return { comments: thread.children[3], unfold: thread.children[1] };
   };
   const { comments, unfold } = await open(3);
   assert.equal(comments.className, 'inbox-comments is-folded');
-  assert.equal(unfold.textContent, '댓글 2개 더 보기'); assert.equal(unfold.hidden, false);
+  assert.equal(unfold.textContent, '이전 댓글 2개 보기'); assert.equal(unfold.hidden, false);
   unfold.events.click();
   assert.equal(comments.className, 'inbox-comments');
   assert.equal(unfold.textContent, '댓글 접기'); assert.equal(unfold['aria-expanded'], 'true');

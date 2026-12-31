@@ -120,7 +120,7 @@
 .author-google { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border: 1px solid var(--border); border-radius: 50%; color: var(--text-dim); font: 700 10px/1 system-ui, sans-serif; }
 
 /* ---------- 좋아요·댓글 ---------- */
-/* 첫 줄은 버튼, 그 아래로 댓글 → 더 보기 → 입력창 순서. */
+/* 첫 줄은 버튼, 그 아래로 이전 댓글 보기 → 댓글(오래된 순) → 입력창 순서. */
 .feedback-page .inbox-reactions { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 6px; margin: 3px 0 0; padding: 0; border: 0; }
 .inbox-thread, .comment-compose { display: contents; }
 .inbox-reactions > *, .inbox-thread > *, .comment-compose > * { grid-column: 1 / -1; }
@@ -131,8 +131,6 @@
 .reaction-like > span:nth-child(2) { display: none; }
 .feedback-page .reaction-comment { grid-column: 2; grid-row: 1; justify-self: start; }
 .feedback-page .inbox-reactions > .inbox-thread:first-child .reaction-comment { grid-column: 1; margin-left: -8px; }
-.feedback-page .reaction-sort { grid-column: 3; grid-row: 1; justify-self: end; margin-right: -8px; }
-.is-folded ~ .comment-compose .reaction-sort, .is-folded ~ .inbox-more-comments { display: none; }
 .feedback-page .reaction-action:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
 .feedback-page .reaction-action:is([aria-pressed="true"], [aria-expanded="true"]) { background: transparent; color: var(--accent); }
 .feedback-page .reaction-like[aria-pressed="true"] { color: light-dark(#c8324a, #ff8f9f); }
@@ -151,15 +149,16 @@
 .feedback-page .inbox-comment > .inbox-message { order: 9; flex: 1 0 100%; margin: 2px 0 0; font-size: 14px; }
 .feedback-page .inbox-comment > time { color: var(--text-faint); font-size: 12px; }
 .feedback-page .inbox-comment > .reaction-like { order: 3; min-height: 24px; margin: 0 -8px 0 auto; }
-/* 접힌 상태: 첫 댓글만 이름 옆에 이어 두 줄로 미리 보여 준다. */
-.is-folded > .inbox-comment:not(:first-child) { display: none; }
+/* 접힌 상태: 최신 댓글만 이름 옆에 이어 두 줄로 미리 보여 준다. */
+.is-folded > .inbox-comment:not(:last-child) { display: none; }
 .feedback-page .is-folded > .inbox-comment { flex-wrap: nowrap; align-items: flex-start; }
 .feedback-page .is-folded > .inbox-comment > .inbox-meta { flex: none; max-width: 30%; line-height: 22px; }
 .feedback-page .is-folded > .inbox-comment > .inbox-message { order: 0; flex: 1 1 0; min-width: 0; margin: 0; font-size: 13.5px; line-height: 22px; -webkit-line-clamp: 2; line-clamp: 2; }
 .feedback-page .is-folded > .inbox-comment > time { line-height: 22px; }
 .feedback-page .is-folded > .inbox-comment > :is(.reaction-like, .inbox-manage, .inbox-edited) { display: none; }
-.feedback-page .inbox-thread-fold { margin-top: 3px; }
-.feedback-page .inbox-more-comments { justify-self: start; margin-top: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; }
+.feedback-page .inbox-thread-fold { margin-bottom: 3px; }
+.feedback-page .inbox-thread-fold.is-below { order: 1; margin: 3px 0 0; }
+.feedback-page .inbox-more-comments { justify-self: start; margin-bottom: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; }
 .feedback-page .inbox-comment-form { order: 1; display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: end; gap: 6px 8px; margin: 6px 0 2px; }
 .feedback-page .inbox-comment-form label { margin: 0; color: var(--text-dim); font-size: 12px; font-weight: 500; }
 .feedback-page .inbox-comment-form :is(input, textarea) { height: 40px; min-height: 40px; margin-top: 3px; padding: 8px 12px; border-color: transparent; border-radius: 10px; background: var(--bg); line-height: 1.45; }
