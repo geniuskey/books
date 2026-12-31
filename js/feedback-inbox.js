@@ -501,7 +501,17 @@ globalThis.FeedbackInbox = (() => {
             finally { signingIn = false; }
           },
         });
-        google.accounts.id.renderButton($(admin ? 'google-signin' : 'reader-signin'), { theme: 'outline', size: admin ? 'large' : 'medium', text: 'signin_with', locale: 'ko' });
+        // The button lives in Google's iframe, so it is drawn again when the page turns dark or light.
+        const root = document.documentElement, system = globalThis.matchMedia?.('(prefers-color-scheme: dark)');
+        const drawButton = () => {
+          const dark = root?.dataset?.theme ? root.dataset.theme === 'dark' : Boolean(system?.matches);
+          const host = $(admin ? 'google-signin' : 'reader-signin');
+          host.replaceChildren?.();
+          google.accounts.id.renderButton(host, { theme: dark ? 'filled_black' : 'outline', size: admin ? 'large' : 'medium', text: 'signin_with', locale: 'ko' });
+        };
+        drawButton();
+        system?.addEventListener?.('change', drawButton);
+        if (root && globalThis.MutationObserver) new MutationObserver(drawButton).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
       };
       document.head.append(script);
     }
