@@ -184,7 +184,7 @@ test('relative dates use compact units and retain the full timestamp tooltip', (
   class FixedDate extends Date { static now() { return now; } }
   const context = vm.createContext({ Date: FixedDate, document: { createElement: () => new Element() } });
   vm.runInContext(readFileSync(new URL('../../js/feedback-inbox.js', import.meta.url), 'utf8'), context);
-  for (const [seconds, expected] of [[0, '방금'], [60, '1분전'], [3600, '1시간전'], [86400, '1일전'], [2592000, '1달전'], [31536000, '1년전']]) {
+  for (const [seconds, expected] of [[0, '방금'], [60, '1분 전'], [3600, '1시간 전'], [86400, '1일 전'], [2592000, '1달 전'], [31536000, '1년 전']]) {
     const value = new Date(now - seconds * 1000).toISOString();
     const time = context.feedbackTime(value);
     assert.equal(time.textContent, expected);

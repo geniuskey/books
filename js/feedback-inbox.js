@@ -32,7 +32,7 @@ function feedbackTime(value) {
   const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
   const units = [[31536000, '년'], [2592000, '달'], [86400, '일'], [3600, '시간'], [60, '분']];
   const unit = units.find(([size]) => seconds >= size);
-  time.textContent = unit ? `${Math.floor(seconds / unit[0])}${unit[1]}전` : '방금';
+  time.textContent = unit ? `${Math.floor(seconds / unit[0])}${unit[1]} 전` : '방금';
   return time;
 }
 
@@ -202,9 +202,6 @@ globalThis.FeedbackInbox = (() => {
       const card = document.createElement('article');
       card.className = 'inbox-item';
       if (Object.hasOwn(types, item.type)) card.className += ` inbox-tone-${item.type}`;
-      // The avatar is drawn in CSS: an initial for named readers, a figure for anonymous ones.
-      const initial = item.is_admin ? '' : Array.from((item.nickname || '').trim())[0];
-      if (initial) card.setAttribute('data-initial', initial.toUpperCase());
       const meta = document.createElement('p');
       meta.className = 'inbox-meta';
       const badge = document.createElement('span');
@@ -213,6 +210,7 @@ globalThis.FeedbackInbox = (() => {
       const author = document.createElement('span');
       author.textContent = item.is_admin ? '관리자' : item.nickname || '익명';
       if (item.is_admin) author.className = 'author-admin';
+      else if (!item.nickname) author.className = 'author-anonymous';
       const date = feedbackTime(item.created_at);
       const identity = document.createElement('span');
       identity.className = 'inbox-identity';
@@ -289,7 +287,8 @@ globalThis.FeedbackInbox = (() => {
         summary.textContent = `댓글 ${count}`;
         if (commentContent) {
           commentContent.count.textContent = count ? String(count) : '';
-          composeLabel.setAttribute('aria-label', `댓글 ${count}개 · ${form.hidden ? '댓글 쓰기' : '입력창 닫기'}`);
+          composeLabel.title = form.hidden ? '댓글 쓰기' : '입력창 닫기';
+          composeLabel.setAttribute('aria-label', `댓글 ${count}개 · ${composeLabel.title}`);
         }
         showFold();
       };
@@ -341,6 +340,7 @@ globalThis.FeedbackInbox = (() => {
             const author = document.createElement('span');
             author.textContent = comment.is_admin ? '관리자' : comment.nickname || '익명';
             if (comment.is_admin) author.className = 'author-admin';
+            else if (!comment.nickname) author.className = 'author-anonymous';
             meta.append(author);
             if (comment.google && !comment.is_admin) meta.append(googleBadge());
             const message = document.createElement('p'); message.className = 'inbox-message'; appendFeedbackLinks(message, comment.message);

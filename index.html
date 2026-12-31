@@ -21,11 +21,11 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="/css/style.css?v=20270101-shared-controls">
+<link rel="stylesheet" href="/css/style.css?v=20270101-page-details">
 <link rel="stylesheet" href="/css/cover-animations.css?v=20261212-ledbook">
 <script src="/js/covers.js?v=20270101-flat-covers" defer></script>
 <script src="/js/core.js?v=20270101-shared-controls" defer></script>
-<script src="/js/home.js?v=20270101-shared-controls" defer></script>
+<script src="/js/home.js?v=20270101-page-details" defer></script>
 <script>try { sessionStorage.removeItem("feedback-admin-session"); } catch (e) {}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LST8C5WL08"></script>
@@ -43,33 +43,20 @@
 <main>
   <section class="home-library" aria-labelledby="home-title">
     <div class="wrap">
-      <div class="library-welcome">
-        <div>
-          <div class="eyebrow">The Interactive Library · Books</div>
-          <h1 id="home-title">궁금한 세계마다,<br><em>열어 볼 책이 있습니다.</em></h1>
-        </div>
-        <div class="library-welcome-side">
-          <p>반도체에서 컴퓨터와 AI, 자동차와 돈, 카메라까지. 책을 펼치고 직접 실험하며 세상의 작동 원리를 만나 보세요.</p>
-          <a href="/library/">전체 책장 둘러보기 <span aria-hidden="true">↗</span></a>
-          <div class="home-stats" id="home-stats" hidden></div>
-        </div>
-      </div>
-      <nav class="tabs field-tabs" id="browse-fields" aria-label="분야 서가로 바로 가기"></nav>
+      <header class="page-head home-head">
+        <h1 id="home-title">궁금한 세계마다, 열어 볼 책이 있습니다.</h1>
+        <p class="lead">반도체에서 컴퓨터와 AI, 자동차와 돈, 카메라까지. 책을 펼치고 직접 실험하며 세상의 작동 원리를 만나 보세요.</p>
+        <p class="home-stats" id="home-stats" hidden></p>
+      </header>
+      <nav class="tabs field-tabs" id="browse-fields" aria-label="분야 서가로 바로 가기"><a href="/library/">전체 책장 →</a></nav>
       <div class="home-shelves" id="home-shelves"></div>
     </div>
   </section>
 
-  <section class="block" id="play">
+  <section class="home-play" id="play" aria-labelledby="play-title">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow">직접 해보기</div>
-          <h2>궁금한 장면에서 시작해 보세요</h2>
-          <p>질문 하나를 고르고 직접 움직여 보세요. 각 실험은 해당 교과서의 장면으로 이어집니다.</p>
-        </div>
-      </div>
+      <div class="group-head"><h2 id="play-title">직접 해보기 <small>궁금한 장면에서 시작해 보세요</small></h2><a href="/simulators/">전체 실험 →</a></div>
       <div class="home-experiments" id="home-experiments"></div>
-      <div class="home-experiments-foot"><a href="/simulators/">전체 실험 찾아보기 →</a></div>
     </div>
   </section>
 

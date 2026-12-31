@@ -61,10 +61,11 @@ EB.initKnowledgeMaps = (d) => {
     const remaining = f.books.filter((book) => !assigned.has(book.id));
     if (remaining.length) groups.push({ name: "더 넓게 탐색하기", en: "Explore", desc: "이 분야에서 이어지는 주제", books: remaining });
 
-    $("#map-field-index").textContent = `${EB.pad2(fields.indexOf(f) + 1)} / ${f.en}`;
     $("#map-field-title").textContent = map?.title || f.name;
     $("#map-field-description").textContent = map?.desc || f.desc;
-    $("#map-stats").innerHTML = `<div><dt>교과서</dt><dd>${EB.pad2(f.books.length)}</dd></div><div><dt>바로 읽기</dt><dd>${EB.pad2(f.books.filter(EB.isPublished).length)}</dd></div><div><dt>주제</dt><dd>${EB.pad2(groups.length)}</dd></div>`;
+    // 모두 출간된 분야에서는 같은 숫자를 두 번 적지 않는다.
+    const ready = f.books.filter(EB.isPublished).length;
+    $("#map-stats").innerHTML = `교과서 <b>${f.books.length}</b>권${ready < f.books.length ? ` · 바로 읽기 <b>${ready}</b>권` : ""}<span> · 주제 <b>${groups.length}</b>개</span>`;
 
     fieldMap.setAttribute("aria-label", `${f.name} 지식 지도`);
     viewport.setAttribute("aria-label", `${f.name} 지식 지도 탐색`);
@@ -111,7 +112,7 @@ EB.initKnowledgeMaps = (d) => {
       section.className = "atlas-region";
       section.setAttribute("aria-labelledby", `map-group-${index}`);
       Object.assign(section.style, { left: `${x}px`, top: `${y}px`, width: `${regionWidth}px`, height: `${regionHeight}px` });
-      section.innerHTML = `<div class="atlas-region-heading"><span>${EB.pad2(index + 1)} / ${esc(group.en)}</span><h3 id="map-group-${index}">${esc(group.name)}<small>${group.books.length}권</small></h3></div>`;
+      section.innerHTML = `<div class="atlas-region-heading"><h3 id="map-group-${index}">${esc(group.name)}<small>${group.books.length}권</small></h3></div>`;
       group.books.forEach((book, bookIndex) => {
         const left = regionPadding + bookIndex % cols * (cardWidth + cardGap);
         const top = regionHeader + Math.floor(bookIndex / cols) * (cardHeight + cardGap);

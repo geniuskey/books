@@ -80,26 +80,23 @@ EB.start("home", (d) => {
       return { field: f, books, i, opens: books.reduce((n, b) => n + (opens[b.id] || 0), 0) };
     }).filter((x) => x.books.length).sort((x, y) => y.opens - x.opens || x.i - y.i);
     const jump = $("#browse-fields");
+    const wholeLibrary = $("a", jump);
     fieldShelves.forEach(({ field, books }) => {
       const id = `shelf-${field.id}`;
       shelf({ id, title: field.name, note: `${books.length}권`, books, placement: `field-${field.id}`, link: EB.fieldUrl(field.id), linkLabel: "모두 보기", half: true });
       const a = document.createElement("a");
       a.href = `#${id}`;
       a.textContent = field.name;
-      jump.appendChild(a);
+      jump.insertBefore(a, wholeLibrary);
     });
 
-    // euiyun.com처럼 GA4 방문 통계를 첫 화면에 보여 준다.
+    // euiyun.com처럼 GA4 방문 통계를 첫 화면에 한 줄로 보여 준다.
     const st = ga && ga.stats;
     if (st && st.visitors) {
-      const num = (n) => Number(n || 0).toLocaleString("ko-KR");
+      const stat = (label, n, unit) => `<span>${label} <b>${Number(n || 0).toLocaleString("ko-KR")}</b>${unit}</span>`;
       const box = $("#home-stats");
-      box.innerHTML = `<dl>
-        <div><dt>펼쳐 볼 책</dt><dd>${num(published.length)}<small>권</small></dd></div>
-        <div><dt>다녀간 분</dt><dd>${num(st.visitors)}<small>명</small></dd></div>
-        <div><dt>다시 찾아온 분</dt><dd>${num(st.returning)}<small>명</small></dd></div>
-        <div><dt>페이지를 본 횟수</dt><dd>${num(st.pageViews)}<small>회</small></dd></div>
-      </dl><p>${esc(day(st.since))}부터 ${esc(day(st.until || ga.updated))}까지 · Google Analytics 집계</p>`;
+      box.innerHTML = [stat("책", published.length, "권"), `<span class="home-stats-since">${esc(day(st.since))}부터</span> ${stat("방문", st.visitors, "명")}`, stat("재방문", st.returning, "명"), stat("조회", st.pageViews, "회")].join(" · ");
+      box.title = `${day(st.since)}부터 ${day(st.until || ga.updated)}까지 Google Analytics로 집계한 방문 통계`;
       box.hidden = false;
     }
 
@@ -121,7 +118,6 @@ EB.start("home", (d) => {
   const selected = picks.map((pick) => ({ ...pick, experiment: all.find((f) => f.book.id === pick.book && f.link === pick.link) })).filter((pick) => pick.experiment);
   if (selected.length) {
     const grid = $("#home-experiments");
-    grid.style.setProperty("--experiment-gaps", Math.max(1, selected.length - 1));
     selected.forEach(({ question, experiment: f }) => {
       const a = document.createElement("a");
       a.className = "home-experiment";
@@ -129,56 +125,12 @@ EB.start("home", (d) => {
       a.target = "_blank";
       a.rel = "noopener";
       EB.tint(a, f.book);
-      a.innerHTML = `<div class="home-experiment-image"><img src="${esc(f.image)}" alt="${esc(f.title)} 시뮬레이터 화면" loading="lazy"></div>
-        <div class="home-experiment-body"><span class="home-experiment-book">${esc(f.book.title)}</span><h3>${esc(question)}</h3><p>${esc(f.desc)}</p><span class="home-experiment-action">${esc(f.title)} 열기 <span aria-hidden="true">↗</span></span></div>`;
+      a.innerHTML = `<img src="${esc(f.image)}" alt="${esc(f.title)} 시뮬레이터 화면" loading="lazy"><h3>${esc(question)}</h3><small>${esc(f.book.title)}</small>`;
       grid.appendChild(a);
     });
   } else {
     $("#play").hidden = true;
   }
-
-  // Dock: 레이아웃 좌표를 기준으로 계산해 애니메이션 중 좌표가 흔들리지 않게 한다.
-  const dockMedia = matchMedia("(min-width: 1001px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
-  EB.$$(".home-experiments").forEach((deck) => {
-    const cards = [...deck.children];
-    let active = null;
-    function reset() {
-      active = null;
-      deck.classList.remove("dock-active");
-      cards.forEach((card) => {
-        card.classList.remove("dock-current");
-        card.style.removeProperty("--dock-x");
-        card.style.removeProperty("--dock-z");
-      });
-    }
-    function activate(card) {
-      if (!dockMedia.matches || !cards.includes(card) || active === card) return;
-      active = card;
-      const index = cards.indexOf(card);
-      deck.classList.add("dock-active");
-      cards.forEach((item, i) => {
-        const distance = Math.abs(i - index);
-        // 겹침은 유지하고 가까운 카드만 조금 더 밀어낸다. 선택한 카드는 중앙을 유지한다.
-        const shift = distance === 0 ? 0 : Math.sign(i - index) * 24 / distance;
-        item.style.setProperty("--dock-x", `${shift}px`);
-        item.style.setProperty("--dock-z", cards.length - Math.abs(i - index));
-        item.classList.toggle("dock-current", item === card);
-      });
-    }
-    deck.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "touch") activate(event.target.closest(".home-experiment"));
-    });
-    deck.addEventListener("pointerleave", () => {
-      reset();
-      if (deck.contains(document.activeElement)) activate(document.activeElement);
-    });
-    deck.addEventListener("focusin", (event) => activate(event.target));
-    deck.addEventListener("focusout", (event) => {
-      if (!deck.contains(event.relatedTarget)) reset();
-    });
-    dockMedia.addEventListener("change", reset);
-    new ResizeObserver(reset).observe(deck);
-  });
 
   // 홈에서 책으로 넘어가는 클릭을 GA4 이벤트로 남긴다. 새 탭이 다른 도메인이라 기본 측정만으로는 이탈로 보인다.
   document.addEventListener("click", (event) => {

@@ -20,13 +20,13 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="/css/style.css?v=20270101-shared-controls">
-<link rel="stylesheet" href="/css/paths.css?v=20270101-shared-controls">
+<link rel="stylesheet" href="/css/style.css?v=20270101-page-details">
+<link rel="stylesheet" href="/css/paths.css?v=20270101-page-details">
 <link rel="stylesheet" href="/css/field-navigation.css?v=20270101-shared-controls">
 <script src="/js/core.js?v=20270101-shared-controls" defer>
 </script>
 <script src="/js/field-maps.js?v=20261223-term-search" defer></script>
-<script src="/js/field.js?v=20270101-shared-controls" defer></script>
+<script src="/js/field.js?v=20270101-page-details" defer></script>
 <script src="/js/discovery.js?v=20270101-shared-controls" defer></script>
 <script>try { sessionStorage.removeItem("feedback-admin-session"); } catch (e) {}</script>
 <!-- Google tag (gtag.js) -->
@@ -47,9 +47,9 @@
   <section class="field-map" id="flow" aria-label="분야별 지식 지도">
     <div class="atlas-shell">
       <div class="atlas-field-header">
-        <div class="atlas-field-copy"><p class="atlas-field-index" id="map-field-index">KNOWLEDGE ATLAS</p><h2 id="map-field-title">책과 책 사이, 새로운 발견</h2><p id="map-field-description">분야별 지식 지도를 불러옵니다.</p></div>
-        <dl class="atlas-stats" id="map-stats" aria-label="선택한 분야의 책 현황"></dl>
-        <svg class="atlas-header-art" viewBox="0 0 380 180" fill="none" aria-hidden="true"><g stroke="currentColor"><ellipse cx="235" cy="90" rx="135" ry="56" transform="rotate(-25 235 90)"/><ellipse cx="235" cy="90" rx="135" ry="56" transform="rotate(25 235 90)"/><circle cx="235" cy="90" r="74"/><path d="M50 90h320M235 0v180"/></g><g fill="currentColor"><circle cx="235" cy="90" r="5"/><circle cx="159" cy="42" r="4"/><circle cx="310" cy="139" r="4"/></g></svg>
+        <h2 id="map-field-title">책과 책 사이, 새로운 발견</h2>
+        <p id="map-field-description">분야별 지식 지도를 불러옵니다.</p>
+        <p class="atlas-stats" id="map-stats"></p>
       </div>
       <div class="atlas-viewport" id="map-viewport" role="region" aria-label="분야별 지식 지도 탐색">
         <div class="atlas-extent" id="map-extent"><div class="knowledge-map" id="chain"><p class="atlas-loading" role="status">지도를 불러오는 중…</p></div></div>
