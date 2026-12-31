@@ -81,10 +81,17 @@
     </div>`;
     document.body.prepend(h);
     if (active === "library") $(".header-search input", h).value = new URLSearchParams(location.search).get("q") || "";
+    const root = document.documentElement;
+    /* 머리말이 페이지 색이라, 직접 고른 테마에서는 휴대폰 브라우저의 위쪽 색도 맞춘다. */
+    const syncBrowserColor = () => {
+      const color = getComputedStyle(root).getPropertyValue("--bg").trim();
+      $$('meta[name="theme-color"]').forEach((m) => { m.content = color; });
+    };
+    if (root.dataset.theme) syncBrowserColor();
     $("#theme-btn").addEventListener("click", () => {
-      const root = document.documentElement;
       const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
       root.dataset.theme = dark ? "light" : "dark";
+      syncBrowserColor();
       try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
     });
   };

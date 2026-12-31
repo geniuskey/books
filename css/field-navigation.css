@@ -1,5 +1,4 @@
 /* Shared field navigation for the knowledge atlas and library. */
-.atlas-navigation { --atlas-ink: #203e3b; --atlas-gold: #e1c39a; }
 .atlas-navigation { display: flex; align-items: center; gap: 22px; padding: 0 0 16px; }
 .atlas-nav-label { display: flex; gap: 20px; flex-shrink: 0; margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.04em; }
 .atlas-nav-label > span { color: var(--border); font-weight: 400; }
@@ -7,8 +6,8 @@
 .atlas-navigation .map-fields button { display: flex; align-items: center; gap: 7px; flex-shrink: 0; padding: 9px 12px; border: 1px solid transparent; border-radius: 7px; background: transparent; font-size: 13px; transition: background .18s, color .18s; }
 .map-field-number { color: var(--text-faint); font: 9px var(--mono); }
 .atlas-navigation .map-fields button:hover { background: var(--surface); color: var(--text); }
-.atlas-navigation .map-fields [aria-pressed="true"] { background: var(--atlas-ink); color: #fff7ea; box-shadow: 0 3px 8px #203e3b18; }
-.atlas-navigation .map-fields [aria-pressed="true"] .map-field-number { color: var(--atlas-gold); }
+.atlas-navigation .map-fields [aria-pressed="true"] { background: var(--sel); color: var(--text); font-weight: 650; }
+.atlas-navigation .map-fields [aria-pressed="true"] .map-field-number { color: var(--text-dim); }
 @media (max-width: 1100px) {
   .atlas-navigation { gap: 12px; }
 }
@@ -54,10 +53,6 @@
 @media (max-width: 760px) {
   .map-field-number { display: none; }
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .atlas-navigation { --atlas-ink: #193c38; }
-}
-:root[data-theme="dark"] .atlas-navigation { --atlas-ink: #193c38; }
 @media (prefers-reduced-motion: reduce) {
   .atlas-navigation .map-fields button { transition: none; }
 }
