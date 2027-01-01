@@ -10,6 +10,8 @@ hub catalog so they are written once:
   the map title/description/links (fields[].map) and each book's stage. A group may list several
   shelf stages in "stages"; the hub stores the group's ID as the book's stage. A field fed by several
   shelves joins their groups; books on no mapped shelf get groups from fields[].hubStages.
+- The same shelves' names and addresses go to fields[].sites, which the hub links as the field's
+  main page. A field fed by several shelves (music + art) lists them all.
 - Hub-only values stay here: field, featured, en, legacyUrls, level, checkout, and anything a
   book lists in "keepLocal" (for example a code renamed to avoid a clash on this site).
 - A book that becomes "published" here gets today's date (KST) as publishedAt.
@@ -49,13 +51,13 @@ def fetch(url):
 
 
 def parse_shelf(read):
-    """Return (books, map, field) using read(name) -> text or None, or None without a readable catalog."""
+    """Return (books, map, shelf) using read(name) -> text or None, or None without a readable catalog."""
     # science-books keeps its own catalog.json, so its standard catalog is shelf.json.
     for name in ('catalog.json', 'shelf.json'):
         text = read(name)
         data = json.loads(text) if text else {}
         if data.get('format') == 'euiyun-shelf/1':
-            return data['books'], data.get('map'), data['shelf'].get('field')
+            return data['books'], data.get('map'), data['shelf']
     text = read('catalog.js')
     match = text and ASSIGNMENT.search(text)
     if match:
@@ -97,7 +99,7 @@ def sync(catalog, load=local_shelf, hold_publish=False):
         if not loaded:
             notes.append(f'{shelf}: no shelf catalog to read; left unchanged')
             continue
-        books, shelf_map, field_id = loaded
+        books, shelf_map, site = loaded
         # A map group may hold several shelf stages ("stages"); on the hub a book's stage is its group.
         group_of = {stage: group['id'] for group in (shelf_map or {}).get('groups', []) for stage in group.get('stages', [group['id']])}
         seen, hub_id = set(), {}
@@ -141,7 +143,8 @@ def sync(catalog, load=local_shelf, hold_publish=False):
             assert len(fields) == 1, f'{shelf}: its books sit in several hub fields {fields}'
             first = min(i for i, b in enumerate(catalog['books']) if b['id'] in seen)
             # Links name books by their shelf IDs; the hub may know a book by another ID (color → colorbook).
-            shelf_map = dict(shelf_map, links=[[hub_id.get(a, a), hub_id.get(b, b), why] for a, b, why in shelf_map.get('links', [])])
+            shelf_map = dict(shelf_map, links=[[hub_id.get(a, a), hub_id.get(b, b), why] for a, b, why in shelf_map.get('links', [])],
+                             site={key: site[key] for key in ('title', 'url')})
             contributions.setdefault(fields.pop(), []).append((first, shelf, shelf_map, seen))
 
     # A field's map is composed from every shelf map in it, after the hub's own groups (fields[].hubStages)
@@ -158,7 +161,8 @@ def sync(catalog, load=local_shelf, hold_publish=False):
         field_map = {'links': [link for _, _, shelf_map, _ in parts for link in shelf_map.get('links', [])]}
         if len(parts) == 1 and not hub_stages:
             field_map = {key: parts[0][2][key] for key in ('title', 'desc', 'links') if key in parts[0][2]}
-        for key, value in (('stages', stages), ('map', field_map)):
+        sites = [shelf_map['site'] for _, _, shelf_map, _ in parts]
+        for key, value in (('sites', sites), ('stages', stages), ('map', field_map)):
             if field.get(key) != value:
                 change(f'fields.{field_id}', key, field.get(key), value)
                 field[key] = value

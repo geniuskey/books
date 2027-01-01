@@ -66,6 +66,7 @@ EB.initKnowledgeMaps = (d) => {
     // 모두 출간된 분야에서는 같은 숫자를 두 번 적지 않는다.
     const ready = f.books.filter(EB.isPublished).length;
     $("#map-stats").innerHTML = `교과서 <b>${f.books.length}</b>권${ready < f.books.length ? ` · 바로 읽기 <b>${ready}</b>권` : ""}<span> · 주제 <b>${groups.length}</b>개</span>`;
+    $("#map-sites").innerHTML = EB.siteLinks(f);
 
     fieldMap.setAttribute("aria-label", `${f.name} 지식 지도`);
     viewport.setAttribute("aria-label", `${f.name} 지식 지도 탐색`);

@@ -21,6 +21,9 @@
   EB.resolveField = (id) => EB.data?.fieldAliases?.[id] || id;
   EB.fieldUrl = (id) => `/library/?field=${encodeURIComponent(EB.resolveField(id))}&status=all`;
   EB.mapUrl = (id) => `/paths/?field=${encodeURIComponent(EB.resolveField(id))}`;
+  // 분야의 대표 페이지, 곧 그 책들이 실린 서가 사이트(semi.euiyun.com 등)의 첫 화면으로 가는 단추. 서가가 둘인 분야에는 둘 다 놓는다.
+  EB.siteLinks = (field) => `<span class="site-links">${(field.sites || []).map((site) =>
+    `<a class="btn small" href="${esc(site.url)}" title="${esc(field.name)} 대표 페이지 ${esc(new URL(site.url).host)} (새 탭)">${esc(site.title)} <span aria-hidden="true">↗</span></a>`).join("")}</span>`;
   // 휴대전화에서 옆으로 넘기는 탭 줄: 고른 탭을 가운데로 옮긴다.
   EB.centerTab = (tab) => {
     const row = tab.parentElement;

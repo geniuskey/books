@@ -9,7 +9,16 @@
 .atlas-field-header p { margin: 0; color: inherit; font-size: 13px; line-height: 1.6; }
 .atlas-field-header .atlas-stats { margin-left: auto; white-space: nowrap; }
 .atlas-stats b { font-weight: 700; }
+/* 색 띠 위의 서가 사이트 단추. 띠를 높이지 않도록 글줄 안에 맞춘다. */
+.atlas-field-header .site-links { margin-block: -3px; }
+.atlas-field-header .btn { border-color: #ffffff8c; background: none; color: #fff; }
+.atlas-field-header .btn:hover { border-color: #fff; background: #ffffff26; }
 @media (max-width: 1200px) { .atlas-field-header > #map-field-description { order: 1; flex-basis: 100%; } }
+@media (min-width: 1201px) {
+  .atlas-field-header { flex-wrap: nowrap; }
+  .atlas-field-header > :not(#map-field-description) { flex: none; }
+  #map-field-description { text-wrap: balance; }
+}
 .atlas-toolbar { min-height: 58px; padding: 10px 22px; }
 .atlas-toolbar p { display: flex; align-items: center; gap: 8px; font-size: 11px; }
 .atlas-live-dot { display: inline-block; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 12%, transparent); }
@@ -95,8 +104,9 @@
 .atlas-mobile-guide { display: none; }
 @media (max-width: 760px) {
   .atlas-page > .wrap { --gutter: 10px; }
-  .atlas-field-header { padding: 9px 12px; }
-  .atlas-field-header > #map-field-description, .atlas-stats > span { display: none; }
+  .atlas-field-header { row-gap: 6px; padding: 9px 12px; }
+  .atlas-field-header > :is(#map-field-description, .atlas-stats) { display: none; }
+  .atlas-field-header > #map-sites { margin-left: auto; }
   .atlas-toolbar { display: none; }
   .atlas-help { flex: 1; min-width: 0; }
   .atlas-toolbar p { font-size: 10px; line-height: 1.5; }

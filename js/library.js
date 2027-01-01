@@ -128,7 +128,7 @@ EB.start("library", (d) => {
     const section = document.createElement("section");
     section.className = "group";
     EB.tint(section, field);
-    section.innerHTML = `<div class="group-head"><h2>${esc(field.name)} <small class="field-result-count"></small></h2><a href="${EB.mapUrl(field.id)}">지식 지도 →</a></div><div class="catalog-list"></div>`;
+    section.innerHTML = `<div class="group-head"><h2>${esc(field.name)} <small class="field-result-count"></small></h2>${EB.siteLinks(field)}<a href="${EB.mapUrl(field.id)}">지식 지도 →</a></div><div class="catalog-list"></div>`;
     const entries = [];
     field.books.forEach((book) => {
       const row = EB.card(book);

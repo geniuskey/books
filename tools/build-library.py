@@ -29,7 +29,8 @@ def render(data):
         books = [b for b in data['books'] if b['field'] == field['id']]
         if not books:
             continue
-        parts.append(f'<section class="group"><h2>{esc(field["name"])}</h2><ul>')
+        sites = ''.join(f' · <a href="{esc(site["url"])}">{esc(site["title"])}</a>' for site in field.get('sites', []))
+        parts.append(f'<section class="group"><h2>{esc(field["name"])}{sites}</h2><ul>')
         for book in books:
             status = book.get('status')
             link = book.get('url') if status in ('published', 'writing') else ''

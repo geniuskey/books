@@ -25,12 +25,12 @@ EB.start("home", (d) => {
     return `<a class="shelf-cover" href="${esc(b.url)}" target="_blank" rel="noopener" data-book-id="${esc(b.id)}" data-placement="${recent ? "recent" : `field-${esc(b.field)}`}" style="--book-color:${esc(b.color)}" aria-label="${esc(b.title)} · ${esc(b.subtitle)}${date ? ` · ${esc(date)} 출간,` : ""} 읽기 (새 탭)"><strong>${esc(EB.coverTitle(b))}</strong><span class="shelf-art" aria-hidden="true">${window.coverArt ? window.coverArt(b.motif) : ""}</span><span class="shelf-cover-title">${esc(date || seriesName(b))}</span></a>`;
   }
 
-  function shelf({ id, title, note, link, linkLabel, books, half, recent }) {
+  function shelf({ id, title, note, sites, link, linkLabel, books, half, recent }) {
     const row = document.createElement("section");
     row.className = "shelf-row" + (half ? " half" : "");
     row.id = id;
     row.setAttribute("aria-labelledby", `${id}-title`);
-    row.innerHTML = `<div class="group-head"><h2 id="${id}-title">${esc(title)}${note ? ` <small>${esc(note)}</small>` : ""}</h2>${link ? `<a href="${esc(link)}">${esc(linkLabel)} →</a>` : ""}
+    row.innerHTML = `<div class="group-head"><h2 id="${id}-title">${esc(title)}${note ? ` <small>${esc(note)}</small>` : ""}</h2>${sites || ""}${link ? `<a href="${esc(link)}">${esc(linkLabel)} →</a>` : ""}
       <div class="shelf-nav" hidden><button type="button" class="icon-btn" data-dir="-1" aria-label="${esc(title)} 이전 책">${arrow("m14 6-6 6 6 6")}</button><button type="button" class="icon-btn" data-dir="1" aria-label="${esc(title)} 다음 책">${arrow("m10 6 6 6-6 6")}</button></div></div>
       <div class="shelf-track" tabindex="0" role="region" aria-label="${esc(title)} 책 목록">${books.map((b) => cover(b, recent)).join("")}</div>`;
     shelves.appendChild(row);
@@ -85,7 +85,7 @@ EB.start("home", (d) => {
     const wholeLibrary = $("a", jump);
     fieldShelves.forEach(({ field, books }) => {
       const id = `shelf-${field.id}`;
-      shelf({ id, title: field.name, note: `${books.length}권`, books, link: EB.fieldUrl(field.id), linkLabel: "모두 보기", half: true });
+      shelf({ id, title: field.name, note: `${books.length}권`, sites: EB.siteLinks(field), books, link: EB.fieldUrl(field.id), linkLabel: "모두 보기", half: true });
       const a = document.createElement("a");
       a.href = `#${id}`;
       a.textContent = field.name;

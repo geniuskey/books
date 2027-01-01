@@ -44,6 +44,12 @@
       "color": "#0a84c6",
       "colorDark": "#38b6f5",
       "desc": "칩이 설계되고, 만들어지고, 쓰이기까지. 이 시리즈의 출발점입니다.",
+      "sites": [
+        {
+          "title": "SemiBooks",
+          "url": "https://semi.euiyun.com/"
+        }
+      ],
       "stages": [
         {
           "id": "physics",
@@ -492,6 +498,12 @@
       "color": "#0a7f6f",
       "colorDark": "#2fd1b5",
       "desc": "일반물리·화학에서 회로·전자기학·열역학·재료·유체와 색채공학까지. ScienceBooks에서 관리하는 대학 과학·공학 교재입니다.",
+      "sites": [
+        {
+          "title": "SciBook",
+          "url": "https://science.euiyun.com/"
+        }
+      ],
       "stages": [
         {
           "id": "chemistry",
@@ -618,6 +630,12 @@
       "name": "수학",
       "en": "Mathematics",
       "desc": "공학 수학 입문에서 선형대수·미적분·미분방정식·수치해석, 확률과 통계까지. MathBooks에서 관리하는 대학 수학 교재입니다.",
+      "sites": [
+        {
+          "title": "MathBooks",
+          "url": "https://math.euiyun.com/"
+        }
+      ],
       "color": "#7c3aed",
       "colorDark": "#a78bfa",
       "stages": [
@@ -733,6 +751,12 @@
       "name": "건설·건축",
       "en": "Construction & Civil Engineering",
       "desc": "구조역학과 건설재료에서 지반·건축구조·철근콘크리트, 교량·터널·도로, 시공과 BIM까지. ConstructionBooks에서 관리하는 건설·건축 교재입니다.",
+      "sites": [
+        {
+          "title": "ConstructionBooks",
+          "url": "https://construction.euiyun.com/"
+        }
+      ],
       "color": "#2f5f96",
       "colorDark": "#8db8ea",
       "stages": [
@@ -866,6 +890,12 @@
       "color": "#4f46e5",
       "colorDark": "#8b85ff",
       "desc": "컴퓨터와 네트워크의 원리에서 데이터 분석, 신경망과 AI의 업무 활용까지.",
+      "sites": [
+        {
+          "title": "ComputingBooks",
+          "url": "https://computing.euiyun.com/"
+        }
+      ],
       "stages": [
         {
           "id": "system",
@@ -971,6 +1001,12 @@
       "color": "#15803d",
       "colorDark": "#4ade80",
       "desc": "스마트폰과 카메라에서 자동차, 선박까지.",
+      "sites": [
+        {
+          "title": "SystemBooks",
+          "url": "https://system.euiyun.com/"
+        }
+      ],
       "stages": [
         {
           "id": "mobility",
@@ -1015,6 +1051,12 @@
       "color": "#b45309",
       "colorDark": "#fbbf24",
       "desc": "돈과 경제, 주식과 부동산, 세금과 보험까지. MoneyBooks에서 관리하는 생활 속 돈 교과서입니다.",
+      "sites": [
+        {
+          "title": "MoneyBooks",
+          "url": "https://money.euiyun.com/"
+        }
+      ],
       "stages": [
         {
           "id": "foundations",
@@ -1095,6 +1137,12 @@
       "color": "#be123c",
       "colorDark": "#fb7185",
       "desc": "몸의 구조와 작동 원리. 심장, 폐, 근육과 호르몬을 연결합니다.",
+      "sites": [
+        {
+          "title": "MedicalBooks",
+          "url": "https://medical.euiyun.com/"
+        }
+      ],
       "stages": [
         {
           "id": "structure",
@@ -1129,6 +1177,16 @@
       "color": "#c2410c",
       "colorDark": "#fb923c",
       "desc": "음악에서 미술과 시각 표현, 웹·제품·산업디자인까지.",
+      "sites": [
+        {
+          "title": "MusicBooks",
+          "url": "https://music.euiyun.com/"
+        },
+        {
+          "title": "ArtBook",
+          "url": "https://art.euiyun.com/"
+        }
+      ],
       "stages": [
         {
           "id": "fundamentals",
