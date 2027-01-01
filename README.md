@@ -117,7 +117,7 @@ python3 -m http.server 8000   # → http://localhost:8000
 | `js/covers.js`(허브 표지) | `shared/js/covers.js` |
 | `css/cover-animations.css`(허브 표지 움직임) | `shared/css/cover-animations.css` |
 
-고친 뒤 `python3 tools/sync-shelf-kit.py`로 형제 폴더에 복사하고 서가마다 커밋합니다. `--check`는 어긋난 사본만 보여 줍니다. 서가마다 다른 값은 각 서가 `catalog.js`의 `window.SHELF`(`book.json`의 제목·주소·`coverTitles`·`map`·`themeKey`·`readLink`)로 받고, 서가 고유 스타일은 `shelf-local.css`에 둡니다(semi: 바로 시작 줄·본문 검색). 색·버튼·탭·제목 크기는 허브의 `css/style.css`와 같은 값을 쓰므로 허브를 바꾸면 여기도 맞춥니다. 첫 화면은 `main.shelf-home` 안에 `.welcome`(제목·숫자·소개), `.library`(탭·검색·책장), `.play`(대표 실험), `.paths`(읽는 순서)를 차례로 두고, 1700px부터는 읽는 순서가 오른쪽에 섭니다. 책장의 열 수, 실험의 줄 수, 읽는 순서의 칸 수는 `shelf.js`가 개수에 맞춰 정합니다. 본문 검색이 있는 서가는 `SHELF_SEARCH_HITS`·`ShelfSearch`·`shelf:search`로 공통 코드와 이어집니다. 테마 저장 키는 서가 주소의 첫 이름(`medical-theme` 등)이고 art는 `ab-theme`입니다. science-books는 첫 화면 디자인이 달라 공통 코드를 쓰지 않습니다.
+고친 뒤 `python3 tools/sync-shelf-kit.py`로 형제 폴더에 복사하고 서가마다 커밋합니다. `--check`는 어긋난 사본만 보여 줍니다. 서가마다 다른 값은 각 서가 `catalog.js`의 `window.SHELF`(`book.json`의 제목·주소·`coverTitles`·`map`·`themeKey`·`readLink`)로 받고, 서가 고유 스타일은 `shelf-local.css`에 둡니다(semi: 바로 시작 줄·본문 검색). 색·버튼·탭·제목 크기는 허브의 `css/style.css`와 같은 값을 쓰므로 허브를 바꾸면 여기도 맞춥니다. 첫 화면은 `main.shelf-home` 안에 `.welcome`(제목·숫자·소개), `.library`(탭·검색·책장), `.play`(대표 실험), `.paths`(읽는 순서)를 차례로 두고, 1700px부터는 읽는 순서가 오른쪽에 섭니다. 책장은 인기순으로 놓고(아래 ‘GA4 통계와 인기순 서가’), 책장의 열 수, 실험의 줄 수, 읽는 순서의 칸 수는 `shelf.js`가 개수에 맞춰 정합니다. 본문 검색이 있는 서가는 `SHELF_SEARCH_HITS`·`ShelfSearch`·`shelf:search`로 공통 코드와 이어집니다. 테마 저장 키는 서가 주소의 첫 이름(`medical-theme` 등)이고 art는 `ab-theme`입니다. science-books는 첫 화면 디자인이 달라 공통 코드를 쓰지 않습니다.
 - 매일 KST 05:41에 `.github/workflows/sync-books.yml`이 `--remote --hold-publish`로 공개된 서가 카탈로그(`https://<서가>/catalog.json`, 없으면 `catalog.js`)를 읽어 바뀐 값을 커밋합니다. 출간 상태로 바뀌는 책은 실험 수집·읽기 경로·검색 색인·OG 이미지가 함께 필요하므로 상태·주소·장 수를 그대로 두고 실행 요약에 알립니다. 그 책은 형제 폴더를 받아 `python3 tools/sync-books.py`로 직접 출간 처리합니다.
 
 - `wings` — 두 갈래 (`work`, `life`)
@@ -275,5 +275,6 @@ node tools/check-models.cjs
 
 - `stats`: 2026-10-30(GA4 도입)부터 오늘(KST)까지 `*.euiyun.com` 책 사이트의 다녀간 분·다시 찾아온 분·페이지 본 횟수. 홈 첫 화면에 표시
 - `opens`: 최근 28일 동안 책별 페이지 조회수(각 책 사이트의 `hostName`+`pagePath`를 책 URL 접두사로 묶음, GA4 '페이지 및 화면'의 조회수와 같은 기준). 옛 주소(`legacyUrls`)의 조회수도 같은 책으로 합칩니다. 홈의 분야별 서가는 분야에 속한 책 조회수의 합이 많은 분야부터 놓고(분야 바로 가기도 같은 순서), 분야 안에서는 책 조회수 순서로 놓습니다. 같으면 `books.json` 순서를 따릅니다.
+- 분야별 서가 10곳의 첫 화면도 공개된 `https://books.euiyun.com/data/analytics.json`의 `opens`를 읽어 책을 인기순으로 놓습니다(공통 코드 `tools/shelf-kit/shelf.js`, science는 자체 `home.js`). 그래서 날마다 바뀐 순서가 서가를 다시 배포하지 않아도 반영됩니다. 조회수가 같거나 없는 책은 각 서가의 원래 순서를 따르고, 조회수를 받지 못하거나 0.8초 안에 오지 않으면 서가 전체를 원래 순서로 보여 줍니다. 각 서가 `index.html`은 `<link rel="preload">`로 이 파일을 미리 받습니다. 서가의 책 ID는 허브와 같아야 하며 science의 `color`(허브 `colorbook`)만 `home.js`의 `hubId`로 잇습니다. 파일 주소나 `opens.books[].id`·`opens` 이름을 바꾸면 서가 코드도 함께 고쳐야 합니다.
 
 설정은 Repository 수준(환경 Secret은 읽지 않음)에 둡니다. Secret `GA4_CREDENTIALS`(Books 속성 뷰어 권한이 있는 서비스 계정 JSON), Variable 또는 Secret `GA4_PROPERTY_ID`(숫자 속성 ID). 설정이 없으면 예약 실행은 건너뛰고 직접 실행은 실패로 표시합니다.
