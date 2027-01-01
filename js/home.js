@@ -18,25 +18,21 @@ EB.start("home", (d) => {
   const day = (iso) => { const [, m, dd] = String(iso).split("-"); return `${Number(m)}월 ${Number(dd)}일`; };
   const arrow = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 
-  const art = (b) => (window.coverArt ? window.coverArt(b.motif) : "");
-  // 표지 위에 제목이 있으므로 아래에는 영어 이름만 적는다(ArtBook 타이포그래피 → ArtBook).
+  // 표지 위에 제목이 있으므로 아래에는 영어 이름만 적는다(ArtBook 타이포그래피 → ArtBook). 새로 나온 책은 그 자리에 출간일을 적는다.
   const seriesName = (b) => (/^\w+Book(?= )/.exec(b.title) || [b.title])[0];
-  function cover(b) {
-    return `<a class="shelf-cover" href="${esc(b.url)}" target="_blank" rel="noopener" data-book-id="${esc(b.id)}" data-placement="field-${esc(b.field)}" style="--book-color:${esc(b.color)}" aria-label="${esc(b.title)} · ${esc(b.subtitle)} 읽기 (새 탭)"><strong>${esc(EB.coverTitle(b))}</strong><span class="shelf-art" aria-hidden="true">${art(b)}</span><span class="shelf-cover-title">${esc(seriesName(b))}</span></a>`;
-  }
-  // 새로 나온 책은 분야 서가보다 작게, 작은 표지 옆에 제목과 출간일을 적는다.
-  function newBook(b) {
-    return `<a class="shelf-new" href="${esc(b.url)}" target="_blank" rel="noopener" data-book-id="${esc(b.id)}" data-placement="recent" style="--book-color:${esc(b.color)}" aria-label="${esc(b.title)} · ${esc(b.subtitle)} · ${esc(day(b.publishedAt))} 출간, 읽기 (새 탭)"><span class="shelf-new-cover" aria-hidden="true">${art(b)}</span><strong>${esc(EB.coverTitle(b))}</strong><small>${esc(day(b.publishedAt))}</small></a>`;
+  function cover(b, recent) {
+    const date = recent ? day(b.publishedAt) : "";
+    return `<a class="shelf-cover" href="${esc(b.url)}" target="_blank" rel="noopener" data-book-id="${esc(b.id)}" data-placement="${recent ? "recent" : `field-${esc(b.field)}`}" style="--book-color:${esc(b.color)}" aria-label="${esc(b.title)} · ${esc(b.subtitle)}${date ? ` · ${esc(date)} 출간,` : ""} 읽기 (새 탭)"><strong>${esc(EB.coverTitle(b))}</strong><span class="shelf-art" aria-hidden="true">${window.coverArt ? window.coverArt(b.motif) : ""}</span><span class="shelf-cover-title">${esc(date || seriesName(b))}</span></a>`;
   }
 
-  function shelf({ id, title, note, link, linkLabel, books, half, card = cover }) {
+  function shelf({ id, title, note, link, linkLabel, books, half, recent }) {
     const row = document.createElement("section");
     row.className = "shelf-row" + (half ? " half" : "");
     row.id = id;
     row.setAttribute("aria-labelledby", `${id}-title`);
     row.innerHTML = `<div class="group-head"><h2 id="${id}-title">${esc(title)}${note ? ` <small>${esc(note)}</small>` : ""}</h2>${link ? `<a href="${esc(link)}">${esc(linkLabel)} →</a>` : ""}
       <div class="shelf-nav" hidden><button type="button" class="icon-btn" data-dir="-1" aria-label="${esc(title)} 이전 책">${arrow("m14 6-6 6 6 6")}</button><button type="button" class="icon-btn" data-dir="1" aria-label="${esc(title)} 다음 책">${arrow("m10 6 6 6-6 6")}</button></div></div>
-      <div class="shelf-track" tabindex="0" role="region" aria-label="${esc(title)} 책 목록">${books.map(card).join("")}</div>`;
+      <div class="shelf-track" tabindex="0" role="region" aria-label="${esc(title)} 책 목록">${books.map((b) => cover(b, recent)).join("")}</div>`;
     shelves.appendChild(row);
     const track = $(".shelf-track", row);
     const nav = $(".shelf-nav", row);
@@ -77,7 +73,7 @@ EB.start("home", (d) => {
 
     // 새 책은 조회수 순서에서 뒤로 밀리므로 맨 앞 서가에 출간일 순서로 따로 둔다.
     const recent = published.filter((b) => b.publishedAt).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, RECENT_SIZE);
-    if (recent.length) shelf({ id: "shelf-recent", title: "새로 나온 책", books: recent, link: "/roadmap/", linkLabel: "출간 기록", card: newBook });
+    if (recent.length) shelf({ id: "shelf-recent", title: "새로 나온 책", books: recent, link: "/roadmap/", linkLabel: "출간 기록", half: true, recent: true });
 
     // 분야별 서가: 분야 전체 조회수가 많은 분야부터, 각 분야 안에서는 많이 펼친 순서. 같으면 books.json의 분야 순서를 지킨다.
     // 서가마다 PAGE_SIZE권씩 보이고 < > 버튼으로 다음 묶음을 넘긴다. 데스크톱에서는 두 서가씩 한 줄에 나란히 둔다.

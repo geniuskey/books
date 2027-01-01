@@ -1027,9 +1027,9 @@ footer p { margin: 0; }
 
 /* Cover-led bookstore catalog with searchable fields and saved books. */
 /* 책 색을 바탕으로 깔고 흰 글자를 올리는 곳은 --cover를 쓴다. 밝은 책 색은 명도를 낮춰 어느 책이든 글자 대비가 4.5:1을 넘는다. */
-.shelf-cover, .shelf-new-cover, .catalog-cover, .map-book-code, .route-book i { --cover: var(--book-color, var(--c-l)); }
+.shelf-cover, .catalog-cover, .map-book-code, .route-book i { --cover: var(--book-color, var(--c-l)); }
 @supports (color: oklch(from red l c h)) {
-  .shelf-cover, .shelf-new-cover, .catalog-cover, .map-book-code, .route-book i { --cover: oklch(from var(--book-color, var(--c-l)) min(l, .58) c h); }
+  .shelf-cover, .catalog-cover, .map-book-code, .route-book i { --cover: oklch(from var(--book-color, var(--c-l)) min(l, .58) c h); }
 }
 /* 표지: 홈 서가와 전체 책장이 함께 쓴다. 책 색 한 가지에 책등만 더 어둡게 두고 그림은 가운데에 크게 놓는다. */
 .shelf-cover, .catalog-cover {
@@ -1044,8 +1044,8 @@ footer p { margin: 0; }
   .shelf-cover, .catalog-cover { transition: none; }
   .shelf-cover:hover, .catalog-cover:hover { transform: none; }
 }
-.shelf-art, .shelf-new-cover, .catalog-cover-art { display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; }
-.shelf-art .cover-art, .shelf-new-cover .cover-art, .catalog-cover-art .cover-art { position: static; width: 100%; height: 100%; min-height: 0; opacity: 1; mask-image: none; -webkit-mask-image: none; }
+.shelf-art, .catalog-cover-art { display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; }
+.shelf-art .cover-art, .catalog-cover-art .cover-art { position: static; width: 100%; height: 100%; min-height: 0; opacity: 1; mask-image: none; -webkit-mask-image: none; }
 
 /* 전체 책장: 넓은 화면에는 한 줄에 열 권을 둔다. 검색 중에는 분야 구분 없이 같은 칸에 모은다. */
 .catalog-list, #shelf-groups.searching {
@@ -1145,26 +1145,20 @@ footer p { margin: 0; }
 .shelf-art { margin: 6px 0 4px; }
 .shelf-cover-title { flex-shrink: 0; margin-right: -5px; font-size: 12px; line-height: 1.4; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1100px) { .shelf-cover strong { font-size: 14px; } }
-/* 새로 나온 책: 분야 서가보다 작게, 작은 표지 옆에 제목과 출간일만 한 줄에 둔다. */
-#shelf-recent { --shelf-count: 6; }
-#shelf-recent .shelf-track { padding-block: 3px 9px; }
-.shelf-new { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 1px 11px; border-radius: 5px; color: var(--text); scroll-snap-align: start; }
-.shelf-new:hover { text-decoration: none; }
-.shelf-new:hover strong { color: var(--accent); }
-.shelf-new:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.shelf-new-cover { grid-row: 1 / 3; height: 60px; padding: 3px 2px 3px 5px; border-radius: 2px 4px 4px 2px; box-shadow: 0 1px 3px light-dark(#141a2633, #0009); color: #fff; background: linear-gradient(90deg, #0004 2px, #00000014 2px), var(--cover); }
-.shelf-new strong { align-self: end; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: -.03em; overflow-wrap: anywhere; }
-.shelf-new small { color: var(--text-faint); font-size: 12px; line-height: 1.5; }
-@media (min-width: 1700px) { #shelf-recent { --shelf-count: 8; } }
+/* 새로 나온 책도 다른 서가와 같은 크기다. 서가를 세 개씩 놓는 넓은 화면에서는 맨 윗줄을 다 써서 열두 권을 모두 보이고, 네 권마다 아래 서가의 칸에 맞춘다. */
+@media (min-width: 1700px) {
+  #shelf-recent { grid-column: 1 / -1; }
+  #shelf-recent .shelf-track { grid-auto-columns: calc((100% - 2 * 28px - 9 * var(--shelf-gap)) / 12); }
+  #shelf-recent .shelf-cover:nth-child(n + 5) { left: 16px; }
+  #shelf-recent .shelf-cover:nth-child(n + 9) { left: 32px; }
+}
 /* 서가가 두 줄로 나란할 때 마지막 하나가 남으면 한 줄을 다 써서 빈 칸을 없앤다. */
-@media (min-width: 761px) and (max-width: 1699px) { .shelf-row.half:last-child:nth-child(even) { --shelf-count: 8; grid-column: 1 / -1; } }
+@media (min-width: 761px) and (max-width: 1699px) { .shelf-row.half:last-child:nth-child(odd) { --shelf-count: 8; grid-column: 1 / -1; } }
 @media (max-width: 1000px) {
   .home-shelves { --shelf-count: 3; }
-  #shelf-recent { --shelf-count: 4; }
-  .shelf-row.half:last-child:nth-child(even) { --shelf-count: 6; }
+  .shelf-row.half:last-child:nth-child(odd) { --shelf-count: 6; }
 }
 @media (max-width: 760px) {
   .home-shelves { grid-template-columns: minmax(0, 1fr); }
   .shelf-track { grid-auto-columns: 104px; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
-  #shelf-recent .shelf-track { grid-auto-columns: 148px; }
 }
