@@ -93,7 +93,7 @@ python3 -m http.server 8000   # → http://localhost:8000
 - `js/covers.js` — 책 표지 일러스트
 - `js/home.js`, `js/field.js`, `js/library.js`, `js/roadmap.js` — 페이지별 렌더링
 - `js/field-maps.js` — 분야별 지도 제목·대분류·책 배치·연결 설명. 반도체 분류는 `books.json`의 `stages`를 사용하며, 새 책은 분류 지정 전에도 탐색 그룹에 표시됩니다.
-- `css/style.css` — 각 교과서와 같은 디자인 토큰을 쓰는 공통 스타일
+- `css/style.css` — 모든 페이지 공통 스타일. 흰 바탕에 검은 글자를 기본으로 하고, 색은 세 곳에만 쓰되 진하게 칠합니다: 위쪽 메뉴(`--bar`), 지금 있는 곳과 누를 것(`--key`), 책을 가리키는 곳(`--cover`, 책마다의 색). 고른 탭은 글자색으로 채우고, 글 속 링크는 밑줄로 알립니다.
 
 ## 데이터: `data/books.json`
 사이트가 읽는 책 목록입니다. 실험 탐색과 학습 경로는 아래의 편집 데이터도 사용합니다.

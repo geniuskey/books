@@ -71,7 +71,12 @@ EB.start("roadmap", (d) => {
   });
   const early = done.filter((b) => !b.publishedAt);
   if (early.length) months.set("사이트를 열 때 있던 책", early);
-  const release = (b) => `<li><a class="tint" href="${esc(b.url)}" style="--c-l:${esc(b.color)};--c-d:${esc(b.colorDark || b.color)}"><i aria-hidden="true"></i>${b.publishedAt ? `<time datetime="${esc(b.publishedAt)}">${Number(b.publishedAt.slice(8))}일</time>` : ""}<b>${esc(EB.coverTitle(b))}</b><span>${esc(b.title)}</span></a></li>`;
+  // 책등에는 한글 제목과 시리즈 이름(ArtBook 타이포그래피 → ArtBook)을 적고, 둘이 같으면 한 번만 적는다.
+  const spine = (b) => {
+    const title = EB.coverTitle(b), series = b.title.replace(/^(\w+Book) .*/, "$1");
+    return `<span class="spine"><b>${esc(title)}</b>${series === title ? "" : ` <small>${esc(series)}</small>`}</span>`;
+  };
+  const release = (b) => `<li><a href="${esc(b.url)}" style="--book-color:${esc(b.color)}">${b.publishedAt ? `<time datetime="${esc(b.publishedAt)}">${Number(b.publishedAt.slice(8))}일</time>` : ""}${spine(b)}</a></li>`;
   $("#rm-releases").innerHTML = [...months].map(([name, books], at) => `<details class="rm-month"${at < 2 ? " open" : ""}><summary><b>${esc(name)}</b> <small>${books.length}권</small></summary><ul>${books.map(release).join("")}</ul></details>`).join("");
 
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) { t.scrollIntoView(); t.classList.add("flash"); } }

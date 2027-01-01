@@ -185,7 +185,7 @@ EB.start("library", (d) => {
   const firstTerms = narrow ? 6 : 12;
   function placeLink(group, entry) {
     const { book, label, title } = entry.place;
-    return `<a href="${esc(EB.placeUrl(entry))}"><b>${esc(EB.coverTitle(book))}</b> ${esc(EB.fold(title) === group.id ? label : `${label} ${title}`)}</a>`;
+    return `<a style="--book-color:${esc(book.color)}" href="${esc(EB.placeUrl(entry))}"><b>${esc(EB.coverTitle(book))}</b> ${esc(EB.fold(title) === group.id ? label : `${label} ${title}`)}</a>`;
   }
   function termItem(group) {
     const english = EB.termEnglish(group);

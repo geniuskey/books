@@ -63,7 +63,7 @@
     const h = document.createElement("header");
     h.className = "topbar";
     h.innerHTML = `<div class="wrap">
-      <a class="brand" href="/"><img src="/favicon.svg" alt=""> <span>Books</span> <small>인터랙티브 교과서 시리즈</small></a>
+      <a class="brand" href="/"><svg viewBox="4.5 7.5 23 18" aria-hidden="true"><path fill="#ffc145" d="M5 9.2c3.8-1.2 7.4-.8 11 1.3v14.3c-3.5-1.8-7.2-2.3-11-1.1V9.2Z"/><path fill="#fff" d="M27 9.2c-3.8-1.2-7.4-.8-11 1.3v14.3c3.5-1.8 7.2-2.3 11-1.1V9.2Z"/></svg> <span>Books</span> <small>인터랙티브 교과서 시리즈</small></a>
       <form class="header-search" action="/library/" method="get" role="search" aria-label="전체 책 검색">
         <input type="search" name="q" role="combobox" aria-label="책, 장, 용어 검색" aria-autocomplete="list" aria-expanded="false" aria-controls="header-search-suggestions" placeholder="책·장·용어 검색" autocomplete="off">
         <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
@@ -87,9 +87,9 @@
     document.body.prepend(h);
     if (active === "library") $(".header-search input", h).value = new URLSearchParams(location.search).get("q") || "";
     const root = document.documentElement;
-    /* 머리말이 페이지 색이라, 직접 고른 테마에서는 휴대폰 브라우저의 위쪽 색도 맞춘다. */
+    /* 직접 고른 테마에서는 휴대폰 브라우저의 위쪽 색도 머리말 색에 맞춘다. */
     const syncBrowserColor = () => {
-      const color = getComputedStyle(root).getPropertyValue("--bg").trim();
+      const color = getComputedStyle(root).getPropertyValue("--bar").trim();
       $$('meta[name="theme-color"]').forEach((m) => { m.content = color; });
     };
     if (root.dataset.theme) syncBrowserColor();

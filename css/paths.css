@@ -3,12 +3,12 @@
 .atlas-page > .wrap { max-width: 1384px; }
 .atlas-page .atlas-navigation { margin-bottom: 10px; }
 .atlas-shell { border-radius: 12px; box-shadow: 0 8px 30px #141a2608, 0 1px 2px #141a2608; }
-/* 분야 제목, 설명, 책 수를 지도 위 한 줄에 둔다. */
-.atlas-field-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 9px 16px; border-bottom: 1px solid var(--border); }
+/* 분야 제목, 설명, 책 수를 지도 위 한 줄에 둔다. 고른 분야의 색은 이 띠에 모아 칠한다. */
+.atlas-field-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 9px 16px; background: linear-gradient(#00000014, #00000014), var(--cover, #15171e); color: #fff; }
 .atlas-field-header h2 { margin: 0; font-size: 17px; line-height: 1.4; letter-spacing: -.03em; }
-.atlas-field-header p { margin: 0; color: var(--text-dim); font-size: 13px; line-height: 1.6; }
+.atlas-field-header p { margin: 0; color: inherit; font-size: 13px; line-height: 1.6; }
 .atlas-field-header .atlas-stats { margin-left: auto; white-space: nowrap; }
-.atlas-stats b { color: var(--text); font-weight: 600; }
+.atlas-stats b { font-weight: 700; }
 @media (max-width: 1200px) { .atlas-field-header > #map-field-description { order: 1; flex-basis: 100%; } }
 .atlas-toolbar { min-height: 58px; padding: 10px 22px; }
 .atlas-toolbar p { display: flex; align-items: center; gap: 8px; font-size: 11px; }
@@ -19,13 +19,13 @@
 .atlas-controls output { width: 46px; }
 .atlas-viewport { height: auto; padding-block: 14px; overflow: clip; overscroll-behavior: auto; cursor: auto; background-color: color-mix(in srgb, var(--bg-elev) 45%, var(--bg)); background-image: radial-gradient(circle, color-mix(in srgb, var(--text-faint) 25%, transparent) .7px, transparent .9px); background-size: 18px 18px; }
 .atlas-extent { margin-bottom: 0; }
-.atlas-region, .atlas-region:nth-of-type(even) { border-radius: 12px; border-color: color-mix(in srgb, var(--c) 15%, var(--border)); background: color-mix(in srgb, var(--bg-elev) 75%, transparent); }
+.atlas-region, .atlas-region:nth-of-type(even) { border-radius: 12px; border-color: color-mix(in srgb, var(--c) 45%, var(--border)); background: color-mix(in srgb, var(--bg-elev) 75%, transparent); }
 .atlas-region-heading { top: 16px; z-index: 2; }
 .atlas-region h3 { gap: 6px; margin: 0; font-size: 16px; }
 .atlas-region h3 small { font-size: 12.5px; font-weight: 500; }
 /* Category backgrounds → connections → headings and books. */
 .atlas-lines { z-index: 1; }
-.atlas-lines path { stroke: color-mix(in srgb, var(--c) 44%, var(--border)); stroke-width: 1.5; }
+.atlas-lines path { stroke: color-mix(in srgb, var(--c) 60%, var(--border)); stroke-width: 1.5; }
 .map-book { z-index: 2; gap: 10px; padding: 12px; border-color: var(--border); border-radius: 6px; box-shadow: 0 2px 3px #141a2605, 0 4px 9px #141a2606; }
 .map-book-code { flex-basis: 38px; height: 50px; border: 0; padding-left: 2px; border-radius: 2px 4px 4px 2px; background: linear-gradient(90deg, #0004 3px, #00000014 3px), var(--cover); color: #fff; font-size: 10px; }
 .map-book-name b { font-weight: 650; font-size: 13px; }
