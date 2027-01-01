@@ -127,7 +127,7 @@ EB.start("home", (d) => {
       a.target = "_blank";
       a.rel = "noopener";
       EB.tint(a, f.book);
-      a.innerHTML = `<img src="${esc(f.image)}" alt="${esc(f.title)} 시뮬레이터 화면" loading="lazy"><h3>${esc(question)}</h3><small>${esc(f.book.title)}</small>`;
+      a.innerHTML = `<img src="${esc(f.image)}" alt="${esc(f.title)} 시뮬레이터 화면" loading="lazy"><h3>${esc(question)}</h3>${EB.spine(f.book)}`;
       grid.appendChild(a);
     });
   } else {

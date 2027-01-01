@@ -14,13 +14,10 @@
 .rm-month a { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 3px 4px; border-radius: 6px; color: var(--text); font-size: 14px; line-height: 1.35; }
 .rm-month a:hover { text-decoration: none; }
 .rm-month a:hover .spine { transform: translateX(3px); }
-/* 시리즈 이름은 자리가 모자라면 다음 줄로 밀려 보이지 않는다. */
-.rm-month .spine { display: flex; flex: 1; flex-wrap: wrap; column-gap: 8px; height: 24px; font-size: 13px; transition: transform .15s ease; }
-.rm-month .spine b { font-weight: 600; }
-.rm-month .spine small { font-size: 12px; font-weight: 400; }
+.rm-month .spine { flex: 1; font-size: 13px; transition: transform .15s ease; }
 @media (prefers-reduced-motion: reduce) { .rm-month .spine { transition: none; } .rm-month a:hover .spine { transform: none; } }
 .rm-month a time { flex: none; width: 32px; color: var(--text-dim); font: 12px var(--mono); }
-@media (max-width: 760px) { .rm-month a { min-height: 40px; } .rm-month .spine { height: 30px; line-height: 26px; } }
+@media (max-width: 760px) { .rm-month a { min-height: 40px; } .rm-month .spine.pair { height: 30px; line-height: 26px; } }
 
 .roadmap-note { margin: 12px 0 0; color: var(--text-dim); font-size: 13px; }
 .roadmap-process { margin: 4px 0; font-size: 14px; }

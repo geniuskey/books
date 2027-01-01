@@ -314,6 +314,12 @@
   };
   EB.coverTitle = (b) => coverTopics[b.id] || (b.subtitle || "").replace(/ 교과서$/, "") || b.title;
 
+  // 책등에는 한글 제목과 시리즈 이름(ArtBook 타이포그래피 → ArtBook)을 적고, 둘이 같으면 한 번만 적는다.
+  EB.spine = (b) => {
+    const title = EB.coverTitle(b), series = b.title.replace(/^(\w+Book) .*/, "$1");
+    return `<span class="spine pair"><b>${esc(title)}</b>${series === title ? "" : ` <small>${esc(series)}</small>`}</span>`;
+  };
+
   /* 전체 책장의 세로 표지와 짧은 소개 */
   EB.card = (b, { details = false } = {}) => {
     const card = document.createElement("article");

@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Shelves that use the shared kit. A shelf's own rules go in its shelf-local.css, read after
-# shelf.css (semi-books: quick-start row and full-text search; art-books: its paper background and
-# magenta accent). science-books has its own home page design and is not on the kit.
+# shelf.css (semi-books: quick-start row and full-text search). science-books has its own home page
+# design and is not on the kit.
 SHELVES = ['medical-books', 'math-books', 'construction-books', 'money-books', 'computing-books',
            'semi-books', 'music-books', 'system-books', 'art-books']
 # 원본(books 저장소 기준 경로) → 서가 안 경로. 표지 그림과 움직임은 허브 사이트가 쓰는 파일이 곧 원본이다.
